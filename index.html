@@ -288,6 +288,67 @@ section[id]{scroll-margin-top:16px}
   .jvp{z-index:60}
 }
 
+/* ---------- My Path: el norte y la ruta por etapas ---------- */
+.pnorte{font-family:var(--f-display);font-size:clamp(24px,4.4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0;max-width:760px;text-wrap:balance}
+.pveh{color:var(--muted);margin:0;max-width:62ch}
+.phitos{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.phitos li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.phitos b{font-family:var(--f-display);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.phitos b small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:3px}
+.phitos span{font-size:15px}
+@media (min-width:760px){
+  .phitos{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:0}
+  .phitos li{grid-template-columns:1fr;gap:8px;padding:14px 0 0;border-bottom:0;border-top:2px solid var(--line2)}
+  .phitos li:first-child{border-top-color:var(--fg)}
+}
+.pruta{list-style:none;margin:0;padding:0;display:grid}
+.pe{position:relative;padding:0 0 24px 34px}
+.pe::before{content:"";position:absolute;left:9px;top:10px;bottom:-6px;border-left:2px dashed var(--line2)}
+.pe:last-child{padding-bottom:0}
+.pe:last-child::before{display:none}
+.pe.done::before{border-left-style:solid;border-left-color:var(--fg)}
+.pdot{position:absolute;left:2px;top:3px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line3);background:var(--panel)}
+.pe.done .pdot{background:var(--fg);border-color:var(--fg)}
+.pe.now .pdot{border-color:var(--fg);box-shadow:0 0 0 4px rgba(var(--fg-rgb),.14)}
+.pe.now .pdot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--fg)}
+.peh{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;width:100%;cursor:pointer}
+.peh:focus-visible{outline:2px solid var(--fg);outline-offset:4px;border-radius:6px}
+.peh b{font-family:var(--f-display);font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.peh .pq{font-size:13.5px;color:var(--muted);flex-basis:100%}
+.peh .pc{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.pe:not(.now):not(.done) .peh b{color:var(--dim-fg)}
+.peb{display:grid;gap:14px;margin-top:14px}
+.pmet,.pst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0}
+.pst{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pmet div,.pst div{display:grid;min-width:0}
+.pmet dt,.pst dt{font-size:12.5px;color:var(--muted);order:2}
+.pmet dd,.pst dd{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.pst dd small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:0}
+.pps{list-style:none;margin:0;padding:0;display:grid}
+.pp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.pp span{padding-top:3px}
+.pp.done span{color:var(--muted);text-decoration:line-through}
+.pp.done .ck{background:var(--inv-bg);border-color:var(--inv-bg)}
+.pp.done .ck svg{opacity:1}
+.pchk{font-size:14px;color:var(--dim-fg);margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.pchk b{color:var(--fg)}
+.pgan{display:grid;gap:8px}
+.pgan b{font-family:var(--f-display);font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pgan b small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
+.pgan span{font-size:13.5px;color:var(--muted)}
+.pfoc{list-style:none;margin:0;padding:0;display:grid;counter-reset:f}
+.pfoc li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.pfoc li:first-child{border-top:0;padding-top:0}
+.pfoc li::before{counter-increment:f;content:counter(f);font-family:var(--f-display);font-weight:700;font-size:13px;border:1px solid rgba(var(--fg-rgb),.35);border-radius:6px;height:22px;display:grid;place-items:center}
+.pfoc b{display:block}
+.pfoc span{color:var(--muted);font-size:14px}
+.pregl{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.pideas{list-style:none;margin:0;padding:0;display:grid}
+.pideas li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.pideas li span{flex:1;min-width:0}
+.pideas li small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.pideas .linkb{margin-left:0;font-size:13px}
+
 /* Blanco y negro de base; el color queda solo para progreso y estados */
 .pill.good{background:var(--good-dim);color:var(--good);border:1px solid rgba(34,197,94,.35)}
 .pill.warn{background:var(--warn-dim);color:var(--warn);border:1px solid rgba(245,165,36,.35)}
@@ -677,6 +738,7 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
   <button class="nv" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
   <button class="nv" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
   <button class="nv" type="button" data-page="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><span>Metas</span></button>
+  <button class="nv" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>My Path</span></button>
   <button class="nv" type="button" data-page="socio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9l-4.6 1.4L12 15l-1.8-4.6L5.6 9l4.6-1.4z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Tu socio</span></button>
   <button class="salir" type="button" id="salir">Cerrar sesión</button>
 </nav>
@@ -689,6 +751,7 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
   <button class="tb" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
   <button class="tb" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
   <button class="tb" type="button" data-page="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><span>Metas</span></button>
+  <button class="tb" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>My Path</span></button>
   <button class="tb" type="button" data-page="socio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9l-4.6 1.4L12 15l-1.8-4.6L5.6 9l4.6-1.4z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Socio</span></button>
 </nav>
 <div class="wrap" id="pg-inicio">
@@ -804,6 +867,12 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
   <div class="pgh"><h1>Metas</h1></div>
   <p class="msg" id="me-msg" role="status" aria-live="polite"></p>
   <div class="pgbody" id="pgb-metas"></div>
+</div>
+
+<div class="wrap" id="pg-path" hidden>
+  <div class="pgh"><h1>My Path</h1></div>
+  <p class="msg" id="pa-msg" role="status" aria-live="polite"></p>
+  <div id="pgb-path" style="display:grid;gap:22px"><p class="empty">Cargando tu camino…</p></div>
 </div>
 
 <div class="wrap" id="pg-socio" hidden>
@@ -1415,7 +1484,7 @@ function render(){
   armarDia();
   renderTop(allItems('hoy'));
   renderHoy(); renderNegocio(); renderMetas(); renderPlata(); renderFinales(); renderSemana(); renderDieta(); renderSocio(); renderFoot();
-  if (page === 'tareas') renderTareas(); else if (page === 'habitos') renderHabitos(); else if (page === 'finanzas') renderFinanzas(); else if (page === 'dieta') renderDietaPg(); else if (page === 'socio') renderSocioPg();
+  if (page === 'tareas') renderTareas(); else if (page === 'habitos') renderHabitos(); else if (page === 'finanzas') renderFinanzas(); else if (page === 'dieta') renderDietaPg(); else if (page === 'socio') renderSocioPg(); else if (page === 'path') renderPath();
 }
 
 /* ---------- Eventos ---------- */
@@ -1432,6 +1501,16 @@ document.addEventListener('click', e => {
   const fnb = e.target.closest('[data-fin-nota]');
   if (fnb){ editFin = fnb.dataset.finNota; renderFinales(); setTimeout(() => { const i = $('fin-cal'); if (i){ i.focus(); i.select(); } }, 30); return; }
   if (e.target.closest('[data-fin-cancel]')){ editFin = null; renderFinales(); return; }
+  const pet = e.target.closest('[data-path-et]');
+  if (pet){ const id = pet.dataset.pathEt; if (pathAbiertas.has(id)) pathAbiertas.delete(id); else pathAbiertas.add(id); renderPath(); return; }
+  const ppa = e.target.closest('[data-path-paso]');
+  if (ppa){
+    const [eid, pid] = ppa.dataset.pathPaso.split('|'), val = ppa.getAttribute('aria-pressed') !== 'true';
+    pathWrite(d => { const et = (d.etapas || []).find(x => x.id === eid), ps = et && (et.pasos || []).find(x => x.id === pid); if (ps){ ps.hecho = val; if (val) ps.en = iso(); else delete ps.en; } });
+    return;
+  }
+  const pix = e.target.closest('[data-path-idea-x]');
+  if (pix){ const id = pix.dataset.pathIdeaX; pathWrite(d => { const i = (d.ideas || []).find(x => x.id === id); if (i){ i.fuera = true; i.fuera_en = iso(); } }, 'Idea sacada de la lista.'); return; }
   const siempre = e.target.closest('[data-siempre]');
   if (siempre){
     const f = siempre.closest('form'), ref = f.dataset.ref, comida = mealOf(ref.slice(7)), key = comida.toLowerCase();
@@ -1533,6 +1612,14 @@ document.addEventListener('submit', e => {
       dBusy = false; openRef = null; setTick(ref, true, `${t} · ${nf(sm.kcal)} kcal`);
       msg(`Anotado: ${nf(sm.kcal)} kcal · ${nf(sm.p)}P ${nf(sm.c)}C ${nf(sm.g)}G.`, 'ok');
     }).catch(er => { dBusy = false; const b2 = document.querySelector('form[data-form=comida] button[type=submit]'); if (b2){ b2.disabled = false; b2.textContent = 'Guardar'; } msg(dErr(er), 'err'); });
+    return;
+  }
+  if (f.dataset.form === 'path-idea'){
+    const inp = $('path-idea-t'), txt = inp.value.trim();
+    if (!txt){ pmsg('Escribí la idea antes de anotarla.', 'err'); return; }
+    const idea = {id: 'i' + Date.now().toString(36), t: txt.slice(0, 140), en: iso()};
+    inp.value = '';
+    pathWrite(d => { d.ideas = Array.isArray(d.ideas) ? d.ideas : []; if (!d.ideas.some(x => x.id === idea.id)) d.ideas.push(idea); }, 'Idea anotada. Se revisa en el próximo control, no antes.');
     return;
   }
   if (f.dataset.form === 'fin-nota'){
@@ -1842,8 +1929,85 @@ function agendaDia(f){
   return (agendaRaw && agendaRaw.dias && agendaRaw.dias[f]) || [];
 }
 
+/* ---------- My Path: su norte, la ruta por etapas y las ideas en espera (doc cerebro/path) ---------- */
+let pathDoc = null, pathAbiertas = null;
+const CKSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function renderPath(){
+  const box = $('pgb-path'); if (!box) return;
+  const p = pathDoc;
+  if (!p || !Array.isArray(p.etapas) || !p.etapas.length){ box.innerHTML = `<p class="empty">${loaded.e ? 'Tu plan todavía no está cargado. Pedíselo a tu socio.' : 'Cargando tu camino…'}</p>`; return; }
+  const t = today(), t0 = dayN(t), es = p.etapas;
+  const act = (es.find(e => e.hasta >= t) || es[es.length - 1]).id;
+  if (!pathAbiertas) pathAbiertas = new Set([act]);
+  const a = p.ahora || {}, eAct = es.find(e => e.id === act) || {}, mA = eAct.metas || {};
+  const mesC = estado && estado.negocio && Array.isArray(estado.negocio.meses) ? estado.negocio.meses.find(m => m.curso) : null;
+  const mt = estado && Array.isArray(estado.metas) ? estado.metas.find(m => m.id === 'tiktok') : null;
+  const ventas = mesC && mesC.v != null ? +mesC.v : a.ventas, seg = mt && mt.actual != null ? +mt.actual : a.seguidores;
+  const gan = +a.ganancia_usd || 0, obj = +p.meta_usd || 1000, pg = Math.max(0, Math.min(1, gan / obj));
+  const ck = eAct.checkpoint || {}, dias = ck.fecha ? dayN(ck.fecha) - t0 : null;
+  const de = v => v ? ` <small>de ${esc(v)}</small>` : '';
+  const hitos = Array.isArray(p.hitos) && p.hitos.length ? `<ol class="phitos">${p.hitos.map(h => `<li><b class="num">${esc(h.edad)}<small>años</small></b><span>${esc(h.t)}</span></li>`).join('')}</ol>` : '';
+  const ruta = es.map(e => {
+    const ps = Array.isArray(e.pasos) ? e.pasos : [], hechos = ps.filter(x => x.hecho).length;
+    const cls = e.id === act ? ' now' : e.hasta < t ? ' done' : '', ab = pathAbiertas.has(e.id), m = e.metas || {};
+    const met = [['ventas', 'Ventas por mes'], ['ganancia', 'Ganancia por mes'], ['seguidores', 'Seguidores'], ['contactos', 'Contactos']].filter(([k]) => m[k]).map(([k, l]) => `<div><dt>${l}</dt><dd class="num">${esc(m[k])}</dd></div>`).join('');
+    const c = e.checkpoint || {};
+    const cuerpo = !ab ? '' : `<div class="peb" id="pe-${esc(e.id)}">
+      ${met ? `<dl class="pmet">${met}</dl>` : ''}
+      ${ps.length ? `<ul class="pps">${ps.map(x => `<li class="pp${x.hecho ? ' done' : ''}"><button class="ck" type="button" data-path-paso="${esc(e.id)}|${esc(x.id)}" aria-pressed="${!!x.hecho}" aria-label="${x.hecho ? 'Desmarcar' : 'Marcar como hecho'}: ${esc(x.t)}">${CKSVG}</button><span>${esc(x.t)}</span></li>`).join('')}</ul>` : ''}
+      ${c.t ? `<p class="pchk"><b>Para pasar de etapa${c.fecha ? `, al ${esc(fmtD(c.fecha, {day: 'numeric', month: 'long', year: 'numeric'}))}` : ''}:</b> ${esc(c.t)}</p>` : ''}
+    </div>`;
+    return `<li class="pe${cls}"><span class="pdot" aria-hidden="true"></span><button class="peh" type="button" data-path-et="${esc(e.id)}" aria-expanded="${ab}" aria-controls="pe-${esc(e.id)}"><b>${esc(e.titulo)}</b>${e.id === act ? '<span class="chip">Ahora</span>' : ''}<span class="pc num">${ps.length ? `${hechos} de ${ps.length}` : ''}</span><span class="pq">${esc(e.cuando || '')}</span></button>${cuerpo}</li>`;
+  }).join('');
+  const ideas = (Array.isArray(p.ideas) ? p.ideas : []).filter(i => i && !i.fuera);
+  const html = `
+  <section class="panel">
+    <p class="pnorte">${esc(p.norte || '')}</p>
+    ${p.vehiculo ? `<p class="pveh">${esc(p.vehiculo)}</p>` : ''}
+    ${hitos}
+  </section>
+  <div class="tcols">
+    <section class="panel">
+      <div class="ph"><h2>El camino</h2><span class="lbl num">${es.length} etapas</span></div>
+      <ol class="pruta">${ruta}</ol>
+    </section>
+    <div class="side">
+      <section class="panel">
+        <div class="ph"><h2>Dónde estás hoy</h2>${a.fecha ? `<span class="lbl num">Al ${esc(fmtD(a.fecha))}</span>` : ''}</div>
+        <div class="pgan"><b class="num">US$${nf(gan)} <small>de US$${nf(obj)} por mes</small></b><div class="bar"><i style="width:${Math.max(Math.round(pg * 100), gan > 0 ? 2 : 0)}%"></i></div><span>Lo que te deja Routly por mes, después de pagar los anuncios.</span></div>
+        <dl class="pst">
+          <div><dt>Ventas este mes</dt><dd class="num">${ventas != null ? nf(ventas) : '—'}${de(mA.ventas)}</dd></div>
+          <div><dt>Seguidores</dt><dd class="num">${seg != null ? nf(seg) : '—'}${de(mA.seguidores)}</dd></div>
+          <div><dt>Contactos</dt><dd class="num">${a.contactos != null ? nf(a.contactos) : '—'}${de(mA.contactos)}</dd></div>
+        </dl>
+        ${ck.fecha ? `<p class="pchk"><b>Próximo control: ${esc(fmtD(ck.fecha, {day: 'numeric', month: 'long'}))}</b>${dias != null && dias >= 0 ? ` (${dias === 0 ? 'hoy' : dias === 1 ? 'mañana' : 'en ' + dias + ' días'})` : ''}. ${esc(ck.t || '')}</p>` : ''}
+      </section>
+      ${Array.isArray(p.focos) && p.focos.length ? `<section class="panel"><div class="ph"><h2>En qué va tu energía</h2></div><ol class="pfoc">${p.focos.map(f => `<li><div><b>${esc(f.t)}</b><span>${esc(f.d || '')}</span></div></li>`).join('')}</ol></section>` : ''}
+      <section class="panel">
+        <div class="ph"><h2>Para no desviarte</h2></div>
+        ${Array.isArray(p.reglas) && p.reglas.length ? `<ul class="pregl">${p.reglas.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+        <div>
+          <h3>Ideas en espera</h3>
+          <form class="inl" data-form="path-idea"><input id="path-idea-t" type="text" maxlength="140" placeholder="Una idea nueva: anotala y seguí" aria-label="Idea nueva" autocomplete="off"><button class="btn" type="submit">Anotar idea</button></form>
+        </div>
+        ${ideas.length ? `<ul class="pideas">${ideas.map(i => `<li><span>${esc(i.t)}</span><small class="num">${i.en ? esc(fmtD(String(i.en).slice(0, 10))) : ''}</small><button class="linkb" type="button" data-path-idea-x="${esc(i.id)}">Sacar</button></li>`).join('')}</ul>` : '<p class="empty">Ninguna por ahora. Cuando se te ocurra algo, anotalo acá en vez de arrancarlo.</p>'}
+        ${p.revision ? `<span class="lbl">Se revisan el ${esc(fmtD(p.revision, {day: 'numeric', month: 'long'}))}</span>` : ''}
+      </section>
+    </div>
+  </div>`;
+  keepTyping(box, () => { box.innerHTML = html; });
+}
+function pathWrite(fn, okMsg){
+  if (!db){ pmsg('No se puede guardar desde esta vista.', 'err'); return; }
+  if (pathDoc) fn(pathDoc);
+  renderPath();
+  writeChain = writeChain.then(() => db.doc('cerebro/path').mutate(d => { d = d && typeof d === 'object' ? d : {}; fn(d); return d; }))
+    .then(() => { if (okMsg) pmsg(okMsg, 'ok'); })
+    .catch(() => pmsg('No se pudo guardar. Revisá la conexión.', 'err'));
+}
+
 /* ---------- Páginas ---------- */
-const PAGES = {inicio: 'pg-inicio', tareas: 'pg-tareas', habitos: 'pg-habitos', finanzas: 'pg-finanzas', dieta: 'pg-dieta', finales: 'pg-finales', negocio: 'pg-negocio', metas: 'pg-metas', socio: 'pg-socio'};
+const PAGES = {inicio: 'pg-inicio', tareas: 'pg-tareas', habitos: 'pg-habitos', finanzas: 'pg-finanzas', dieta: 'pg-dieta', finales: 'pg-finales', negocio: 'pg-negocio', metas: 'pg-metas', path: 'pg-path', socio: 'pg-socio'};
 function setPage(p, push){
   if (!PAGES[p]) p = 'inicio';
   page = p;
@@ -1858,7 +2022,7 @@ function setPage(p, push){
 }
 window.addEventListener('popstate', () => setPage(location.hash.slice(1) || 'inicio', false));
 function pmsg(t, cls, extra){
-  const m = $({habitos: 'h-msg', finanzas: 'f-msg', dieta: 'd-msg', socio: 's-msg', finales: 'fi-msg', negocio: 'n-msg', metas: 'me-msg', inicio: 'msg'}[page] || 't-msg'); if (!m) return;
+  const m = $({habitos: 'h-msg', finanzas: 'f-msg', dieta: 'd-msg', socio: 's-msg', finales: 'fi-msg', negocio: 'n-msg', metas: 'me-msg', path: 'pa-msg', inicio: 'msg'}[page] || 't-msg'); if (!m) return;
   m.className = 'msg' + (cls ? ' ' + cls : '');
   m.innerHTML = esc(t || '') + (extra || '');
 }
@@ -3594,7 +3758,7 @@ function subscribeAll(){
     plataDoc = p; plata = p; pagos = g && g.items ? g : {items:{}}; loaded.p = true; mRender();
   });
   db.collection('cerebro').onSnapshot(snap => {
-    let e = null, mn = null, ag = null; snap.docs.forEach(d => { if (d.id === 'estado') e = d.data(); if (d.id === 'socio') socio = d.data(); if (d.id === 'manana') mn = d.data(); if (d.id === 'agenda') ag = d.data(); });
+    let e = null, mn = null, ag = null; snap.docs.forEach(d => { if (d.id === 'estado') e = d.data(); if (d.id === 'socio') socio = d.data(); if (d.id === 'manana') mn = d.data(); if (d.id === 'agenda') ag = d.data(); if (d.id === 'path') pathDoc = d.data(); });
     estadoRaw = e; mananaRaw = mn; agendaRaw = ag; loaded.e = true; mRender();
   });
   db.collection('ticks').onSnapshot(snap => {
