@@ -301,6 +301,15 @@ section[id]{scroll-margin-top:16px}
   .phitos li{grid-template-columns:1fr;gap:8px;padding:14px 0 0;border-bottom:0;border-top:2px solid var(--line2)}
   .phitos li:first-child{border-top-color:var(--fg)}
 }
+.phero{display:grid;gap:18px}
+.phtx{display:grid;gap:16px;min-width:0;align-content:start}
+.pvis{margin:0;display:grid;gap:8px;justify-items:start}
+.pvis img{display:block;width:100%;height:auto;border-radius:14px;background:var(--track)}
+.pvis .linkb{margin-left:0;font-size:13.5px}
+.pvis .pvph{width:100%;aspect-ratio:4/5;border-radius:14px;background:var(--track)}
+@media (min-width:900px){.phero.con{grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}}
+.phoy{margin:0;padding:12px 14px;border:1px solid rgba(var(--fg-rgb),.45);border-radius:12px;font-size:15.5px;line-height:1.4;max-width:62ch}
+.phoy b{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .pruta{list-style:none;margin:0;padding:0;display:grid}
 .pe{position:relative;padding:0 0 24px 34px}
 .pe::before{content:"";position:absolute;left:9px;top:10px;bottom:-6px;border-left:2px dashed var(--line2)}
@@ -1960,11 +1969,21 @@ function renderPath(){
     return `<li class="pe${cls}"><span class="pdot" aria-hidden="true"></span><button class="peh" type="button" data-path-et="${esc(e.id)}" aria-expanded="${ab}" aria-controls="pe-${esc(e.id)}"><b>${esc(e.titulo)}</b>${e.id === act ? '<span class="chip">Ahora</span>' : ''}<span class="pc num">${ps.length ? `${hechos} de ${ps.length}` : ''}</span><span class="pq">${esc(e.cuando || '')}</span></button>${cuerpo}</li>`;
   }).join('');
   const ideas = (Array.isArray(p.ideas) ? p.ideas : []).filter(i => i && !i.fuera);
+  // El paso de hoy: el que dejó tu socio para hoy o, si no hay, el primero sin tachar de la etapa actual
+  const sig = (Array.isArray(eAct.pasos) ? eAct.pasos : []).find(x => !x.hecho);
+  const hoyTx = p.hoy && p.hoy.fecha === t && p.hoy.texto ? p.hoy.texto : sig ? sig.t : '';
+  const v = p.vision && p.vision.path ? p.vision : null, vUrl = v ? pathVisionUrl(v.path) : null;
+  const subir = t => `<label class="${v ? 'linkb' : 'btn ghost sm'} dfile">${t}<input type="file" accept="image/*" data-pvision hidden></label>`;
   const html = `
-  <section class="panel">
-    <p class="pnorte">${esc(p.norte || '')}</p>
-    ${p.vehiculo ? `<p class="pveh">${esc(p.vehiculo)}</p>` : ''}
-    ${hitos}
+  <section class="panel phero${v ? ' con' : ''}">
+    <div class="phtx">
+      <p class="pnorte">${esc(p.norte || '')}</p>
+      ${p.vehiculo ? `<p class="pveh">${esc(p.vehiculo)}</p>` : ''}
+      ${hoyTx ? `<p class="phoy"><b>Tu paso de hoy</b>${esc(hoyTx)}</p>` : ''}
+      ${hitos}
+      ${v ? '' : `<div>${subir('Subir tu vision board')}</div>`}
+    </div>
+    ${v ? `<figure class="pvis">${vUrl ? `<img src="${esc(vUrl)}" alt="Tu vision board">` : '<div class="pvph" aria-hidden="true"></div>'}${subir('Cambiar imagen')}</figure>` : ''}
   </section>
   <div class="tcols">
     <section class="panel">
@@ -1996,6 +2015,55 @@ function renderPath(){
     </div>
   </div>`;
   keepTyping(box, () => { box.innerHTML = html; });
+}
+// Vision board: saca las franjas negras de arriba y abajo (capturas de pantalla), achica y devuelve un JPEG
+async function visionJpeg(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const w = im.naturalWidth, h = im.naturalHeight, sw = Math.min(240, w), sh = Math.max(1, Math.round(h * sw / w));
+    const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
+    const sx = sc.getContext('2d', {willReadFrequently: true}); sx.drawImage(im, 0, 0, sw, sh);
+    const d = sx.getImageData(0, 0, sw, sh).data, on = i => Math.max(d[i], d[i + 1], d[i + 2]) > 28;
+    const fila = y => { let n = 0; for (let x = 0; x < sw; x++) if (on((y * sw + x) * 4)) n++; return n / sw > .015; };
+    const col = x => { let n = 0; for (let y = 0; y < sh; y++) if (on((y * sw + x) * 4)) n++; return n / sh > .015; };
+    let y0 = 0, y1 = sh - 1, x0 = 0, x1 = sw - 1;
+    while (y0 < y1 && !fila(y0)) y0++;
+    while (y1 > y0 && !fila(y1)) y1--;
+    while (x0 < x1 && !col(x0)) x0++;
+    while (x1 > x0 && !col(x1)) x1--;
+    const k = w / sw;
+    let cx = Math.floor(x0 * k), cy = Math.floor(y0 * k), cw = Math.min(w, Math.ceil((x1 + 1) * k)) - cx, ch = Math.min(h, Math.ceil((y1 + 1) * k)) - cy;
+    if (cw < w * .3 || ch < h * .3){ cx = 0; cy = 0; cw = w; ch = h; }
+    const r = Math.min(1, 1800 / Math.max(cw, ch));
+    const c = document.createElement('canvas'); c.width = Math.round(cw * r); c.height = Math.round(ch * r);
+    c.getContext('2d').drawImage(im, cx, cy, cw, ch, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', .86));
+  } finally { URL.revokeObjectURL(url); }
+}
+// Va al almacenamiento privado (el mismo de las fotos de Dieta), nunca al código público
+async function pathSubirVision(file){
+  const blob = await visionJpeg(file);
+  const path = `vision/${today()}-${rid()}.jpg`;
+  const {error} = await sb.storage.from('dieta').upload(path, blob, {contentType: 'image/jpeg', upsert: false});
+  if (error) throw error;
+  dUrls.set(path, {url: URL.createObjectURL(blob), hasta: Date.now() + 36e5});
+  const en = iso();
+  pathWrite(d => { d.vision = {path, en}; }, 'Vision board guardado.');
+}
+let pvPend = false;
+function pathVisionUrl(path){
+  const c = dUrls.get(path);
+  if (c && c.hasta > Date.now() + 6e4) return c.url;
+  if (!pvPend && typeof sb !== 'undefined' && sb){
+    pvPend = true;
+    sb.storage.from('dieta').createSignedUrls([path], 3600).then(({data}) => {
+      let ok = false;
+      (data || []).forEach(x => { if (x.signedUrl){ dUrls.set(x.path || path, {url: x.signedUrl, hasta: Date.now() + 3500e3}); ok = true; } });
+      pvPend = false; if (ok && page === 'path') renderPath();
+    }).catch(() => { pvPend = false; });
+  }
+  return null;
 }
 function pathWrite(fn, okMsg){
   if (!db){ pmsg('No se puede guardar desde esta vista.', 'err'); return; }
@@ -3035,6 +3103,13 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('change', async e => {
+  if (page === 'path' && e.target.matches('[data-pvision]') && e.target.files && e.target.files[0]){
+    if (!db){ pmsg('No se puede guardar desde esta vista.', 'err'); return; }
+    pmsg('Subiendo tu vision board…');
+    try { await pathSubirVision(e.target.files[0]); }
+    catch (er) { pmsg('No se pudo subir la imagen. Si es HEIC, exportala como JPG y probá de nuevo.', 'err'); }
+    return;
+  }
   if (page !== 'dieta') return;
   const t = e.target;
   if (t.id === 'd-fecha'){ dSelect(t.value || today()); return; }
