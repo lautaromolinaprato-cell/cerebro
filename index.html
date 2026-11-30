@@ -2465,13 +2465,17 @@ function gastadoCat(m, cat){
   const t = normCat(cat) === 'tarjeta';
   return movsMes(m).filter(x => x.tipo === 'gasto' && x.moneda === 'ARS' && (t ? esTarjeta(x) : normCat(x.categoria) === normCat(cat))).reduce((s, x) => s + (+x.monto || 0), 0);
 }
+// Regla del 30/11: lo grande se compra con lo que vendés. El límite Compras = sus $ + lo que vendió ese mes (Ventas tildadas).
+const vendidoMes = m => sumM(finItems(m, 'venta').filter(v => v.hecho));
+const esCompras = e => normCat(e.nombre) === 'compras' || e.clave === 'compras';
+const topeLim = (m, e) => (+e.monto || 0) + (esCompras(e) ? vendidoMes(m) : 0);
 // Desde el 30/11 (pedido de Lauti): lo que entró menos lo que salió de verdad en el mes, en pesos,
 // según "Gastos e ingresos del mes". Los dólares son ahorro y no cuentan. Abajo, cuánto usó de cada límite.
 function finCalc(m){
   const ing = finItems(m, 'ingreso'), fij = finItems(m, 'fijo'), ese = finItems(m, 'esencial'), tar = finItems(m, 'tarjeta');
   const ms = movsMes(m), sumT = (t, mon) => ms.filter(x => x.tipo === t && x.moneda === mon).reduce((s, x) => s + (+x.monto || 0), 0);
   const entro = sumT('ingreso', 'ARS'), salio = sumT('gasto', 'ARS'), usdAhorro = sumT('gasto', 'USD'), queda = entro - salio;
-  const lim = ese.map(e => ({nombre: e.nombre, gastado: gastadoCat(m, e.nombre), tope: +e.monto || 0}));
+  const lim = ese.map(e => ({nombre: e.nombre, gastado: gastadoCat(m, e.nombre), tope: topeLim(m, e), ventas: esCompras(e) ? vendidoMes(m) : 0}));
   const tarTope = sumM(ing.filter(i => normCat(i.nombre) === 'tarjeta' || i.clave === 'tarjeta-disp'));
   if (tarTope > 0 && !lim.some(l => normCat(l.nombre) === 'tarjeta')) lim.push({nombre: 'Tarjeta', gastado: gastadoCat(m, 'Tarjeta'), tope: tarTope});
   // Abajo de las cuentas (pedido del 30/11): saldo después de todos los gastos = te quedan − cuentas sin pagar
@@ -2596,10 +2600,10 @@ function fRow(i, m, extraPill){
   const sec = i.seccion, hoyM = today().slice(0, 7), dd = new Date().getDate();
   if (fEdit === i.id) return `<div class="frow-edit">${fItemForm(sec, i)}</div>`;
   if (sec === 'esencial'){
-    const g = gastadoCat(m, i.nombre), p = +i.monto || 0, r = p - g;
+    const g = gastadoCat(m, i.nombre), p = topeLim(m, i), r = p - g, vd = esCompras(i) ? vendidoMes(m) : 0;
     const esp = m === hoyM ? dd / diasMes(m + '-01') : (m < hoyM ? 1 : 0);
     const t2 = !p ? '' : g > p ? 'bad' : g / p > Math.max(esp, .1) + .15 ? 'warn' : 'good';
-    return `<div class="row nock"><div class="nm"><button class="t ft" type="button" data-fedit="${esc(i.id)}">${esc(i.nombre)}</button><span>${g ? `Gastaste ${money(g)} · ${r >= 0 ? 'quedan ' + money(r) : 'te pasaste ' + money(-r)}` : 'Sin gastos anotados'}${i.nota ? ' · ' + esc(i.nota) : ''}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${p ? Math.min(100, Math.round(g / p * 100)) : 0}%"></i></div></div><div class="am num">${money(p)}</div></div>`;
+    return `<div class="row nock"><div class="nm"><button class="t ft" type="button" data-fedit="${esc(i.id)}">${esc(i.nombre)}</button><span>${g ? `Gastaste ${money(g)} · ${r >= 0 ? 'quedan ' + money(r) : 'te pasaste ' + money(-r)}` : 'Sin gastos anotados'}${vd ? ` · ${money(i.monto)} tuyos + ${money(vd)} de ventas` : ''}${i.nota ? ' · ' + esc(i.nota) : ''}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${p ? Math.min(100, Math.round(g / p * 100)) : 0}%"></i></div></div><div class="am num">${money(p)}</div></div>`;
   }
   let pill = extraPill || '';
   const cta = sec === 'fijo' || sec === 'tarjeta';
@@ -2671,7 +2675,7 @@ function fResumenHtml(){
   const limRows = c.lim.map(l => {
     const r = l.tope - l.gastado, pct = l.tope ? Math.min(100, Math.round(l.gastado / l.tope * 100)) : 0;
     const t2 = !l.tope ? '' : l.gastado > l.tope ? 'bad' : l.gastado / l.tope > Math.max(esp, .1) + .15 ? 'warn' : 'good';
-    return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
+    return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}${l.ventas ? ` · incluye ${money(l.ventas)} de lo que vendiste` : ''}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
   }).join('');
   const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar algo de la lista (una cuenta, un ingreso, una compra o una venta) lo anota solo en tus movimientos; tocá el monto de una cuenta para cambiarlo. Te aviso el día antes de las que pagás a mano.'].filter(Boolean).join(' ');
   const top = armar + `<section class="panel fq">
@@ -2688,7 +2692,7 @@ function fResumenHtml(){
     ${fCuentasHtml(m, c)}
     <p class="vnota">${esc(notas)}</p>
   </section>`;
-  const izq = fSeccion(m, 'ingreso') + fSeccion(m, 'esencial', {head: (its, tot) => its.length ? `${money(gastEse)} de ${money(tot)}` : ''});
+  const izq = fSeccion(m, 'ingreso') + fSeccion(m, 'esencial', {head: its => its.length ? `${money(gastEse)} de ${money(its.reduce((x, e) => x + topeLim(m, e), 0))}` : ''});
   const der = fSeccion(m, 'compra', {head: () => pendC ? `${money(pendC)} pendiente` : '', pill: fComprasPill(m, c.queda)}) + fSeccion(m, 'venta', {head: () => `${money(vendible)} posibles${vendido ? ' · ' + money(vendido) + ' vendido' : ''}`}) ;
   return top + fGraficoHtml(m) + `<div class="tcols"><div class="side">${izq}</div><div class="side">${der}${fMovsHtml(m)}</div></div>`;
 }
