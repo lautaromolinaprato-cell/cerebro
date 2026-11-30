@@ -2487,8 +2487,8 @@ const fUntick = {};
 function fFechaMes(m){ const h = today(), hm = h.slice(0, 7); return m === hm ? h : m < hm ? m + '-' + String(diasMes(m + '-01')).padStart(2, '0') : m + '-01'; }
 function fSetHecho(i, val){
   fUpd('fin_items', i, {hecho: !!val});
-  const esIng = i.seccion === 'ingreso' && i.clave !== 'ventas-routly';
-  if (i.seccion !== 'fijo' && i.seccion !== 'tarjeta' && !esIng) return;
+  const esIng = i.seccion === 'ingreso' && i.clave !== 'ventas-routly', esCompra = i.seccion === 'compra';
+  if (i.seccion !== 'fijo' && i.seccion !== 'tarjeta' && !esIng && !esCompra) return;
   const ligados = M.fin.movs.filter(x => x.item_id === i.id);
   if (!val){
     if (!ligados.length) return;
@@ -2517,7 +2517,8 @@ function fSetHecho(i, val){
     return;
   }
   const tarj = i.seccion === 'tarjeta' || i.medio === 'tarjeta';
-  fIns('fin_movimientos', M.fin.movs, {id: uuid(), fecha: fFechaMes(i.mes), tipo: 'gasto', monto: +i.monto, moneda: 'ARS', categoria: i.seccion === 'tarjeta' ? 'Tarjeta' : 'Gastos fijos', nota: String(i.nombre).slice(0, 120), medio: tarj ? 'tarjeta' : null, item_id: i.id, creado_en: iso()});
+  fIns('fin_movimientos', M.fin.movs, {id: uuid(), fecha: fFechaMes(i.mes), tipo: 'gasto', monto: +i.monto, moneda: 'ARS', categoria: i.seccion === 'tarjeta' ? 'Tarjeta' : esCompra ? 'Compras' : 'Gastos fijos', nota: String(i.nombre).slice(0, 120), medio: tarj ? 'tarjeta' : null, item_id: i.id, creado_en: iso()});
+  if (esCompra){ const l = finCalc(i.mes).lim.find(x => normCat(x.nombre) === 'compras'); pmsg(`Anotado: compraste ${i.nombre} (${money(i.monto)})${tarj ? ' con tarjeta' : ''}.${l ? ` Compras: ${money(l.gastado)} de ${money(l.tope)}.` : ''}`, l && l.gastado > l.tope ? 'err' : 'ok'); return; }
   pmsg(`Anotado: pagaste ${i.nombre} (${money(i.monto)})${tarj ? ' con tarjeta' : ''}.`, 'ok');
 }
 // Cotización del dólar: la del mes o, si no hay, la del último mes cargado
@@ -2581,7 +2582,7 @@ function fArmarMes(m){
 function fItemForm(sec, it){
   const pre = it ? 'fe-' + it.id : 'fa-' + sec;
   const extra = sec === 'compra'
-    ? `<select id="${pre}-p" aria-label="Prioridad">${['Alta', 'Media', 'Baja'].map(p => `<option${it && it.prioridad === p || (!it && p === 'Media') ? ' selected' : ''}>${p}</option>`).join('')}</select>`
+    ? `<select id="${pre}-p" aria-label="Prioridad">${['Alta', 'Media', 'Baja'].map(p => `<option${it && it.prioridad === p || (!it && p === 'Media') ? ' selected' : ''}>${p}</option>`).join('')}</select><label class="mvl fchk"><input id="${pre}-t" type="checkbox"${it && it.medio === 'tarjeta' ? ' checked' : ''}>Con tarjeta</label>`
     : (sec === 'ingreso' || sec === 'fijo') ? `<label class="mvl">Vence el día<input id="${pre}-v" type="number" min="1" max="31" inputmode="numeric" value="${it && it.vence ? it.vence : ''}" style="width:70px"></label>${sec === 'fijo' ? `<label class="mvl fchk"><input id="${pre}-t" type="checkbox"${it && it.medio === 'tarjeta' ? ' checked' : ''}>Lo pago con tarjeta</label><label class="mvl fchk"><input id="${pre}-a" type="checkbox"${it && it.avisar ? ' checked' : ''}>Avisarme el día antes</label>` : ''}` : '';
   return `<form class="inl mvf fform" data-mform="${it ? 'fedit' : 'fadd'}" data-sec="${sec}"${it ? ` data-id="${esc(it.id)}"` : ''} autocomplete="off">
     <input id="${pre}-n" type="text" maxlength="120" placeholder="${sec === 'esencial' ? 'Categoría (ej: Comida)' : 'Qué es'}" value="${it ? esc(it.nombre) : ''}" aria-label="Nombre">
@@ -2610,7 +2611,7 @@ function fRow(i, m, extraPill){
   const ct = CHECK_TXT[sec];
   const sub = (cta
     ? [i.vence ? 'Vence el ' + i.vence : '', i.medio === 'tarjeta' || sec === 'tarjeta' ? 'Con tarjeta' : '', i.avisar && !i.hecho && i.vence > 1 ? 'Te aviso el ' + (i.vence - 1) : '', i.nota ? esc(i.nota) : '']
-    : [i.hecho ? ct[0] : (i.vence ? 'Vence el ' + i.vence : ''), sec === 'compra' && i.prioridad ? 'Prioridad ' + i.prioridad.toLowerCase() : '', i.nota ? esc(i.nota) : '']).filter(Boolean).join(' · ');
+    : [i.hecho ? ct[0] : (i.vence ? 'Vence el ' + i.vence : ''), sec === 'compra' && i.prioridad ? 'Prioridad ' + i.prioridad.toLowerCase() : '', sec === 'compra' && i.medio === 'tarjeta' ? 'Con tarjeta' : '', i.nota ? esc(i.nota) : '']).filter(Boolean).join(' · ');
   return `<div class="row${i.hecho ? ' done' : ''}${justRef === 'fin:' + i.id ? ' just' : ''}"><button class="ck" type="button" data-fk="${esc(i.id)}" aria-pressed="${!!i.hecho}" aria-label="${i.hecho ? 'Desmarcar' : ct[1]}: ${esc(i.nombre)}">${CK}</button><div class="nm"><button class="t ft" type="button" data-fedit="${esc(i.id)}">${esc(i.nombre)}</button><span>${sub}</span></div><div class="am num">${cta ? `<button class="t ft fmonto" type="button" data-fedit="${esc(i.id)}" title="Cambiar el monto">${i.monto != null ? money(i.monto) : 'Poner monto'}</button>` : i.monto != null ? money(i.monto) : ''}${pill}</div></div>`;
 }
 function fSeccion(m, sec, opts){
