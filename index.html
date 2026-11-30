@@ -589,6 +589,11 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
 .fcas>div.sub2{color:var(--muted);font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:2px}
 .fcas>div.tot{color:var(--fg);font-weight:800;border-top:1px solid var(--line2);padding-top:6px}
 .fcas b{font-weight:600}
+.fcas b.neg{color:var(--bad)}
+.fcas>div.pend{padding-top:0;font-size:12.5px;color:var(--muted)}
+.fcas>div.tot+div{margin-top:6px}
+.fchk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);cursor:pointer;flex:0 0 auto;white-space:nowrap}
+label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--fg);cursor:pointer}
 .fadd{margin-left:0;justify-self:start}
 .fform{grid-column:1/-1}
 .frow-edit{padding:8px 0;border-top:1px solid var(--line)}
@@ -965,7 +970,7 @@ function plataDone(ref){
   return plataBase(ref);
 }
 function setPlata(ref, val){
-  if (plata && plata._t){ const r = finRef(ref, plata.mes); if (r){ justRef = val ? ref : null; fUpd('fin_items', r, {hecho: !!val}); } return; }
+  if (plata && plata._t){ const r = finRef(ref, plata.mes); if (r){ justRef = val ? ref : null; fSetHecho(r, !!val); } return; }
   const items = Object.assign({}, pagos.items || {});
   items[ref] = {hecho: !!val, en: iso()};
   pagos = {mes: (plata && plata.mes) || today().slice(0,7), items};
@@ -1716,8 +1721,8 @@ async function mLoad(){
       selAll('plan_block_dias', 'id,plan_block_id,fecha,cancelado,completado', q => q.eq('eliminado', false)),
       selAll('habits', 'id,nombre,icono,meta_semanal,color,orden,archivado,creado_en', q => q.eq('eliminado', false)),
       selAll('habit_logs', 'habit_id,fecha', q => q.eq('eliminado', false).eq('completado', true).gte('fecha', desde)),
-      selAll('fin_items', 'id,mes,seccion,clave,nombre,monto,hecho,vence,prioridad,nota,orden', q => q.eq('eliminado', false)),
-      selAll('fin_movimientos', 'id,fecha,tipo,monto,moneda,categoria,nota,creado_en', q => q.eq('eliminado', false)),
+      selAll('fin_items', 'id,mes,seccion,clave,nombre,monto,hecho,vence,prioridad,nota,orden,medio', q => q.eq('eliminado', false)),
+      selAll('fin_movimientos', 'id,fecha,tipo,monto,moneda,categoria,nota,creado_en,medio,item_id', q => q.eq('eliminado', false)),
       selAll('fin_cuentas', 'id,nombre,moneda,saldo,saldo_fecha,nota,orden', q => q.eq('eliminado', false)),
       selAll('fin_cuenta_movs', 'id,cuenta_id,fecha,tipo,monto,saldo,nota,creado_en', q => q.eq('eliminado', false)),
       selAll('fin_cotizaciones', 'id,mes,usd,fecha,nota', q => q.eq('eliminado', false)),
@@ -2452,7 +2457,12 @@ const normCat = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀
 const sumM = arr => arr.reduce((s, i) => s + (+i.monto || 0), 0);
 const usd = n => 'USD ' + nf(n, 2);
 const slug = s => normCat(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || rid();
-function gastadoCat(m, cat){ return movsMes(m).filter(x => x.tipo === 'gasto' && x.moneda === 'ARS' && normCat(x.categoria) === normCat(cat)).reduce((s, x) => s + (+x.monto || 0), 0); }
+// Lo pagado con tarjeta (medio 'tarjeta') suma en su categoría (ej: Nafta) y además en el límite Tarjeta (pedido del 30/11)
+const esTarjeta = x => normCat(x.categoria) === 'tarjeta' || x.medio === 'tarjeta';
+function gastadoCat(m, cat){
+  const t = normCat(cat) === 'tarjeta';
+  return movsMes(m).filter(x => x.tipo === 'gasto' && x.moneda === 'ARS' && (t ? esTarjeta(x) : normCat(x.categoria) === normCat(cat))).reduce((s, x) => s + (+x.monto || 0), 0);
+}
 // Desde el 30/11 (pedido de Lauti): lo que entró menos lo que salió de verdad en el mes, en pesos,
 // según "Gastos e ingresos del mes". Los dólares son ahorro y no cuentan. Abajo, cuánto usó de cada límite.
 function finCalc(m){
@@ -2462,7 +2472,41 @@ function finCalc(m){
   const lim = ese.map(e => ({nombre: e.nombre, gastado: gastadoCat(m, e.nombre), tope: +e.monto || 0}));
   const tarTope = sumM(ing.filter(i => normCat(i.nombre) === 'tarjeta' || i.clave === 'tarjeta-disp'));
   if (tarTope > 0 && !lim.some(l => normCat(l.nombre) === 'tarjeta')) lim.push({nombre: 'Tarjeta', gastado: gastadoCat(m, 'Tarjeta'), tope: tarTope});
-  return {ing, fij, ese, tar, entro, salio, usdAhorro, queda, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
+  // Tercer valor: lo que queda después de pagar las cuentas (fijos y cuotas que todavía no tildaste)
+  const pendientes = fij.concat(tar).filter(i => !i.hecho && +i.monto > 0), porPagar = sumM(pendientes), despues = queda - porPagar;
+  return {ing, fij, ese, tar, entro, salio, usdAhorro, queda, pendientes, porPagar, despues, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
+}
+// Tildar un fijo o una cuota anota el pago en "Gastos e ingresos del mes"; destildarlo lo saca.
+const fUntick = {};
+function fFechaMes(m){ const h = today(), hm = h.slice(0, 7); return m === hm ? h : m < hm ? m + '-' + String(diasMes(m + '-01')).padStart(2, '0') : m + '-01'; }
+function fSetHecho(i, val){
+  fUpd('fin_items', i, {hecho: !!val});
+  if (i.seccion !== 'fijo' && i.seccion !== 'tarjeta') return;
+  const ligados = M.fin.movs.filter(x => x.item_id === i.id);
+  if (!val){
+    if (!ligados.length) return;
+    fUntick[i.id] = ligados;
+    ligados.forEach(x => { const k = M.fin.movs.indexOf(x); if (k >= 0) M.fin.movs.splice(k, 1); });
+    render();
+    const ids = ligados.map(x => x.id);
+    mDo(() => sb.from('fin_movimientos').update({eliminado: true}).in('id', ids));
+    pmsg(`Saqué el pago de ${i.nombre} (${money(sumM(ligados))}) de los movimientos.`, '');
+    return;
+  }
+  if (ligados.length) return;
+  const vuelve = fUntick[i.id];
+  if (vuelve && vuelve.length){
+    delete fUntick[i.id];
+    vuelve.forEach(x => M.fin.movs.push(x));
+    render();
+    const ids = vuelve.map(x => x.id);
+    mDo(() => sb.from('fin_movimientos').update({eliminado: false}).in('id', ids));
+    return;
+  }
+  if (!(+i.monto > 0)) return;
+  const tarj = i.seccion === 'tarjeta' || i.medio === 'tarjeta';
+  fIns('fin_movimientos', M.fin.movs, {id: uuid(), fecha: fFechaMes(i.mes), tipo: 'gasto', monto: +i.monto, moneda: 'ARS', categoria: i.seccion === 'tarjeta' ? 'Tarjeta' : 'Gastos fijos', nota: String(i.nombre).slice(0, 120), medio: tarj ? 'tarjeta' : null, item_id: i.id, creado_en: iso()});
+  pmsg(`Anotado: pagaste ${i.nombre} (${money(i.monto)})${tarj ? ' con tarjeta' : ''}.`, 'ok');
 }
 // Cotización del dólar: la del mes o, si no hay, la del último mes cargado
 function cotMes(m){ return M.fin.cot.filter(c => c.mes <= m).sort((a, b) => b.mes.localeCompare(a.mes))[0] || M.fin.cot.slice().sort((a, b) => b.mes.localeCompare(a.mes))[0] || null; }
@@ -2496,7 +2540,7 @@ function fUndo(){
 }
 function fNuevoItem(m, sec, data){
   const orden = finItems(m, sec).reduce((x, i) => Math.max(x, i.orden ?? 0), -1) + 1;
-  const row = Object.assign({id: uuid(), mes: m, seccion: sec, clave: slug(data.nombre), nombre: data.nombre, monto: data.monto, hecho: false, vence: data.vence || null, prioridad: data.prioridad || null, nota: data.nota || null, orden}, {});
+  const row = Object.assign({id: uuid(), mes: m, seccion: sec, clave: slug(data.nombre), nombre: data.nombre, monto: data.monto, hecho: false, vence: data.vence || null, prioridad: data.prioridad || null, nota: data.nota || null, orden, medio: data.medio || null}, {});
   fIns('fin_items', M.fin.items, row);
 }
 // Arma un mes nuevo con lo del último mes que tenga datos
@@ -2513,7 +2557,7 @@ function fArmarMes(m){
     let nombre = i.nombre;
     const cu = i.seccion === 'tarjeta' && /(\d+)\s*\/\s*(\d+)/.exec(nombre || '');
     if (cu){ if (+cu[1] >= +cu[2]) continue; nombre = nombre.replace(cu[0], (+cu[1] + 1) + '/' + cu[2]); }
-    rows.push({ id: uuid(), mes: m, seccion: i.seccion, clave: i.clave, nombre, monto: i.monto, hecho: false, vence: i.vence, prioridad: i.prioridad, nota: i.nota, orden: i.orden });
+    rows.push({ id: uuid(), mes: m, seccion: i.seccion, clave: i.clave, nombre, monto: i.monto, hecho: false, vence: i.vence, prioridad: i.prioridad, nota: i.nota, orden: i.orden, medio: i.medio || null });
   }
   rows.forEach(r => M.fin.items.push(r));
   render();
@@ -2526,7 +2570,7 @@ function fItemForm(sec, it){
   const pre = it ? 'fe-' + it.id : 'fa-' + sec;
   const extra = sec === 'compra'
     ? `<select id="${pre}-p" aria-label="Prioridad">${['Alta', 'Media', 'Baja'].map(p => `<option${it && it.prioridad === p || (!it && p === 'Media') ? ' selected' : ''}>${p}</option>`).join('')}</select>`
-    : (sec === 'ingreso' || sec === 'fijo') ? `<label class="mvl">Vence el día<input id="${pre}-v" type="number" min="1" max="31" inputmode="numeric" value="${it && it.vence ? it.vence : ''}" style="width:70px"></label>` : '';
+    : (sec === 'ingreso' || sec === 'fijo') ? `<label class="mvl">Vence el día<input id="${pre}-v" type="number" min="1" max="31" inputmode="numeric" value="${it && it.vence ? it.vence : ''}" style="width:70px"></label>${sec === 'fijo' ? `<label class="mvl fchk"><input id="${pre}-t" type="checkbox"${it && it.medio === 'tarjeta' ? ' checked' : ''}>Lo pago con tarjeta</label>` : ''}` : '';
   return `<form class="inl mvf fform" data-mform="${it ? 'fedit' : 'fadd'}" data-sec="${sec}"${it ? ` data-id="${esc(it.id)}"` : ''} autocomplete="off">
     <input id="${pre}-n" type="text" maxlength="120" placeholder="${sec === 'esencial' ? 'Categoría (ej: Comida)' : 'Qué es'}" value="${it ? esc(it.nombre) : ''}" aria-label="Nombre">
     <input id="${pre}-m" type="text" inputmode="decimal" placeholder="${sec === 'esencial' ? 'Presupuesto' : 'Monto'} (ej: 40k)" value="${it ? montoIn(it.monto) : ''}" aria-label="Monto" style="flex:0 1 150px">
@@ -2550,7 +2594,7 @@ function fRow(i, m, extraPill){
     pill = d < 0 ? '<span class="pill bad">Vencido</span>' : d === 0 ? '<span class="pill bad">Vence hoy</span>' : d <= 3 ? `<span class="pill warn">En ${d} ${d === 1 ? 'día' : 'días'}</span>` : '';
   }
   const ct = CHECK_TXT[sec];
-  const sub = [i.hecho ? ct[0] : (i.vence ? 'Vence el ' + i.vence : ''), sec === 'compra' && i.prioridad ? 'Prioridad ' + i.prioridad.toLowerCase() : '', i.nota ? esc(i.nota) : ''].filter(Boolean).join(' · ');
+  const sub = [i.hecho ? ct[0] : (i.vence ? 'Vence el ' + i.vence : ''), sec === 'fijo' && i.medio === 'tarjeta' ? 'Con tarjeta' : '', sec === 'compra' && i.prioridad ? 'Prioridad ' + i.prioridad.toLowerCase() : '', i.nota ? esc(i.nota) : ''].filter(Boolean).join(' · ');
   return `<div class="row${i.hecho ? ' done' : ''}${justRef === 'fin:' + i.id ? ' just' : ''}"><button class="ck" type="button" data-fk="${esc(i.id)}" aria-pressed="${!!i.hecho}" aria-label="${i.hecho ? 'Desmarcar' : ct[1]}: ${esc(i.nombre)}">${CK}</button><div class="nm"><button class="t ft" type="button" data-fedit="${esc(i.id)}">${esc(i.nombre)}</button><span>${sub}</span></div><div class="am num">${i.monto != null ? money(i.monto) : ''}${pill}</div></div>`;
 }
 function fSeccion(m, sec, opts){
@@ -2576,7 +2620,7 @@ function fMovsHtml(m){
   const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
   const sugeridas = [...new Set(finItems(m, 'esencial').map(e => e.nombre).concat(['Comida', 'Nafta', 'Salidas', 'Compras', 'Tarjeta', 'Gastos fijos', 'Peajes', 'Sueldo', 'Venta']))];
   const hoyF = today(), fDef = m === hoyF.slice(0, 7) ? hoyF : m + '-01';
-  const lista = (fVerMovs ? ms : ms.slice(0, 12)).map(x => `<div class="row nock mrow"><div class="nm"><b>${esc(x.categoria || 'Otros')}${x.nota ? ` <em>· ${esc(x.nota)}</em>` : ''}</b><span>${esc(fmtD(x.fecha, {weekday: 'short', day: 'numeric', month: 'short'}))}</span></div><div class="am num"><span class="${x.tipo === 'ingreso' ? 'mpos' : ''}">${x.tipo === 'ingreso' ? '+ ' : '− '}${x.moneda === 'USD' ? usd(x.monto) : money(x.monto)}</span><button class="x" type="button" data-fmdel="${esc(x.id)}" aria-label="Borrar movimiento">×</button></div></div>`).join('');
+  const lista = (fVerMovs ? ms : ms.slice(0, 12)).map(x => `<div class="row nock mrow"><div class="nm"><b>${esc(x.categoria || 'Otros')}${x.medio === 'tarjeta' && normCat(x.categoria) !== 'tarjeta' ? ' <em>· con tarjeta</em>' : ''}${x.nota ? ` <em>· ${esc(x.nota)}</em>` : ''}</b><span>${esc(fmtD(x.fecha, {weekday: 'short', day: 'numeric', month: 'short'}))}</span></div><div class="am num"><span class="${x.tipo === 'ingreso' ? 'mpos' : ''}">${x.tipo === 'ingreso' ? '+ ' : '− '}${x.moneda === 'USD' ? usd(x.monto) : money(x.monto)}</span><button class="x" type="button" data-fmdel="${esc(x.id)}" aria-label="Borrar movimiento">×</button></div></div>`).join('');
   return `<section class="panel" id="f-movs"><div class="ph"><h2>Gastos e ingresos del mes</h2><span class="lbl num">${ms.length ? `${ms.length} movimientos` : ''}</span></div>
     <form class="fmov" data-mform="fmov" autocomplete="off">
       <div class="seg" role="group" aria-label="Tipo">${segHtml('data-fmt', fMovTipo, [['gasto', 'Gasto'], ['ingreso', 'Ingreso']])}</div>
@@ -2585,6 +2629,7 @@ function fMovsHtml(m){
       <input id="fm-cat" type="text" list="fm-cats" maxlength="40" placeholder="Categoría" aria-label="Categoría">
       <datalist id="fm-cats">${sugeridas.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       <input id="fm-n" type="text" maxlength="120" placeholder="Nota (opcional)" aria-label="Nota">
+      ${fMovTipo === 'gasto' ? `<label class="mvl fchk"><input id="fm-t" type="checkbox">Con tarjeta</label>` : ''}
       <input id="fm-f" type="date" value="${fDef}" aria-label="Fecha">
       <button class="btn" type="submit">Anotar</button>
     </form>
@@ -2600,7 +2645,6 @@ function fResumenHtml(){
     const prev = [...new Set(M.fin.items.filter(i => i.mes < m).map(i => i.mes))].sort().pop();
     return `<section class="panel"><div class="ph"><h2>${esc(mesLabel(m))}</h2></div><p class="empty">Este mes todavía no está armado.</p>${prev ? `<button class="btn" type="button" data-farmar="${m}">Armar ${esc(capi(fmtD(m + '-01', {month: 'long'})))} con lo de ${esc(fmtD(prev + '-01', {month: 'long'}))}</button><p class="vnota">Copia ingresos, fijos, esenciales y cuotas sin marcar, y las compras y ventas pendientes. Después ajustás los montos.</p>` : ''}</section>${fGraficoHtml(m)}${fMovsHtml(m)}`;
   }
-  const porPagar = c.fij.concat(c.tar).filter(i => !i.hecho).reduce((s, i) => s + (+i.monto || 0), 0);
   const gastEse = c.ese.reduce((s, e) => s + gastadoCat(m, e.nombre), 0);
   const ventas = finItems(m, 'venta'), vendible = sumM(ventas.filter(v => !v.hecho)), vendido = sumM(ventas.filter(v => v.hecho));
   const compras = finItems(m, 'compra'), pendC = sumM(compras.filter(x => !x.hecho));
@@ -2612,7 +2656,8 @@ function fResumenHtml(){
     const t2 = !l.tope ? '' : l.gastado > l.tope ? 'bad' : l.gastado / l.tope > Math.max(esp, .1) + .15 ? 'warn' : 'good';
     return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
   }).join('');
-  const notas = [porPagar ? `Fijos y cuotas sin pagar: ${money(porPagar)} (todavía no salieron).` : '', c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale.'].filter(Boolean).join(' ');
+  const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar un fijo como pagado lo anota solo.'].filter(Boolean).join(' ');
+  const pendN = c.pendientes.map(i => i.nombre.replace(/\s*\(.*\)\s*$/, '')).join(', ');
   const top = armar + `<section class="panel fq">
     <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? 'Lo que entró menos lo que salió' : esc(mesLabel(m))}</span></div>
     <div class="fqbig num ${c.queda < 0 ? 'neg' : ''}">${money(c.queda)}</div>
@@ -2620,6 +2665,9 @@ function fResumenHtml(){
       <div><span>Entró</span><b class="num">${money(c.entro)}</b></div>
       <div><span>− Salió</span><b class="num">${money(c.salio)}</b></div>
       <div class="tot"><span>Te quedan</span><b class="num">${money(c.queda)}</b></div>
+      <div><span>− Cuentas que faltan pagar</span><b class="num">${money(c.porPagar)}</b></div>
+      ${c.pendientes.length ? `<div class="pend"><span>${esc(pendN)}</span></div>` : ''}
+      <div class="tot"><span>Después de pagar las cuentas</span><b class="num${c.despues < 0 ? ' neg' : ''}">${money(c.despues)}</b></div>
     </div>
     ${c.lim.length ? `<div class="ph" style="margin-top:16px"><h2>Tus límites</h2><span class="lbl">Cuánto usaste de lo que te pusiste</span></div><div class="sec">${limRows}</div>` : ''}
     <p class="vnota">${esc(notas)}</p>
@@ -3480,7 +3528,7 @@ document.addEventListener('click', e => {
   let b;
   if ((b = q('[data-fv]'))){ fv = b.dataset.fv; fEdit = fAdd = fCta = null; render(); return; }
   if ((b = q('[data-fnav]'))){ const n = +b.dataset.fnav; fmes = n === 0 ? today().slice(0, 7) : mesMas(fmes + '-01', n).slice(0, 7); fEdit = fAdd = null; fVerMovs = false; render(); return; }
-  if ((b = q('[data-fk]'))){ const i = M.fin.items.find(x => x.id === b.dataset.fk); if (i){ justRef = !i.hecho ? 'fin:' + i.id : null; fUpd('fin_items', i, {hecho: !i.hecho}); } return; }
+  if ((b = q('[data-fk]'))){ const i = M.fin.items.find(x => x.id === b.dataset.fk); if (i){ justRef = !i.hecho ? 'fin:' + i.id : null; fSetHecho(i, !i.hecho); } return; }
   if ((b = q('[data-fedit]'))){ fEdit = fEdit === b.dataset.fedit ? null : b.dataset.fedit; fAdd = null; render(); setTimeout(() => { const i = $('fe-' + fEdit + '-m'); if (i) i.focus(); }, 30); return; }
   if ((b = q('[data-fadd]'))){ fAdd = b.dataset.fadd; fEdit = null; render(); setTimeout(() => { const i = $(fAdd === 'cuenta' ? 'fn-n' : 'fa-' + fAdd + '-n'); if (i) i.focus(); }, 30); return; }
   if (q('[data-fcancel]')){ fEdit = fAdd = fCta = null; render(); return; }
@@ -3507,12 +3555,14 @@ document.addEventListener('submit', e => {
     if (Number.isNaN(monto)){ pmsg('El monto tiene que ser un número (ej: 40000, 40k o 40.000).', 'err'); return; }
     const vRaw = $(pre + '-v') ? parseInt(val(pre + '-v'), 10) : null, vence = vRaw >= 1 && vRaw <= 31 ? vRaw : null;
     const prioridad = $(pre + '-p') ? $(pre + '-p').value : null;
-    if (k === 'fadd'){ fAdd = null; fNuevoItem(fmes, sec, {nombre: nombre.slice(0, 120), monto, vence, prioridad, nota}); pmsg('Agregado.', 'ok'); }
+    const medio = $(pre + '-t') ? ($(pre + '-t').checked ? 'tarjeta' : null) : undefined;
+    if (k === 'fadd'){ fAdd = null; fNuevoItem(fmes, sec, {nombre: nombre.slice(0, 120), monto, vence, prioridad, nota, medio}); pmsg('Agregado.', 'ok'); }
     else {
       const i = M.fin.items.find(x => x.id === f.dataset.id); if (!i) return;
       const patch = {nombre: nombre.slice(0, 120), monto, nota};
       if ($(pre + '-v')) patch.vence = vence;
       if (prioridad) patch.prioridad = prioridad;
+      if (medio !== undefined) patch.medio = medio;
       fEdit = null; fUpd('fin_items', i, patch); pmsg('Guardado.', 'ok');
     }
     return;
@@ -3522,11 +3572,14 @@ document.addEventListener('submit', e => {
     if (!(monto > 0)){ pmsg('Poné cuánto (ej: 12.500 o 12,5k).', 'err'); return; }
     const fecha = /^\d{4}-\d{2}-\d{2}$/.test(val('fm-f')) ? val('fm-f') : today();
     const cat = val('fm-cat') || 'Otros';
-    const row = {id: uuid(), fecha, tipo: fMovTipo, monto, moneda: $('fm-c').value === 'USD' ? 'USD' : 'ARS', categoria: capi(cat).slice(0, 40), nota: val('fm-n').slice(0, 120) || null, creado_en: iso()};
+    const conT = fMovTipo === 'gasto' && ($('fm-t') && $('fm-t').checked || normCat(cat) === 'tarjeta');
+    const row = {id: uuid(), fecha, tipo: fMovTipo, monto, moneda: $('fm-c').value === 'USD' ? 'USD' : 'ARS', categoria: capi(cat).slice(0, 40), nota: val('fm-n').slice(0, 120) || null, medio: conT ? 'tarjeta' : null, item_id: null, creado_en: iso()};
     ['fm-m', 'fm-n', 'fm-cat'].forEach(id => { $(id).value = ''; });
+    if ($('fm-t')) $('fm-t').checked = false;
     fIns('fin_movimientos', M.fin.movs, row);
-    const ese = finItems(fecha.slice(0, 7), 'esencial').find(x => normCat(x.nombre) === normCat(row.categoria));
-    if (ese && row.tipo === 'gasto' && row.moneda === 'ARS'){ const g = gastadoCat(fecha.slice(0, 7), ese.nombre), r = (+ese.monto || 0) - g; pmsg(`Anotado. ${ese.nombre}: ${money(g)} de ${money(ese.monto)} · ${r >= 0 ? 'quedan ' + money(r) : 'te pasaste ' + money(-r)}.`, r >= 0 ? 'ok' : 'err'); }
+    // Avisa cómo quedó cada límite que tocó este gasto (ej: nafta con tarjeta → Nafta y Tarjeta)
+    const toca = row.tipo === 'gasto' && row.moneda === 'ARS' ? finCalc(fecha.slice(0, 7)).lim.filter(l => normCat(l.nombre) === 'tarjeta' ? esTarjeta(row) : normCat(l.nombre) === normCat(row.categoria)) : [];
+    if (toca.length){ const pas = toca.some(l => l.gastado > l.tope); pmsg('Anotado. ' + toca.map(l => `${l.nombre}: ${money(l.gastado)} de ${money(l.tope)} · ${l.tope - l.gastado >= 0 ? 'quedan ' + money(l.tope - l.gastado) : 'te pasaste ' + money(l.gastado - l.tope)}`).join('. ') + '.', pas ? 'err' : 'ok'); }
     else pmsg('Anotado.', 'ok');
     $('fm-m').focus();
     return;
