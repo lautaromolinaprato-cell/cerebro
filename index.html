@@ -3383,10 +3383,12 @@ document.addEventListener('click', e => {
 /* ---------- Finanzas: gráficos de gastos (como en Routly) ---------- */
 const GRIS = [1, .72, .52, .36, .24, .14];
 function fGastosMes(m){
-  const cot = cotMes(m), tc = cot ? +cot.usd : 0, porCat = {};
+  // Solo pesos: lo que se paga en dólares sale de los ahorros (pedido del 30/11), igual que en "Te quedan"
+  const porCat = {};
   let tot = 0, ing = 0;
   movsMes(m).forEach(x => {
-    const v = x.moneda === 'USD' ? (+x.monto || 0)*tc : (+x.monto || 0);
+    if (x.moneda === 'USD') return;
+    const v = +x.monto || 0;
     if (x.tipo === 'ingreso'){ ing += v; return; }
     if (x.tipo !== 'gasto') return;
     const k = String(x.categoria || '').trim() || 'Otros';
