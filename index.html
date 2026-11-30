@@ -590,7 +590,8 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
 .fcas>div.tot{color:var(--fg);font-weight:800;border-top:1px solid var(--line2);padding-top:6px}
 .fcas b{font-weight:600}
 .fcas b.neg{color:var(--bad)}
-.fcas>div.pend{padding-top:0;font-size:12.5px;color:var(--muted)}
+.fcas small{font-size:12px;color:var(--muted);font-weight:400}
+.fsubh{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 2px}
 .fcas>div.tot+div{margin-top:6px}
 .fchk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);cursor:pointer;flex:0 0 auto;white-space:nowrap}
 label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--fg);cursor:pointer}
@@ -1721,7 +1722,7 @@ async function mLoad(){
       selAll('plan_block_dias', 'id,plan_block_id,fecha,cancelado,completado', q => q.eq('eliminado', false)),
       selAll('habits', 'id,nombre,icono,meta_semanal,color,orden,archivado,creado_en', q => q.eq('eliminado', false)),
       selAll('habit_logs', 'habit_id,fecha', q => q.eq('eliminado', false).eq('completado', true).gte('fecha', desde)),
-      selAll('fin_items', 'id,mes,seccion,clave,nombre,monto,hecho,vence,prioridad,nota,orden,medio', q => q.eq('eliminado', false)),
+      selAll('fin_items', 'id,mes,seccion,clave,nombre,monto,hecho,vence,prioridad,nota,orden,medio,avisar', q => q.eq('eliminado', false)),
       selAll('fin_movimientos', 'id,fecha,tipo,monto,moneda,categoria,nota,creado_en,medio,item_id', q => q.eq('eliminado', false)),
       selAll('fin_cuentas', 'id,nombre,moneda,saldo,saldo_fecha,nota,orden', q => q.eq('eliminado', false)),
       selAll('fin_cuenta_movs', 'id,cuenta_id,fecha,tipo,monto,saldo,nota,creado_en', q => q.eq('eliminado', false)),
@@ -2472,9 +2473,12 @@ function finCalc(m){
   const lim = ese.map(e => ({nombre: e.nombre, gastado: gastadoCat(m, e.nombre), tope: +e.monto || 0}));
   const tarTope = sumM(ing.filter(i => normCat(i.nombre) === 'tarjeta' || i.clave === 'tarjeta-disp'));
   if (tarTope > 0 && !lim.some(l => normCat(l.nombre) === 'tarjeta')) lim.push({nombre: 'Tarjeta', gastado: gastadoCat(m, 'Tarjeta'), tope: tarTope});
-  // Tercer valor: lo que queda después de pagar las cuentas (fijos y cuotas que todavía no tildaste)
-  const pendientes = fij.concat(tar).filter(i => !i.hecho && +i.monto > 0), porPagar = sumM(pendientes), despues = queda - porPagar;
-  return {ing, fij, ese, tar, entro, salio, usdAhorro, queda, pendientes, porPagar, despues, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
+  // Abajo de las cuentas (pedido del 30/11): saldo después de todos los gastos = te quedan − cuentas sin pagar
+  // − lo que falta para llegar al 100% de cada límite (comida, nafta, salidas). Lo pasado de un límite ya está en "Salió".
+  const pendientes = fij.concat(tar).filter(i => !i.hecho && +i.monto > 0), porPagar = sumM(pendientes);
+  const limEse = lim.filter(l => normCat(l.nombre) !== 'tarjeta').map(l => Object.assign({}, l, {falta: Math.max(0, l.tope - l.gastado)}));
+  const saldoFinal = queda - porPagar - limEse.reduce((s, l) => s + l.falta, 0);
+  return {ing, fij, ese, tar, entro, salio, usdAhorro, queda, pendientes, porPagar, limEse, saldoFinal, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
 }
 // Tildar un fijo o una cuota anota el pago en "Gastos e ingresos del mes"; destildarlo lo saca.
 const fUntick = {};
@@ -2540,7 +2544,7 @@ function fUndo(){
 }
 function fNuevoItem(m, sec, data){
   const orden = finItems(m, sec).reduce((x, i) => Math.max(x, i.orden ?? 0), -1) + 1;
-  const row = Object.assign({id: uuid(), mes: m, seccion: sec, clave: slug(data.nombre), nombre: data.nombre, monto: data.monto, hecho: false, vence: data.vence || null, prioridad: data.prioridad || null, nota: data.nota || null, orden, medio: data.medio || null}, {});
+  const row = Object.assign({id: uuid(), mes: m, seccion: sec, clave: slug(data.nombre), nombre: data.nombre, monto: data.monto, hecho: false, vence: data.vence || null, prioridad: data.prioridad || null, nota: data.nota || null, orden, medio: data.medio || null, avisar: !!data.avisar}, {});
   fIns('fin_items', M.fin.items, row);
 }
 // Arma un mes nuevo con lo del último mes que tenga datos
@@ -2557,7 +2561,7 @@ function fArmarMes(m){
     let nombre = i.nombre;
     const cu = i.seccion === 'tarjeta' && /(\d+)\s*\/\s*(\d+)/.exec(nombre || '');
     if (cu){ if (+cu[1] >= +cu[2]) continue; nombre = nombre.replace(cu[0], (+cu[1] + 1) + '/' + cu[2]); }
-    rows.push({ id: uuid(), mes: m, seccion: i.seccion, clave: i.clave, nombre, monto: i.monto, hecho: false, vence: i.vence, prioridad: i.prioridad, nota: i.nota, orden: i.orden, medio: i.medio || null });
+    rows.push({ id: uuid(), mes: m, seccion: i.seccion, clave: i.clave, nombre, monto: i.monto, hecho: false, vence: i.vence, prioridad: i.prioridad, nota: i.nota, orden: i.orden, medio: i.medio || null, avisar: !!i.avisar });
   }
   rows.forEach(r => M.fin.items.push(r));
   render();
@@ -2570,7 +2574,7 @@ function fItemForm(sec, it){
   const pre = it ? 'fe-' + it.id : 'fa-' + sec;
   const extra = sec === 'compra'
     ? `<select id="${pre}-p" aria-label="Prioridad">${['Alta', 'Media', 'Baja'].map(p => `<option${it && it.prioridad === p || (!it && p === 'Media') ? ' selected' : ''}>${p}</option>`).join('')}</select>`
-    : (sec === 'ingreso' || sec === 'fijo') ? `<label class="mvl">Vence el día<input id="${pre}-v" type="number" min="1" max="31" inputmode="numeric" value="${it && it.vence ? it.vence : ''}" style="width:70px"></label>${sec === 'fijo' ? `<label class="mvl fchk"><input id="${pre}-t" type="checkbox"${it && it.medio === 'tarjeta' ? ' checked' : ''}>Lo pago con tarjeta</label>` : ''}` : '';
+    : (sec === 'ingreso' || sec === 'fijo') ? `<label class="mvl">Vence el día<input id="${pre}-v" type="number" min="1" max="31" inputmode="numeric" value="${it && it.vence ? it.vence : ''}" style="width:70px"></label>${sec === 'fijo' ? `<label class="mvl fchk"><input id="${pre}-t" type="checkbox"${it && it.medio === 'tarjeta' ? ' checked' : ''}>Lo pago con tarjeta</label><label class="mvl fchk"><input id="${pre}-a" type="checkbox"${it && it.avisar ? ' checked' : ''}>Avisarme el día antes</label>` : ''}` : '';
   return `<form class="inl mvf fform" data-mform="${it ? 'fedit' : 'fadd'}" data-sec="${sec}"${it ? ` data-id="${esc(it.id)}"` : ''} autocomplete="off">
     <input id="${pre}-n" type="text" maxlength="120" placeholder="${sec === 'esencial' ? 'Categoría (ej: Comida)' : 'Qué es'}" value="${it ? esc(it.nombre) : ''}" aria-label="Nombre">
     <input id="${pre}-m" type="text" inputmode="decimal" placeholder="${sec === 'esencial' ? 'Presupuesto' : 'Monto'} (ej: 40k)" value="${it ? montoIn(it.monto) : ''}" aria-label="Monto" style="flex:0 1 150px">
@@ -2589,12 +2593,16 @@ function fRow(i, m, extraPill){
     return `<div class="row nock"><div class="nm"><button class="t ft" type="button" data-fedit="${esc(i.id)}">${esc(i.nombre)}</button><span>${g ? `Gastaste ${money(g)} · ${r >= 0 ? 'quedan ' + money(r) : 'te pasaste ' + money(-r)}` : 'Sin gastos anotados'}${i.nota ? ' · ' + esc(i.nota) : ''}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${p ? Math.min(100, Math.round(g / p * 100)) : 0}%"></i></div></div><div class="am num">${money(p)}</div></div>`;
   }
   let pill = extraPill || '';
-  if (!i.hecho && (sec === 'fijo' || sec === 'tarjeta') && m === hoyM && i.vence){
-    const d = i.vence - dd;
-    pill = d < 0 ? '<span class="pill bad">Vencido</span>' : d === 0 ? '<span class="pill bad">Vence hoy</span>' : d <= 3 ? `<span class="pill warn">En ${d} ${d === 1 ? 'día' : 'días'}</span>` : '';
+  const cta = sec === 'fijo' || sec === 'tarjeta';
+  if (cta){
+    // Como en su Excel: cada cuenta dice si está pagada o no
+    const d = i.vence ? i.vence - dd : null, urg = !i.hecho && m === hoyM && d != null && d <= 3;
+    pill = i.hecho ? '<span class="pill good">Pagado</span>' : urg ? (d < 0 ? '<span class="pill bad">Vencido</span>' : d === 0 ? '<span class="pill bad">Vence hoy</span>' : `<span class="pill warn">Vence en ${d} ${d === 1 ? 'día' : 'días'}</span>`) : '<span class="pill neutral">No pagado</span>';
   }
   const ct = CHECK_TXT[sec];
-  const sub = [i.hecho ? ct[0] : (i.vence ? 'Vence el ' + i.vence : ''), sec === 'fijo' && i.medio === 'tarjeta' ? 'Con tarjeta' : '', sec === 'compra' && i.prioridad ? 'Prioridad ' + i.prioridad.toLowerCase() : '', i.nota ? esc(i.nota) : ''].filter(Boolean).join(' · ');
+  const sub = (cta
+    ? [i.vence ? 'Vence el ' + i.vence : '', i.medio === 'tarjeta' || sec === 'tarjeta' ? 'Con tarjeta' : '', i.avisar && !i.hecho && i.vence > 1 ? 'Te aviso el ' + (i.vence - 1) : '', i.nota ? esc(i.nota) : '']
+    : [i.hecho ? ct[0] : (i.vence ? 'Vence el ' + i.vence : ''), sec === 'compra' && i.prioridad ? 'Prioridad ' + i.prioridad.toLowerCase() : '', i.nota ? esc(i.nota) : '']).filter(Boolean).join(' · ');
   return `<div class="row${i.hecho ? ' done' : ''}${justRef === 'fin:' + i.id ? ' just' : ''}"><button class="ck" type="button" data-fk="${esc(i.id)}" aria-pressed="${!!i.hecho}" aria-label="${i.hecho ? 'Desmarcar' : ct[1]}: ${esc(i.nombre)}">${CK}</button><div class="nm"><button class="t ft" type="button" data-fedit="${esc(i.id)}">${esc(i.nombre)}</button><span>${sub}</span></div><div class="am num">${i.monto != null ? money(i.monto) : ''}${pill}</div></div>`;
 }
 function fSeccion(m, sec, opts){
@@ -2656,8 +2664,7 @@ function fResumenHtml(){
     const t2 = !l.tope ? '' : l.gastado > l.tope ? 'bad' : l.gastado / l.tope > Math.max(esp, .1) + .15 ? 'warn' : 'good';
     return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
   }).join('');
-  const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar un fijo como pagado lo anota solo.'].filter(Boolean).join(' ');
-  const pendN = c.pendientes.map(i => i.nombre.replace(/\s*\(.*\)\s*$/, '')).join(', ');
+  const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos.'].filter(Boolean).join(' ');
   const top = armar + `<section class="panel fq">
     <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? 'Lo que entró menos lo que salió' : esc(mesLabel(m))}</span></div>
     <div class="fqbig num ${c.queda < 0 ? 'neg' : ''}">${money(c.queda)}</div>
@@ -2665,16 +2672,37 @@ function fResumenHtml(){
       <div><span>Entró</span><b class="num">${money(c.entro)}</b></div>
       <div><span>− Salió</span><b class="num">${money(c.salio)}</b></div>
       <div class="tot"><span>Te quedan</span><b class="num">${money(c.queda)}</b></div>
-      <div><span>− Cuentas que faltan pagar</span><b class="num">${money(c.porPagar)}</b></div>
-      ${c.pendientes.length ? `<div class="pend"><span>${esc(pendN)}</span></div>` : ''}
-      <div class="tot"><span>Después de pagar las cuentas</span><b class="num${c.despues < 0 ? ' neg' : ''}">${money(c.despues)}</b></div>
     </div>
     ${c.lim.length ? `<div class="ph" style="margin-top:16px"><h2>Tus límites</h2><span class="lbl">Cuánto usaste de lo que te pusiste</span></div><div class="sec">${limRows}</div>` : ''}
     <p class="vnota">${esc(notas)}</p>
   </section>`;
-  const izq = fSeccion(m, 'ingreso') + fSeccion(m, 'fijo') + fSeccion(m, 'esencial', {head: (its, tot) => its.length ? `${money(gastEse)} de ${money(tot)}` : ''}) + fSeccion(m, 'tarjeta');
+  const izq = fSeccion(m, 'ingreso') + fSeccion(m, 'esencial', {head: (its, tot) => its.length ? `${money(gastEse)} de ${money(tot)}` : ''});
   const der = fSeccion(m, 'compra', {head: () => pendC ? `${money(pendC)} pendiente` : '', pill: fComprasPill(m, c.queda)}) + fSeccion(m, 'venta', {head: () => `${money(vendible)} posibles${vendido ? ' · ' + money(vendido) + ' vendido' : ''}`}) ;
-  return top + fGraficoHtml(m) + `<div class="tcols"><div class="side">${izq}</div><div class="side">${der}${fMovsHtml(m)}</div></div>`;
+  return top + fCuentasHtml(m, c) + fGraficoHtml(m) + `<div class="tcols"><div class="side">${izq}</div><div class="side">${der}${fMovsHtml(m)}</div></div>`;
+}
+
+// Las cuentas del mes (como en su Excel: pagado o no, con su vencimiento) y abajo el saldo después de todos los gastos
+function fCuentasHtml(m, c){
+  const todas = c.fij.concat(c.tar), pag = todas.filter(i => i.hecho).length;
+  const filas = c.fij.map(i => fRow(i, m)).join('');
+  const cuotas = c.tar.map(i => fRow(i, m)).join('');
+  const addF = fAdd === 'fijo' ? fItemForm('fijo', null) : `<button class="linkb fadd" type="button" data-fadd="fijo">+ Agregar cuenta</button>`;
+  const addT = fAdd === 'tarjeta' ? fItemForm('tarjeta', null) : `<button class="linkb fadd" type="button" data-fadd="tarjeta">+ Agregar cuota</button>`;
+  const lims = c.limEse.map(l => `<div><span>− ${esc(l.nombre)} al 100% <small>(${l.gastado > l.tope ? 'ya te pasaste' : 'falta gastar'}: usaste ${money(l.gastado)} de ${money(l.tope)})</small></span><b class="num">${money(l.falta)}</b></div>`).join('');
+  return `<section class="panel fq">
+    <div class="ph"><h2>Cuentas del mes</h2><span class="lbl num">${todas.length ? `${pag} de ${todas.length} pagadas` : ''}</span></div>
+    <div class="sec">${filas || '<p class="empty">Sin cuentas cargadas.</p>'}</div>${addF}
+    ${cuotas || fAdd === 'tarjeta' ? `<h3 class="fsubh">Cuotas de la tarjeta</h3><div class="sec">${cuotas}</div>` : ''}${addT}
+    <div class="ph" style="margin-top:18px"><h2>Saldo después de todos los gastos</h2><span class="lbl">Pagando todo y usando el 100% de tus límites</span></div>
+    <div class="fqbig num ${c.saldoFinal < 0 ? 'neg' : ''}">${money(c.saldoFinal)}</div>
+    <div class="fcas">
+      <div><span>Te quedan hoy (entró − salió)</span><b class="num">${money(c.queda)}</b></div>
+      <div><span>− Cuentas sin pagar${c.pendientes.length ? ` <small>(${esc(c.pendientes.map(i => i.nombre.replace(/\s*\(.*\)\s*$/, '')).join(', '))})</small>` : ''}</span><b class="num">${money(c.porPagar)}</b></div>
+      ${lims}
+      <div class="tot"><span>Saldo después de todos los gastos</span><b class="num${c.saldoFinal < 0 ? ' neg' : ''}">${money(c.saldoFinal)}</b></div>
+    </div>
+    <p class="vnota">Tildar una cuenta como pagada la anota sola en tus gastos (y destildarla la saca). Te aviso el día antes de las que pagás a mano; las que van con tarjeta no avisan.</p>
+  </section>`;
 }
 
 /* Ahorros */
@@ -3556,13 +3584,15 @@ document.addEventListener('submit', e => {
     const vRaw = $(pre + '-v') ? parseInt(val(pre + '-v'), 10) : null, vence = vRaw >= 1 && vRaw <= 31 ? vRaw : null;
     const prioridad = $(pre + '-p') ? $(pre + '-p').value : null;
     const medio = $(pre + '-t') ? ($(pre + '-t').checked ? 'tarjeta' : null) : undefined;
-    if (k === 'fadd'){ fAdd = null; fNuevoItem(fmes, sec, {nombre: nombre.slice(0, 120), monto, vence, prioridad, nota, medio}); pmsg('Agregado.', 'ok'); }
+    const avisar = $(pre + '-a') ? $(pre + '-a').checked : undefined;
+    if (k === 'fadd'){ fAdd = null; fNuevoItem(fmes, sec, {nombre: nombre.slice(0, 120), monto, vence, prioridad, nota, medio, avisar}); pmsg('Agregado.', 'ok'); }
     else {
       const i = M.fin.items.find(x => x.id === f.dataset.id); if (!i) return;
       const patch = {nombre: nombre.slice(0, 120), monto, nota};
       if ($(pre + '-v')) patch.vence = vence;
       if (prioridad) patch.prioridad = prioridad;
       if (medio !== undefined) patch.medio = medio;
+      if (avisar !== undefined) patch.avisar = avisar;
       fEdit = null; fUpd('fin_items', i, patch); pmsg('Guardado.', 'ok');
     }
     return;
