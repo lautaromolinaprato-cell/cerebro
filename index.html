@@ -2487,7 +2487,7 @@ const fUntick = {};
 function fFechaMes(m){ const h = today(), hm = h.slice(0, 7); return m === hm ? h : m < hm ? m + '-' + String(diasMes(m + '-01')).padStart(2, '0') : m + '-01'; }
 function fSetHecho(i, val){
   fUpd('fin_items', i, {hecho: !!val});
-  const esIng = i.seccion === 'ingreso' && i.clave !== 'ventas-routly', esCompra = i.seccion === 'compra';
+  const esIng = (i.seccion === 'ingreso' && i.clave !== 'ventas-routly') || i.seccion === 'venta', esCompra = i.seccion === 'compra';
   if (i.seccion !== 'fijo' && i.seccion !== 'tarjeta' && !esIng && !esCompra) return;
   const ligados = M.fin.movs.filter(x => x.item_id === i.id);
   if (!val){
@@ -2512,8 +2512,8 @@ function fSetHecho(i, val){
   }
   if (!(+i.monto > 0)) return;
   if (esIng){
-    fIns('fin_movimientos', M.fin.movs, {id: uuid(), fecha: fFechaMes(i.mes), tipo: 'ingreso', monto: +i.monto, moneda: 'ARS', categoria: i.clave === 'tarjeta-disp' ? 'Saldo' : 'Ingreso', nota: String(i.nombre).slice(0, 120), medio: null, item_id: i.id, creado_en: iso()});
-    pmsg(`Anotado: entró ${i.nombre} (${money(i.monto)}).`, 'ok');
+    fIns('fin_movimientos', M.fin.movs, {id: uuid(), fecha: fFechaMes(i.mes), tipo: 'ingreso', monto: +i.monto, moneda: 'ARS', categoria: i.seccion === 'venta' ? 'Venta' : i.clave === 'tarjeta-disp' ? 'Saldo' : 'Ingreso', nota: String(i.nombre).slice(0, 120), medio: null, item_id: i.id, creado_en: iso()});
+    pmsg(`Anotado: entró ${i.nombre} (${money(i.monto)})${i.seccion === 'venta' ? ', vendido' : ''}.`, 'ok');
     return;
   }
   const tarj = i.seccion === 'tarjeta' || i.medio === 'tarjeta';
@@ -2673,7 +2673,7 @@ function fResumenHtml(){
     const t2 = !l.tope ? '' : l.gastado > l.tope ? 'bad' : l.gastado / l.tope > Math.max(esp, .1) + .15 ? 'warn' : 'good';
     return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
   }).join('');
-  const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar una cuenta como pagada (o un ingreso como cobrado) lo anota solo; tocá el monto de una cuenta para cambiarlo. Te aviso el día antes de las que pagás a mano.'].filter(Boolean).join(' ');
+  const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar algo de la lista (una cuenta, un ingreso, una compra o una venta) lo anota solo en tus movimientos; tocá el monto de una cuenta para cambiarlo. Te aviso el día antes de las que pagás a mano.'].filter(Boolean).join(' ');
   const top = armar + `<section class="panel fq">
     <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? 'Lo que entró menos lo que salió' : esc(mesLabel(m))}</span></div>
     <div class="fqbig num ${c.queda < 0 ? 'neg' : ''}">${money(c.queda)}</div>
