@@ -1019,7 +1019,7 @@ function renderPlata(){
   const ventaRow = ({v, done}) => `<div class="row${done ? ' done' : ''}"><button class="ck" type="button" data-ref="venta:${esc(v.id)}" aria-pressed="${done}" aria-label="${done ? 'Desmarcar' : 'Marcar como vendido'}: ${esc(v.item)}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button><div class="nm"><b>${esc(v.item)}</b><span>${done ? 'Vendido' : 'Para vender'}</span></div><div class="am num">${money(v.monto)}</div></div>`;
   box.innerHTML = `
     <div class="kpis">
-      <div class="kpi"><b class="num">${money(plata.libre)}</b><span>Me queda<span class="det"> este mes: ingresos menos fijos, esenciales y cuotas (no son tus ahorros)</span></span></div>
+      <div class="kpi"><b class="num">${money(plata.libre)}</b><span>Te quedan<span class="det"> este mes: lo que entró menos lo que salió (no son tus ahorros)</span></span></div>
       <div class="kpi"><b class="num">${money(porPagar)}</b><span>${pend.length ? `Fijos por pagar (${pend.length})` : 'Fijos del mes: todo pagado'}</span></div>
       ${(() => {
         const cs = Array.isArray(plata.cuentas) ? plata.cuentas : [];
@@ -2453,11 +2453,16 @@ const sumM = arr => arr.reduce((s, i) => s + (+i.monto || 0), 0);
 const usd = n => 'USD ' + nf(n, 2);
 const slug = s => normCat(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || rid();
 function gastadoCat(m, cat){ return movsMes(m).filter(x => x.tipo === 'gasto' && x.moneda === 'ARS' && normCat(x.categoria) === normCat(cat)).reduce((s, x) => s + (+x.monto || 0), 0); }
+// Desde el 30/11 (pedido de Lauti): lo que entró menos lo que salió de verdad en el mes, en pesos,
+// según "Gastos e ingresos del mes". Los dólares son ahorro y no cuentan. Abajo, cuánto usó de cada límite.
 function finCalc(m){
   const ing = finItems(m, 'ingreso'), fij = finItems(m, 'fijo'), ese = finItems(m, 'esencial'), tar = finItems(m, 'tarjeta');
-  const tIng = sumM(ing), tFij = sumM(fij), tEse = sumM(ese), tTar = sumM(tar);
-  const trasFijos = tIng - tFij, trasEse = trasFijos - tEse, queda = trasEse - tTar;
-  return {ing, fij, ese, tar, tIng, tFij, tEse, tTar, trasFijos, trasEse, queda, hay: ing.length + fij.length + ese.length + tar.length > 0};
+  const ms = movsMes(m), sumT = (t, mon) => ms.filter(x => x.tipo === t && x.moneda === mon).reduce((s, x) => s + (+x.monto || 0), 0);
+  const entro = sumT('ingreso', 'ARS'), salio = sumT('gasto', 'ARS'), usdAhorro = sumT('gasto', 'USD'), queda = entro - salio;
+  const lim = ese.map(e => ({nombre: e.nombre, gastado: gastadoCat(m, e.nombre), tope: +e.monto || 0}));
+  const tarTope = sumM(ing.filter(i => normCat(i.nombre) === 'tarjeta' || i.clave === 'tarjeta-disp'));
+  if (tarTope > 0 && !lim.some(l => normCat(l.nombre) === 'tarjeta')) lim.push({nombre: 'Tarjeta', gastado: gastadoCat(m, 'Tarjeta'), tope: tarTope});
+  return {ing, fij, ese, tar, entro, salio, usdAhorro, queda, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
 }
 // Cotización del dólar: la del mes o, si no hay, la del último mes cargado
 function cotMes(m){ return M.fin.cot.filter(c => c.mes <= m).sort((a, b) => b.mes.localeCompare(a.mes))[0] || M.fin.cot.slice().sort((a, b) => b.mes.localeCompare(a.mes))[0] || null; }
@@ -2591,7 +2596,7 @@ function fMovsHtml(m){
 }
 function fResumenHtml(){
   const m = fmes, c = finCalc(m), hoyM = today().slice(0, 7);
-  if (!c.hay && !finItems(m, 'compra').length && !finItems(m, 'venta').length){
+  if (!c.hay && !c.hayMov && !finItems(m, 'compra').length && !finItems(m, 'venta').length){
     const prev = [...new Set(M.fin.items.filter(i => i.mes < m).map(i => i.mes))].sort().pop();
     return `<section class="panel"><div class="ph"><h2>${esc(mesLabel(m))}</h2></div><p class="empty">Este mes todavía no está armado.</p>${prev ? `<button class="btn" type="button" data-farmar="${m}">Armar ${esc(capi(fmtD(m + '-01', {month: 'long'})))} con lo de ${esc(fmtD(prev + '-01', {month: 'long'}))}</button><p class="vnota">Copia ingresos, fijos, esenciales y cuotas sin marcar, y las compras y ventas pendientes. Después ajustás los montos.</p>` : ''}</section>${fGraficoHtml(m)}${fMovsHtml(m)}`;
   }
@@ -2601,19 +2606,23 @@ function fResumenHtml(){
   const compras = finItems(m, 'compra'), pendC = sumM(compras.filter(x => !x.hecho));
   const prevA = !c.hay && [...new Set(M.fin.items.filter(i => i.mes < m).map(i => i.mes))].sort().pop();
   const armar = prevA ? `<section class="panel"><p class="empty">${esc(mesLabel(m))} todavía no tiene ingresos ni fijos.</p><button class="btn" type="button" data-farmar="${m}">Armar ${esc(capi(fmtD(m + '-01', {month: 'long'})))} con lo de ${esc(fmtD(prevA + '-01', {month: 'long'}))}</button></section>` : '';
+  const dd = new Date().getDate(), esp = m === hoyM ? dd / diasMes(m + '-01') : (m < hoyM ? 1 : 0);
+  const limRows = c.lim.map(l => {
+    const r = l.tope - l.gastado, pct = l.tope ? Math.min(100, Math.round(l.gastado / l.tope * 100)) : 0;
+    const t2 = !l.tope ? '' : l.gastado > l.tope ? 'bad' : l.gastado / l.tope > Math.max(esp, .1) + .15 ? 'warn' : 'good';
+    return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
+  }).join('');
+  const notas = [porPagar ? `Fijos y cuotas sin pagar: ${money(porPagar)} (todavía no salieron).` : '', c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale.'].filter(Boolean).join(' ');
   const top = armar + `<section class="panel fq">
-    <div class="ph"><h2>Me queda</h2><span class="lbl">${m === hoyM ? 'Para gastar este mes' : esc(mesLabel(m))}</span></div>
+    <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? 'Lo que entró menos lo que salió' : esc(mesLabel(m))}</span></div>
     <div class="fqbig num ${c.queda < 0 ? 'neg' : ''}">${money(c.queda)}</div>
     <div class="fcas">
-      <div><span>Ingresos</span><b class="num">${money(c.tIng)}</b></div>
-      <div><span>− Gastos fijos</span><b class="num">${money(c.tFij)}</b></div>
-      <div class="sub2"><span>Después de fijos</span><b class="num">${money(c.trasFijos)}</b></div>
-      <div><span>− Gastos esenciales</span><b class="num">${money(c.tEse)}</b></div>
-      <div class="sub2"><span>Después de esenciales</span><b class="num">${money(c.trasEse)}</b></div>
-      <div><span>− Tarjeta (cuotas)</span><b class="num">${money(c.tTar)}</b></div>
-      <div class="tot"><span>Me queda</span><b class="num">${money(c.queda)}</b></div>
+      <div><span>Entró</span><b class="num">${money(c.entro)}</b></div>
+      <div><span>− Salió</span><b class="num">${money(c.salio)}</b></div>
+      <div class="tot"><span>Te quedan</span><b class="num">${money(c.queda)}</b></div>
     </div>
-    <div class="kpis"><div class="kpi"><b class="num">${money(porPagar)}</b><span>${porPagar ? 'Fijos y cuotas por pagar' : 'Fijos y cuotas: todo pagado'}</span></div><div class="kpi"><b class="num">${money(gastEse)}<small> / ${money(c.tEse)}</small></b><span>Gastado en esenciales</span></div></div>
+    ${c.lim.length ? `<div class="ph" style="margin-top:16px"><h2>Tus límites</h2><span class="lbl">Cuánto usaste de lo que te pusiste</span></div><div class="sec">${limRows}</div>` : ''}
+    <p class="vnota">${esc(notas)}</p>
   </section>`;
   const izq = fSeccion(m, 'ingreso') + fSeccion(m, 'fijo') + fSeccion(m, 'esencial', {head: (its, tot) => its.length ? `${money(gastEse)} de ${money(tot)}` : ''}) + fSeccion(m, 'tarjeta');
   const der = fSeccion(m, 'compra', {head: () => pendC ? `${money(pendC)} pendiente` : '', pill: fComprasPill(m, c.queda)}) + fSeccion(m, 'venta', {head: () => `${money(vendible)} posibles${vendido ? ' · ' + money(vendido) + ' vendido' : ''}`}) ;
@@ -2639,7 +2648,7 @@ function fAhorrosHtml(){
       <div class="fqbig num">${money(total)}</div>
       <div class="kpis"><div class="kpi"><b class="num">${money(ars)}</b><span>En pesos</span></div><div class="kpi"><b class="num">${usd(usdT)}</b><span>En dólares${tc ? ' · ≈ ' + money(usdT * tc) : ''}</span></div></div>
       <form class="inl mvf" data-mform="fcot" autocomplete="off"><label class="mvl">Dólar MEP<input id="fc-usd" type="text" inputmode="decimal" value="${tc ? montoIn(tc) : ''}" style="width:110px"></label><button class="btn ghost" type="submit">Actualizar</button><span class="vnota" style="margin:0">${cot ? `Del ${esc(fmtD(cot.fecha || cot.mes + '-01', {day: 'numeric', month: 'short'}))}${cot.nota ? ' · ' + esc(cot.nota) : ''}` : 'Cargá la cotización para ver el total en pesos.'}</span></form>
-      <p class="tipline">Para gastar este mes (Me queda): <b class="num">${money(queda)}</b></p>
+      <p class="tipline">Este mes te quedan (entró menos salió): <b class="num">${money(queda)}</b></p>
     </section>
     <div class="tcols"><section class="panel"><div class="ph"><h2>Cuentas</h2><span class="lbl">Tocá el saldo para actualizarlo</span></div><div class="sec">${cuentas || '<p class="empty">Sin cuentas.</p>'}</div>
       ${fAdd === 'cuenta' ? `<form class="inl mvf" data-mform="fctanew" autocomplete="off"><input id="fn-n" type="text" maxlength="60" placeholder="Nombre (ej: Brubank)"><select id="fn-c"><option>ARS</option><option>USD</option></select><input id="fn-s" type="text" inputmode="decimal" placeholder="Saldo" style="flex:0 1 140px"><button class="btn" type="submit">Agregar</button><button class="btn ghost" type="button" data-fcancel>Cancelar</button></form>` : `<button class="linkb fadd" type="button" data-fadd="cuenta">+ Agregar cuenta</button>`}
@@ -3213,7 +3222,7 @@ function rDato(k){
       const g = cnt(/gym/i), c = cnt(/cardio/i), P = [...dPesos()], last = P.length ? P[P.length - 1] : null;
       return [g ? 'Gym ' + g : '', c ? 'cardio ' + c : '', last ? `${kgf(last[1], 1)} kg` : ''].filter(Boolean).join(' · ') + (g || c ? ' esta semana' : '');
     }
-    if (k === 'trabajo_finanzas'){ const c = finCalc(today().slice(0, 7)); return c.hay ? `Te queda ${money(c.queda)} este mes` : ''; }
+    if (k === 'trabajo_finanzas'){ const c = finCalc(today().slice(0, 7)); return c.hay || c.hayMov ? `Te quedan ${money(c.queda)} este mes` : ''; }
     if (k === 'educativa_cultural'){
       const f = ((estado && estado.finales) || []).filter(x => x.fecha >= today() && !x.rendido).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
       if (!f) return '';
