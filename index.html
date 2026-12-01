@@ -6,7 +6,7 @@
 <title>Cerebro</title>
 <script>
 (function(){
-  var d = new Date(), mi = d.getHours() * 60 + d.getMinutes(), th = (mi >= 360 && mi < 1170) ? 'light' : 'dark'; // claro de 6:00 a 19:29
+  var d = new Date(), mi = d.getHours() * 60 + d.getMinutes(), th = (mi >= 360 && mi < 1225) ? 'light' : 'dark'; // claro de 6:00 a 20:24
   document.documentElement.setAttribute('data-theme', th);
   var m1 = document.createElement('meta'); m1.name = 'theme-color'; m1.id = 'meta-theme'; m1.content = th === 'light' ? '#F4F4F4' : '#000000';
   var m2 = document.createElement('meta'); m2.name = 'apple-mobile-web-app-status-bar-style'; m2.content = th === 'light' ? 'default' : 'black-translucent';
@@ -3829,9 +3829,9 @@ function navActive(){
 }
 navActive();
 
-/* ---------- Modo claro de 6:00 a 19:29, oscuro desde las 19:30 (pedido de Lauti, 27/11) ---------- */
+/* ---------- Modo claro de 6:00 a 20:24, oscuro desde las 20:25 (pedido de Lauti, 1/12) ---------- */
 function applyTheme(){
-  const d = new Date(), mi = d.getHours() * 60 + d.getMinutes(), th = (mi >= 360 && mi < 1170) ? 'light' : 'dark';
+  const d = new Date(), mi = d.getHours() * 60 + d.getMinutes(), th = (mi >= 360 && mi < 1225) ? 'light' : 'dark';
   if (document.documentElement.getAttribute('data-theme') === th) return;
   document.documentElement.setAttribute('data-theme', th);
   const m = document.getElementById('meta-theme'); if (m) m.content = th === 'light' ? '#F4F4F4' : '#000000';
