@@ -1496,6 +1496,7 @@ function renderFoot(){
 }
 
 function render(){
+  if (M.ok) fArrastre();
   plata = (M.ok && plataDesdeTablas(plataDoc)) || plataDoc;
   armarDia();
   renderTop(allItems('hoy'));
@@ -2473,8 +2474,9 @@ const topeLim = (m, e) => (+e.monto || 0) + (esCompras(e) ? vendidoMes(m) : 0);
 // según "Gastos e ingresos del mes". Los dólares son ahorro y no cuentan. Abajo, cuánto usó de cada límite.
 function finCalc(m){
   const ing = finItems(m, 'ingreso'), fij = finItems(m, 'fijo'), ese = finItems(m, 'esencial'), tar = finItems(m, 'tarjeta');
-  const ms = movsMes(m), sumT = (t, mon) => ms.filter(x => x.tipo === t && x.moneda === mon).reduce((s, x) => s + (+x.monto || 0), 0);
-  const entro = sumT('ingreso', 'ARS'), salio = sumT('gasto', 'ARS'), usdAhorro = sumT('gasto', 'USD'), queda = entro - salio;
+  const ms = movsMes(m), sumT = (t, mon) => ms.filter(x => x.tipo === t && x.moneda === mon && !esArrastre(x)).reduce((s, x) => s + (+x.monto || 0), 0);
+  const carry = ms.filter(esArrastre).reduce((s, x) => s + (x.tipo === 'gasto' ? -1 : 1) * (+x.monto || 0), 0);
+  const entro = sumT('ingreso', 'ARS'), salio = sumT('gasto', 'ARS'), usdAhorro = sumT('gasto', 'USD'), queda = carry + entro - salio;
   const lim = ese.map(e => ({nombre: e.nombre, gastado: gastadoCat(m, e.nombre), tope: topeLim(m, e), ventas: esCompras(e) ? vendidoMes(m) : 0}));
   const tarTope = sumM(ing.filter(i => normCat(i.nombre) === 'tarjeta' || i.clave === 'tarjeta-disp'));
   if (tarTope > 0 && !lim.some(l => normCat(l.nombre) === 'tarjeta')) lim.push({nombre: 'Tarjeta', gastado: gastadoCat(m, 'Tarjeta'), tope: tarTope});
@@ -2483,7 +2485,35 @@ function finCalc(m){
   const pendientes = fij.concat(tar).filter(i => !i.hecho && +i.monto > 0), porPagar = sumM(pendientes);
   const limEse = lim.filter(l => normCat(l.nombre) !== 'tarjeta').map(l => Object.assign({}, l, {falta: Math.max(0, l.tope - l.gastado)}));
   const despues = queda - porPagar, saldoFinal = despues - limEse.reduce((s, l) => s + l.falta, 0);
-  return {ing, fij, ese, tar, entro, salio, usdAhorro, queda, pendientes, porPagar, despues, limEse, saldoFinal, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
+  return {ing, fij, ese, tar, carry, entro, salio, usdAhorro, queda, pendientes, porPagar, despues, limEse, saldoFinal, lim, hayMov: ms.length > 0, hay: ing.length + fij.length + ese.length + tar.length > 0};
+}
+// Lo que te quedó de un mes pasa al siguiente (pedido del 30/11): movimiento "Saldo anterior" el día 1, desde diciembre 2026.
+// Id fijo por mes (no se duplica entre dispositivos). Si cambia el mes anterior, se ajusta solo. Si lo borra, no se vuelve a crear.
+const ARRASTRE_DESDE = '2026-12';
+const esArrastre = x => normCat(x.categoria) === 'saldo anterior';
+const idArrastre = m => '00000000-0000-4000-8000-0000' + m.replace('-', '') + '00';
+const arrastreVisto = new Set();
+function fArrastre(){
+  const hoyM = today().slice(0, 7);
+  for (let m = ARRASTRE_DESDE; m <= hoyM; m = mesMas(m + '-01', 1).slice(0, 7)){
+    const prev = mesMas(m + '-01', -1).slice(0, 7), q = Math.round(finCalc(prev).queda * 100) / 100;
+    const id = idArrastre(m), x = M.fin.movs.find(y => y.id === id), tipo = q >= 0 ? 'ingreso' : 'gasto', monto = Math.abs(q);
+    const nota = 'Quedó de ' + fmtD(prev + '-01', {month: 'long'});
+    if (!x){
+      if (arrastreVisto.has(id)) continue;
+      arrastreVisto.add(id);
+      const row = {id, fecha: m + '-01', tipo, monto, moneda: 'ARS', categoria: 'Saldo anterior', nota, medio: null, item_id: null, creado_en: iso()};
+      M.fin.movs.push(row);
+      mDo(async () => {
+        const r = await sb.from('fin_movimientos').upsert(row, {onConflict: 'id', ignoreDuplicates: true}).select('id');
+        if (!r.error && !(r.data || []).length){ const k = M.fin.movs.indexOf(row); if (k >= 0){ M.fin.movs.splice(k, 1); render(); } }
+        return r;
+      });
+    } else if (Math.abs((x.tipo === 'gasto' ? -1 : 1) * (+x.monto || 0) - q) > 0.5){
+      Object.assign(x, {tipo, monto, nota});
+      mDo(() => sb.from('fin_movimientos').update({tipo, monto, nota}).eq('id', id));
+    }
+  }
 }
 // Tildar un fijo o una cuota anota el pago en "Gastos e ingresos del mes"; destildarlo lo saca.
 // Lo mismo con un ingreso marcado como cobrado (salvo Ventas Routly, que lo actualiza la corrida con Shopify).
@@ -2633,7 +2663,7 @@ function fComprasPill(m, queda){
   return i => st[i.id] ? `<span class="pill ${st[i.id][0]}">${st[i.id][1]}</span>` : '';
 }
 function fMovsHtml(m){
-  const ms = movsMes(m), g = ms.filter(x => x.tipo === 'gasto'), ing = ms.filter(x => x.tipo === 'ingreso');
+  const ms = movsMes(m), g = ms.filter(x => x.tipo === 'gasto' && !esArrastre(x)), ing = ms.filter(x => x.tipo === 'ingreso' && !esArrastre(x));
   const gA = g.filter(x => x.moneda === 'ARS').reduce((s, x) => s + +x.monto, 0), gU = g.filter(x => x.moneda === 'USD').reduce((s, x) => s + +x.monto, 0);
   const iA = ing.filter(x => x.moneda === 'ARS').reduce((s, x) => s + +x.monto, 0);
   const porCat = {};
@@ -2679,10 +2709,11 @@ function fResumenHtml(){
   }).join('');
   const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar algo de la lista (una cuenta, un ingreso, una compra o una venta) lo anota solo en tus movimientos; tocá el monto de una cuenta para cambiarlo. Te aviso el día antes de las que pagás a mano.'].filter(Boolean).join(' ');
   const top = armar + `<section class="panel fq">
-    <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? 'Lo que entró menos lo que salió' : esc(mesLabel(m))}</span></div>
+    <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? (c.carry ? 'Lo que te quedó + lo que entró − lo que salió' : 'Lo que entró menos lo que salió') : esc(mesLabel(m))}</span></div>
     <div class="fqbig num ${c.queda < 0 ? 'neg' : ''}">${money(c.queda)}</div>
     <div class="fcas">
-      <div><span>Entró</span><b class="num">${money(c.entro)}</b></div>
+      ${c.carry ? `<div><span>${c.carry >= 0 ? 'Te quedó de' : 'Arrastrás de'} ${esc(fmtD(mesMas(m + '-01', -1), {month: 'long'}))}</span><b class="num">${money(c.carry)}</b></div>` : ''}
+      <div><span>${c.carry ? '+ ' : ''}Entró</span><b class="num">${money(c.entro)}</b></div>
       <div><span>− Salió</span><b class="num">${money(c.salio)}</b></div>
       <div class="tot"><span>Te quedan</span><b class="num">${money(c.queda)}</b></div>
       <div><span>− Cuentas que faltan pagar</span><b class="num">${money(c.porPagar)}</b></div>
@@ -3477,7 +3508,7 @@ function fGastosMes(m){
   const porCat = {};
   let tot = 0, ing = 0;
   movsMes(m).forEach(x => {
-    if (x.moneda === 'USD') return;
+    if (x.moneda === 'USD' || esArrastre(x)) return;
     const v = +x.monto || 0;
     if (x.tipo === 'ingreso'){ ing += v; return; }
     if (x.tipo !== 'gasto') return;
