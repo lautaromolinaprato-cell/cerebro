@@ -531,15 +531,25 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
 /* Mes de tareas */
 .mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .mcal .dw{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
-.mc{box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 7px;min-height:110px;display:flex;flex-direction:column;gap:2px;min-width:0;position:relative}
+.mc{box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 7px;height:128px;display:flex;flex-direction:column;gap:2px;min-width:0;position:relative;overflow:hidden}
+.mc.ed{overflow:visible;z-index:4}
+.mc .mvf{position:absolute;top:30px;left:-1px;z-index:5;width:calc(200% + 8px);box-sizing:border-box;background:var(--panel);border:1px solid var(--fg);border-radius:12px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);flex-direction:column;align-items:stretch;gap:8px}
+.mc.r .mvf{left:auto;right:-1px}
+.mc .mvf input{flex:none;width:100%;box-sizing:border-box;padding:8px 10px;font-size:14px}
+.mc .mvf .mvl{display:flex;align-items:center;gap:8px}
+.mc .mvf .mvl input{flex:1;min-width:0;width:auto}
+.mc .mvf .btn{flex:none}
+.mc .list.sm{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-top:0;align-content:start}
 .mc.out{opacity:.38}
 .mc.hoy{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
 .mc.drop{border-color:var(--accent)}
 .mc .mcd{all:unset;cursor:pointer;font-size:13px;font-weight:800;align-self:flex-start;padding:0 3px;border-radius:6px}
+.mc .mch{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.mc .mcc{font-size:11px;font-weight:600;color:var(--muted)}
 .mc .mcd:hover{background:var(--soft)}
 .mc .mcd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.mc .list.sm .it{padding:4px 0;gap:6px}
-.mc .list.sm .t{font-size:12.5px;line-height:1.3}
+.mc .list.sm .it{padding:3px 0;gap:6px;align-items:center}
+.mc .list.sm .t{display:block;font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;hyphens:none;text-align:left}
 .mc .list.sm .ck{width:17px;height:17px;border-radius:5px}
 .mc .list.sm .ck svg{width:10px;height:10px}
 @media (max-width:700px){
@@ -2130,7 +2140,7 @@ function tItem(t, sm){
   const p = projById(t.project_id), ed = tEdit === t.id;
   const sub = [t.minutos_estimados ? `${t.minutos_estimados} min` : '', t.premio ? 'Premio: ' + esc(t.premio) : ''].filter(Boolean).join(' · ');
   const form = ed ? `<form class="inl mvf" data-mform="tedit" data-id="${esc(t.id)}"><input id="te-t-${esc(t.id)}" type="text" maxlength="300" value="${esc(t.titulo)}" aria-label="Nombre de la tarea"><label class="mvl">Día<input id="te-f-${esc(t.id)}" type="date" value="${esc(t.fecha || '')}"></label><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-tcancel>Cancelar</button><button class="btn ghost" type="button" data-tdel="${esc(t.id)}">Borrar</button></form>` : '';
-  return `<li class="it${t.completada ? ' done' : ''}${justRef === 'task:' + t.id ? ' just' : ''}" draggable="${ed ? 'false' : 'true'}" data-tid="${esc(t.id)}"><button class="ck" type="button" data-tk="${esc(t.id)}" aria-pressed="${!!t.completada}" aria-label="${t.completada ? 'Desmarcar' : 'Marcar'}: ${esc(t.titulo)}">${CK}</button><div><button class="t" type="button" data-tedit="${esc(t.id)}" title="Editar">${esc(t.titulo)}</button>${sub && !sm ? `<span class="sub">${sub}</span>` : ''}${form}</div>${sm ? '<span></span>' : `<button class="x" type="button" data-tdel="${esc(t.id)}" aria-label="Borrar: ${esc(t.titulo)}" title="Borrar">×</button>`}</li>`;
+  return `<li class="it${t.completada ? ' done' : ''}${justRef === 'task:' + t.id ? ' just' : ''}" draggable="${ed ? 'false' : 'true'}" data-tid="${esc(t.id)}"><button class="ck" type="button" data-tk="${esc(t.id)}" aria-pressed="${!!t.completada}" aria-label="${t.completada ? 'Desmarcar' : 'Marcar'}: ${esc(t.titulo)}">${CK}</button><div><button class="t" type="button" data-tedit="${esc(t.id)}" title="${sm ? esc(t.titulo) : 'Editar'}">${esc(t.titulo)}</button>${sub && !sm ? `<span class="sub">${sub}</span>` : ''}${form}</div>${sm ? '<span></span>' : `<button class="x" type="button" data-tdel="${esc(t.id)}" aria-label="Borrar: ${esc(t.titulo)}" title="Borrar">×</button>`}</li>`;
 }
 function bloqueForm(o, f){
   const b = o ? o.b : null, ds = new Set(b && b.dias_semana ? b.dias_semana.map(Number) : []);
@@ -2182,7 +2192,8 @@ function tMesHtml(){
   let cells = DIAS3.map(d => `<span class="dw">${d}</span>`).join('');
   for (let f = ini; f <= fin2; f = addDays(f, 1)){
     const ts = tasksOn(f), out = f.slice(0, 7) !== m0.slice(0, 7);
-    cells += `<div class="mc${out ? ' out' : ''}${f === hoy ? ' hoy' : ''}" data-dropday="${esc(f)}"><button class="mcd num" type="button" data-tgo="${esc(f)}" title="Ver el plan del día" aria-label="${esc(fmtD(f, {weekday: 'long', day: 'numeric', month: 'long'}))}: ${ts.length} tareas">${+f.slice(8)}</button>${ts.length ? `<ul class="list sm">${ts.map(t => tItem(t, true)).join('')}</ul>` : ''}</div>`;
+    const dn = ts.filter(t => t.completada).length;
+    cells += `<div class="mc${out ? ' out' : ''}${f === hoy ? ' hoy' : ''}${tEdit && ts.some(t => t.id === tEdit) ? ' ed' : ''}${isoDow(f) >= 5 ? ' r' : ''}" data-dropday="${esc(f)}"><div class="mch"><button class="mcd num" type="button" data-tgo="${esc(f)}" title="Ver el plan del día" aria-label="${esc(fmtD(f, {weekday: 'long', day: 'numeric', month: 'long'}))}: ${ts.length} tareas">${+f.slice(8)}</button>${ts.length ? `<span class="mcc num" title="${dn} de ${ts.length} hechas">${dn}/${ts.length}</span>` : ''}</div>${ts.length ? `<ul class="list sm">${ts.map(t => tItem(t, true)).join('')}</ul>` : ''}</div>`;
   }
   const delMes = M.tasks.filter(t => t.fecha && t.fecha.slice(0, 7) === m0.slice(0, 7));
   const hechas = delMes.filter(t => t.completada).length;
