@@ -531,16 +531,17 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
 /* Mes de tareas */
 .mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .mcal .dw{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
-.mc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 7px;min-height:98px;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;position:relative}
-.mc:hover{border-color:var(--line3)}
-.mc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mc{box-sizing:border-box;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 7px;min-height:110px;display:flex;flex-direction:column;gap:2px;min-width:0;position:relative}
 .mc.out{opacity:.38}
 .mc.hoy{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
-.mc .mcd{font-size:13px;font-weight:800}
-.mc .mct{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mc .mct.done{color:var(--muted);text-decoration:line-through}
-.mc .mcm{font-size:11.5px;color:var(--muted)}
-.mc .mcn{display:none}
+.mc.drop{border-color:var(--accent)}
+.mc .mcd{all:unset;cursor:pointer;font-size:13px;font-weight:800;align-self:flex-start;padding:0 3px;border-radius:6px}
+.mc .mcd:hover{background:var(--soft)}
+.mc .mcd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mc .list.sm .it{padding:4px 0;gap:6px}
+.mc .list.sm .t{font-size:12.5px;line-height:1.3}
+.mc .list.sm .ck{width:17px;height:17px;border-radius:5px}
+.mc .list.sm .ck svg{width:10px;height:10px}
 @media (max-width:700px){
   .mc{min-height:54px;padding:5px;align-items:center}
   .mc .mct,.mc .mcm{display:none}
@@ -631,7 +632,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 @media (max-width:560px){.per .pl{min-width:0;flex:1}.per{width:100%}}
 /* Páginas propias: el panel del dashboard se muda a su página */
 .pgbody{display:grid;gap:22px;align-content:start}
-.pgbody .linkb.abrir,.pgbody .ph h2#h-fin,.pgbody .ph h2#h-neg,.pgbody .ph h2#h-metas,.pgbody .ph h2#h-socio{display:none}
+#pgb-path-metas .linkb.abrir,.pgbody .linkb.abrir,.pgbody .ph h2#h-fin,.pgbody .ph h2#h-neg,.pgbody .ph h2#h-metas,.pgbody .ph h2#h-socio{display:none}
 #pg-socio .socio{grid-template-columns:1fr}
 #pg-socio .clamp2{display:block;-webkit-line-clamp:unset;overflow:visible}
 .jvp.jvin{position:static;width:auto;height:min(660px,76vh);z-index:auto;border-color:var(--line);box-shadow:none;border-radius:18px}
@@ -753,7 +754,6 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <button class="nv" type="button" data-page="finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c3 2 7 2 10 0v-4.8"/></svg><span>Finales</span></button>
   <button class="nv" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
   <button class="nv" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
-  <button class="nv" type="button" data-page="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><span>Metas</span></button>
   <button class="nv" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>My Path</span></button>
   <button class="nv" type="button" data-page="socio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9l-4.6 1.4L12 15l-1.8-4.6L5.6 9l4.6-1.4z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Tu socio</span></button>
   <button class="salir" type="button" id="salir">Cerrar sesión</button>
@@ -766,7 +766,6 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <button class="tb" type="button" data-page="finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c3 2 7 2 10 0v-4.8"/></svg><span>Finales</span></button>
   <button class="tb" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
   <button class="tb" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
-  <button class="tb" type="button" data-page="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><span>Metas</span></button>
   <button class="tb" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>My Path</span></button>
   <button class="tb" type="button" data-page="socio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.4 9l-4.6 1.4L12 15l-1.8-4.6L5.6 9l4.6-1.4z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Socio</span></button>
 </nav>
@@ -819,7 +818,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 
     <div class="side">
       <section class="panel" id="sec-metas" aria-labelledby="h-metas">
-        <div class="ph"><h2 id="h-metas">Metas</h2><span class="lbl">Avance</span><button class="linkb abrir" type="button" data-page="metas" style="margin-left:0">Abrir</button></div>
+        <div class="ph"><h2 id="h-metas">Metas</h2><span class="lbl">Avance</span><button class="linkb abrir" type="button" data-page="path" style="margin-left:0">Abrir</button></div>
         <div id="metas"><p class="empty">Cargando metas…</p></div>
       </section>
 
@@ -889,6 +888,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <div class="pgh"><h1>My Path</h1></div>
   <p class="msg" id="pa-msg" role="status" aria-live="polite"></p>
   <div id="pgb-path" style="display:grid;gap:22px"><p class="empty">Cargando tu camino…</p></div>
+  <div id="pgb-path-metas" style="margin-top:22px"></div>
 </div>
 
 <div class="wrap" id="pg-socio" hidden>
@@ -2011,10 +2011,8 @@ function renderPath(){
       </section>
       ${Array.isArray(p.focos) && p.focos.length ? `<section class="panel"><div class="ph"><h2>En qué va tu energía</h2></div><ol class="pfoc">${p.focos.map(f => `<li><div><b>${esc(f.t)}</b><span>${esc(f.d || '')}</span></div></li>`).join('')}</ol></section>` : ''}
       <section class="panel">
-        <div class="ph"><h2>Para no desviarte</h2></div>
-        ${Array.isArray(p.reglas) && p.reglas.length ? `<ul class="pregl">${p.reglas.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+        <div class="ph"><h2>Ideas en espera</h2></div>
         <div>
-          <h3>Ideas en espera</h3>
           <form class="inl" data-form="path-idea"><input id="path-idea-t" type="text" maxlength="140" placeholder="Una idea nueva: anotala y seguí" aria-label="Idea nueva" autocomplete="off"><button class="btn" type="submit">Anotar idea</button></form>
         </div>
         ${ideas.length ? `<ul class="pideas">${ideas.map(i => `<li><span>${esc(i.t)}</span><small class="num">${i.en ? esc(fmtD(String(i.en).slice(0, 10))) : ''}</small><button class="linkb" type="button" data-path-idea-x="${esc(i.id)}">Sacar</button></li>`).join('')}</ul>` : '<p class="empty">Ninguna por ahora. Cuando se te ocurra algo, anotalo acá en vez de arrancarlo.</p>'}
@@ -2085,6 +2083,7 @@ function pathWrite(fn, okMsg){
 /* ---------- Páginas ---------- */
 const PAGES = {inicio: 'pg-inicio', tareas: 'pg-tareas', habitos: 'pg-habitos', finanzas: 'pg-finanzas', dieta: 'pg-dieta', finales: 'pg-finales', negocio: 'pg-negocio', metas: 'pg-metas', path: 'pg-path', socio: 'pg-socio'};
 function setPage(p, push){
+  if (p === 'metas') p = 'path'; // desde el 5/12 las Metas están abajo de todo en My Path
   if (!PAGES[p]) p = 'inicio';
   page = p;
   Object.keys(PAGES).forEach(k => { $(PAGES[k]).hidden = k !== p; });
@@ -2117,6 +2116,10 @@ const projOpts = sel => `<option value="">Sin proyecto</option>` + M.projects.sl
 
 /* ---------- Página Tareas: día, semana y mes ---------- */
 let tv = 'dia', tref = today(), tproj = '', tEdit = null, bForm = null, bAsk = null, dragId = null;
+// 5/12: en el celular, Tareas muestra solo Día y Semana; el Mes queda para la compu.
+const mqDesk = window.matchMedia('(min-width: 900px)');
+const esDesk = () => mqDesk.matches;
+mqDesk.addEventListener('change', () => { if (page === 'tareas') render(); });
 function tLabel(){
   if (tv === 'dia') return fmtD(tref, {weekday: 'long', day: 'numeric', month: 'long'});
   if (tv === 'semana'){ const s = wkStart(tref); return `${fmtD(s)} – ${fmtD(addDays(s, 6))}`; }
@@ -2125,8 +2128,8 @@ function tLabel(){
 const tasksOn = f => M.tasks.filter(t => (t.fecha || null) === f && (!tproj || t.project_id === tproj)).sort(byOrden);
 function tItem(t, sm){
   const p = projById(t.project_id), ed = tEdit === t.id;
-  const sub = [p ? esc(p.nombre) : '', t.minutos_estimados ? `${t.minutos_estimados} min` : '', t.premio ? 'Premio: ' + esc(t.premio) : ''].filter(Boolean).join(' · ');
-  const form = ed ? `<form class="inl mvf" data-mform="tedit" data-id="${esc(t.id)}"><input id="te-t-${esc(t.id)}" type="text" maxlength="300" value="${esc(t.titulo)}" aria-label="Nombre de la tarea"><label class="mvl">Día<input id="te-f-${esc(t.id)}" type="date" value="${esc(t.fecha || '')}"></label><select id="te-p-${esc(t.id)}" aria-label="Proyecto">${projOpts(t.project_id)}</select><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-tcancel>Cancelar</button><button class="btn ghost" type="button" data-tdel="${esc(t.id)}">Borrar</button></form>` : '';
+  const sub = [t.minutos_estimados ? `${t.minutos_estimados} min` : '', t.premio ? 'Premio: ' + esc(t.premio) : ''].filter(Boolean).join(' · ');
+  const form = ed ? `<form class="inl mvf" data-mform="tedit" data-id="${esc(t.id)}"><input id="te-t-${esc(t.id)}" type="text" maxlength="300" value="${esc(t.titulo)}" aria-label="Nombre de la tarea"><label class="mvl">Día<input id="te-f-${esc(t.id)}" type="date" value="${esc(t.fecha || '')}"></label><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-tcancel>Cancelar</button><button class="btn ghost" type="button" data-tdel="${esc(t.id)}">Borrar</button></form>` : '';
   return `<li class="it${t.completada ? ' done' : ''}${justRef === 'task:' + t.id ? ' just' : ''}" draggable="${ed ? 'false' : 'true'}" data-tid="${esc(t.id)}"><button class="ck" type="button" data-tk="${esc(t.id)}" aria-pressed="${!!t.completada}" aria-label="${t.completada ? 'Desmarcar' : 'Marcar'}: ${esc(t.titulo)}">${CK}</button><div><button class="t" type="button" data-tedit="${esc(t.id)}" title="Editar">${esc(t.titulo)}</button>${sub && !sm ? `<span class="sub">${sub}</span>` : ''}${form}</div>${sm ? '<span></span>' : `<button class="x" type="button" data-tdel="${esc(t.id)}" aria-label="Borrar: ${esc(t.titulo)}" title="Borrar">×</button>`}</li>`;
 }
 function bloqueForm(o, f){
@@ -2155,7 +2158,7 @@ function planHtml(f){
   return `<section class="panel"><div class="ph"><h2>Plan del día</h2><span class="lbl num">${os.length ? `${hechos}/${os.length}` : ''}</span></div>${os.length ? `<ul class="list">${items}</ul>` : '<p class="empty">Nada con horario este día. Armá tu plan por bloques.</p>'}${add}</section>`;
 }
 function addTaskForm(f, id, ph){
-  return `<form class="add" data-mform="tadd" data-f="${esc(f || '')}" autocomplete="off"><input id="${id}" type="text" maxlength="300" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><select id="${id}-p" aria-label="Proyecto">${projOpts(tproj)}</select><button class="btn soft" type="submit">Agregar</button></form>`;
+  return `<form class="add" data-mform="tadd" data-f="${esc(f || '')}" autocomplete="off"><input id="${id}" type="text" maxlength="300" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><button class="btn soft" type="submit">Agregar</button></form>`;
 }
 function sinFechaHtml(){
   const ts = tasksOn(null);
@@ -2163,14 +2166,8 @@ function sinFechaHtml(){
   return `<section class="panel" data-dropday=""><div class="ph"><h2>Sin fecha</h2><span class="lbl num">${ts.filter(t => !t.completada).length} pendientes</span></div><ul class="list">${ts.map(t => tItem(t)).join('')}</ul></section>`;
 }
 function tDiaHtml(){
-  const f = tref, ts = tasksOn(f), dn = ts.filter(t => t.completada).length;
-  return `<div class="tcols">
-    <section class="panel" data-dropday="${esc(f)}"><div class="ph"><h2>Tareas</h2><span class="lbl num">${ts.length ? `${dn}/${ts.length}` : ''}</span></div>
-      ${ts.length ? `<ul class="list">${ts.map(t => tItem(t)).join('')}</ul>` : '<p class="empty">Sin tareas para este día.</p>'}
-      ${addTaskForm(f, 'ta-in', 'Nueva tarea para este día')}
-    </section>
-    ${planHtml(f)}
-  </div>${sinFechaHtml()}`;
+  // 5/12: en Día va directo el Plan del día, con horas (las tareas sueltas se ven en Semana y en Hoy)
+  return planHtml(tref);
 }
 function tSemanaHtml(){
   const s = wkStart(tref), hoy = today();
@@ -2184,20 +2181,21 @@ function tMesHtml(){
   const m0 = tref.slice(0, 8) + '01', n = diasMes(m0), ini = wkStart(m0), fin = addDays(m0, n - 1), fin2 = addDays(fin, 7 - isoDow(fin)), hoy = today();
   let cells = DIAS3.map(d => `<span class="dw">${d}</span>`).join('');
   for (let f = ini; f <= fin2; f = addDays(f, 1)){
-    const ts = tasksOn(f), out = f.slice(0, 7) !== m0.slice(0, 7), pend = ts.filter(t => !t.completada).length;
-    const tit = ts.slice(0, 3).map(t => `<span class="mct${t.completada ? ' done' : ''}">${esc(t.titulo)}</span>`).join('');
-    cells += `<button class="mc${out ? ' out' : ''}${f === hoy ? ' hoy' : ''}" type="button" data-tgo="${esc(f)}" data-dropday="${esc(f)}" aria-label="${esc(fmtD(f, {weekday: 'long', day: 'numeric', month: 'long'}))}: ${ts.length} tareas"><span class="mcd num">${+f.slice(8)}</span>${tit}${ts.length > 3 ? `<span class="mcm">+${ts.length - 3} más</span>` : ''}${ts.length ? `<span class="mcn num${pend ? '' : ' ok'}">${ts.length}</span>` : ''}</button>`;
+    const ts = tasksOn(f), out = f.slice(0, 7) !== m0.slice(0, 7);
+    cells += `<div class="mc${out ? ' out' : ''}${f === hoy ? ' hoy' : ''}" data-dropday="${esc(f)}"><button class="mcd num" type="button" data-tgo="${esc(f)}" title="Ver el plan del día" aria-label="${esc(fmtD(f, {weekday: 'long', day: 'numeric', month: 'long'}))}: ${ts.length} tareas">${+f.slice(8)}</button>${ts.length ? `<ul class="list sm">${ts.map(t => tItem(t, true)).join('')}</ul>` : ''}</div>`;
   }
-  const delMes = M.tasks.filter(t => t.fecha && t.fecha.slice(0, 7) === m0.slice(0, 7) && (!tproj || t.project_id === tproj));
+  const delMes = M.tasks.filter(t => t.fecha && t.fecha.slice(0, 7) === m0.slice(0, 7));
   const hechas = delMes.filter(t => t.completada).length;
-  return `<section class="panel"><div class="ph"><h2>${esc(fmtD(m0, {month: 'long'}))}</h2><span class="lbl num">${delMes.length ? `${hechas} de ${delMes.length} hechas` : ''}</span></div><div class="mcal">${cells}</div></section>`;
+  return `<section class="panel"><div class="ph"><h2>${esc(fmtD(m0, {month: 'long'}))}</h2><span class="lbl num">${delMes.length ? `${hechas} de ${delMes.length} hechas` : ''}</span></div><div class="mcal">${cells}</div><p class="vnota">Tachá desde acá o arrastrá una tarea a otro día para moverla.</p></section>`;
 }
 function renderTareas(){
   const box = $('tareas');
-  $('t-seg').innerHTML = segHtml('data-tv', tv, [['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']]);
+  if (tv === 'mes' && !esDesk()) tv = 'semana';
+  tproj = '';
+  $('t-seg').innerHTML = segHtml('data-tv', tv, [['dia', 'Día'], ['semana', 'Semana']].concat(esDesk() ? [['mes', 'Mes']] : []));
   $('t-lbl').textContent = tLabel();
-  if (!M.ok){ box.innerHTML = `<p class="empty">${M.err ? 'No pude traer tus tareas. Revisá la conexión.' : 'Cargando tus tareas…'}</p>`; $('t-proj').innerHTML = ''; return; }
-  $('t-proj').innerHTML = M.projects.length ? segHtml('data-tproj', tproj, [['', 'Todos']].concat(M.projects.slice().sort(byOrden).map(p => [p.id, esc(p.nombre)]))) : '';
+  if (!M.ok){ box.innerHTML = `<p class="empty">${M.err ? 'No pude traer tus tareas. Revisá la conexión.' : 'Cargando tus tareas…'}</p>`; $('t-proj').innerHTML = ''; $('t-proj').hidden = true; return; }
+  $('t-proj').innerHTML = ''; $('t-proj').hidden = true; // 5/12: sin filtro por proyecto (para él todo es lo mismo)
   keepTyping(box, () => { box.innerHTML = tv === 'dia' ? tDiaHtml() : tv === 'semana' ? tSemanaHtml() : tMesHtml(); });
   justRef = null;
 }
@@ -2379,7 +2377,7 @@ document.addEventListener('submit', e => {
   }
   if (k === 'tedit'){
     const t = taskById(f.dataset.id); if (!t) return;
-    const titulo = $('te-t-' + t.id).value.trim(), fecha = $('te-f-' + t.id).value || null, pj = $('te-p-' + t.id).value || null;
+    const titulo = $('te-t-' + t.id).value.trim(), fecha = $('te-f-' + t.id).value || null, pj = $('te-p-' + t.id) ? ($('te-p-' + t.id).value || null) : (t.project_id || null);
     if (!titulo){ pmsg('Ponele un nombre.', 'err'); return; }
     tEdit = null;
     const antes0 = t.fecha || null;
@@ -3296,7 +3294,7 @@ document.addEventListener('submit', async e => {
 
 /* ---------- Páginas propias para Finales, Negocio, Metas y Tu socio ---------- */
 // Los paneles de Inicio se mudan a su página cuando la abrís y vuelven al dashboard cuando volvés a Hoy.
-const MUDA = {finales: [['sec-fin', 'pgb-finales']], negocio: [['sec-neg', 'pgb-negocio']], metas: [['sec-metas', 'pgb-metas']], socio: [['sec-socio', 'pgb-socio-a']]};
+const MUDA = {finales: [['sec-fin', 'pgb-finales']], negocio: [['sec-neg', 'pgb-negocio']], path: [['sec-metas', 'pgb-path-metas']], socio: [['sec-socio', 'pgb-socio-a']]};
 const casaDe = {};
 function mudarPaneles(p){
   Object.keys(MUDA).forEach(pg => MUDA[pg].forEach(([id, dest]) => {
