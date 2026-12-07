@@ -1,5 +1,5 @@
-// Cerebro: primero la red (siempre la versión nueva); si no hay conexión, lo último guardado.
-const CACHE = 'cerebro-v31';
+// Cerebro: primero la red (siempre la versión nueva, sin la caché del navegador); si no hay conexión, lo último guardado.
+const CACHE = 'cerebro-v32';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, {cache: 'no-cache'})
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});

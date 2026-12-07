@@ -123,6 +123,8 @@ p{margin:0}
 .it.ro .ck{opacity:.3;cursor:default}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;gap:2px}
 .seg[hidden]{display:none}
+/* 7/12: todo lo del día (tareas y plan) vive en Tareas → Día; Inicio queda como tablero */
+#sec-hoy[hidden]{display:none}
 .seg button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:3px 11px;border-radius:999px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--inv-bg);color:var(--inv-fg)}
 .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -802,7 +804,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 
   <div class="cols">
     <div class="side">
-    <section class="panel" id="sec-hoy" aria-labelledby="h-hoy">
+    <section class="panel" id="sec-hoy" aria-labelledby="h-hoy" hidden>
       <div class="ph"><h2 id="h-hoy">Hoy</h2><div class="seg" id="vista-seg" role="group" aria-label="Qué lista ver" hidden><button type="button" data-vista="hoy" aria-pressed="true">Hoy</button><button type="button" data-vista="manana" aria-pressed="false">Mañana</button></div><span class="lbl num" id="hoy-cnt"></span></div>
       <p class="vnota" id="vista-nota" hidden></p>
       <div id="bloques" style="display:grid;gap:20px"><p class="empty">Cargando tu lista…</p></div>
@@ -812,8 +814,8 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
         <label class="addh" title="Hora del aviso (opcional)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><input id="add-hora" type="time" aria-label="Avisarme a esta hora (opcional)"></label>
         <button class="btn soft" type="submit">Agregar</button>
       </form>
-      <p class="msg" id="msg" role="status" aria-live="polite"></p>
     </section>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
 
     <section class="panel" id="sec-hab" aria-labelledby="h-sem">
       <div class="ph"><h2 id="h-sem">Hábitos de la semana</h2><span class="lbl num" id="sem-rango"></span><button class="linkb" type="button" data-page="habitos" style="margin-left:0">Abrir</button></div>
@@ -1271,7 +1273,10 @@ function ringSvg(p){
 function greeting(){ const h = new Date().getHours(); return h < 12 ? 'Buen día, socio' : h < 20 ? 'Buenas tardes, socio' : 'Buenas noches, socio'; }
 
 function renderTop(items){
-  const total = items.length, done = items.filter(isDone).length, p = total ? done/total : 0;
+  let total = items.length, done = items.filter(isDone).length;
+  // 7/12: el anillo mide el Plan del día (bloques + tareas de hoy), que es donde vive todo lo del día
+  if (M.ok){ const f = today(), os = ocurrencias(f), ts = tasksOn(f); if (os.length + ts.length){ total = os.length + ts.length; done = os.filter(o => o.done).length + ts.filter(t => t.completada).length; } }
+  const p = total ? done/total : 0;
   const ring = $('ring');
   const old = ring.querySelector('svg'); if (old) old.remove();
   ring.insertAdjacentHTML('afterbegin', ringSvg(p));
