@@ -500,6 +500,10 @@ select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:1
 .it.now .hr{color:var(--fg)}
 .bform{display:grid;gap:10px;width:100%}
 .it.pb .bform{grid-column:1/-1}
+.it.pt .hr{color:var(--accent)}
+.psub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.padd{margin-top:14px}
+.padd input[type=time]{flex:0 0 auto;width:auto}
 .brow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .brow .mvl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .brow .mvl input{width:auto;padding:7px 8px;color-scheme:var(--scheme)}
@@ -802,7 +806,8 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
       <div class="ph"><h2 id="h-hoy">Hoy</h2><div class="seg" id="vista-seg" role="group" aria-label="Qué lista ver" hidden><button type="button" data-vista="hoy" aria-pressed="true">Hoy</button><button type="button" data-vista="manana" aria-pressed="false">Mañana</button></div><span class="lbl num" id="hoy-cnt"></span></div>
       <p class="vnota" id="vista-nota" hidden></p>
       <div id="bloques" style="display:grid;gap:20px"><p class="empty">Cargando tu lista…</p></div>
-      <form class="add" id="add-form" autocomplete="off">
+      <p class="vnota" id="hoy-tareas">Tus tareas, cada una a su hora, están en <button class="linkb" type="button" data-page="tareas">Tareas</button>.</p>
+      <form class="add" id="add-form" autocomplete="off" hidden>
         <input id="add-in" type="text" maxlength="120" placeholder="Agregar algo para hoy" aria-label="Agregar una tarea para hoy">
         <label class="addh" title="Hora del aviso (opcional)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><input id="add-hora" type="time" aria-label="Avisarme a esta hora (opcional)"></label>
         <button class="btn soft" type="submit">Agregar</button>
@@ -1319,8 +1324,10 @@ function itemHtml(it){
   return `<li class="it${done ? ' done' : ''}${ro ? ' ro' : ''}${justRef === it.ref ? ' just' : ''}"><button class="ck" type="button" data-ref="${esc(it.ref)}" aria-pressed="${done}" aria-label="${done ? 'Desmarcar' : 'Marcar'}: ${esc(it.texto)}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button><div><button class="t" type="button" data-ref="${esc(it.ref)}">${esc(it.texto)}</button>${sub}${form}</div>${right}</li>`;
 }
 
+// 7/12: Hoy no muestra tareas (pedido de Lauti): todas viven en Tareas, en el Plan del día con su hora.
+const esTareaIt = it => !!it.nueva || /^task:/.test(it.ref || '');
 function renderHoy(){
-  const v = curVista(), bs = bloques(v);
+  const v = curVista(), bs = bloques(v).map(b => Object.assign({}, b, {items: b.items.filter(it => !esTareaIt(it))})).filter(b => b.items.length);
   const box = $('bloques');
   const seg = $('vista-seg'); seg.hidden = !hasManana();
   seg.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
@@ -1336,7 +1343,7 @@ function renderHoy(){
   const typed = {}; box.querySelectorAll('.inl input').forEach(i => { typed[i.id] = i.value; });
   const hadFocus = document.activeElement && document.activeElement.id;
   if (!bs.length){
-    box.innerHTML = `<p class="empty">${loaded.e ? 'No hay lista para este día. La próxima la arma tu socio a las 00:01.' : (db ? 'Cargando tu lista…' : 'Iniciá sesión para ver tu lista.')}</p>`;
+    box.innerHTML = `<p class="empty">${loaded.e ? 'Nada más para tildar acá: tu día está en Tareas.' : (db ? 'Cargando tu lista…' : 'Iniciá sesión para ver tu lista.')}</p>`;
   } else {
     box.innerHTML = bs.map(b => {
       const d = b.items.filter(isDone).length, full = d === b.items.length;
@@ -2152,20 +2159,52 @@ function bloqueForm(o, f){
     <div class="brow"><button class="btn" type="submit">${b ? 'Guardar' : 'Agregar al plan'}</button><button class="btn ghost" type="button" data-bcancel>Cancelar</button>${b ? `<button class="btn ghost" type="button" data-bdel="${esc(b.id)}" data-f="${esc(f)}">Borrar</button>` : ''}</div>
   </form>`;
 }
+/* 7/12: las tareas del día van en el Plan del día, cada una a su hora.
+   Hora: la que le pusiste (ticks mov) > la del bloque donde la puso tu socio > una hora en el nombre (fuera de paréntesis). */
+function horaTarea(t, f){
+  const m = ticksDoc(f).mov['task:' + t.id];
+  if (m && /^\d{2}:\d{2}$/.test(m.hora || '')) return m.hora;
+  const src = estado && estado.fecha === f ? estado : (manana && manana.fecha === f ? manana : null);
+  if (src && Array.isArray(src.bloques)) for (const b of src.bloques){
+    const h = String(b.hora || '').trim();
+    if (/^\d{1,2}:\d{2}$/.test(h) && (b.items || []).some(i => i && i.ref === 'task:' + t.id)) return h.padStart(5, '0');
+  }
+  const x = /(?:^|[^\d])([01]?\d|2[0-3]):([0-5]\d)(?!\d)/.exec(String(t.titulo || '').replace(/\([^)]*\)/g, ' '));
+  return x ? x[1].padStart(2, '0') + ':' + x[2] : '';
+}
+function setTaskHora(id, f, h){
+  const ref = 'task:' + id, doc = ticksDoc(f), mov = Object.assign({}, doc.mov);
+  const val = h ? {hora: h, en: iso()} : null;
+  if (val) mov[ref] = val; else delete mov[ref];
+  saveTicks(Object.assign({}, doc, {mov}), d => { d.mov = d.mov && typeof d.mov === 'object' ? d.mov : {}; if (val) d.mov[ref] = val; else delete d.mov[ref]; });
+}
+function planTarea(t, h){
+  const id = esc(t.id), ed = tEdit === t.id;
+  const form = ed ? `<form class="inl mvf" data-mform="tedit" data-id="${id}" data-h0="${esc(h)}"><input id="te-t-${id}" type="text" maxlength="300" value="${esc(t.titulo)}" aria-label="Nombre de la tarea"><label class="mvl">Hora<input id="te-h-${id}" type="time" value="${esc(h)}"></label><label class="mvl">Día<input id="te-f-${id}" type="date" value="${esc(t.fecha || '')}"></label><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-tcancel>Cancelar</button><button class="btn ghost" type="button" data-tdel="${id}">Borrar</button></form>` : '';
+  return `<li class="it pb pt${t.completada ? ' done' : ''}${justRef === 'task:' + t.id ? ' just' : ''}"><button class="ck" type="button" data-tk="${id}" aria-pressed="${!!t.completada}" aria-label="${t.completada ? 'Desmarcar' : 'Marcar'}: ${esc(t.titulo)}">${CK}</button><div><span class="hr num">${h || 'Sin hora'} · Tarea</span><button class="t" type="button" data-tedit="${id}" title="Editar, ponerle hora o pasarla de día">${esc(t.titulo)}</button>${form}</div><button class="x" type="button" data-tdel="${id}" aria-label="Borrar: ${esc(t.titulo)}" title="Borrar">×</button></li>`;
+}
 function planHtml(f){
   const os = ocurrencias(f), esHoy = f === today();
   const ahora = new Date(), nowM = ahora.getHours() * 60 + ahora.getMinutes();
-  const items = os.map(o => {
+  const ts = M.ok ? tasksOn(f).map(t => ({t, h: horaTarea(t, f)})) : [];
+  const filas = os.map(o => ({o, k: minDe(o.b.hora_inicio), z: 0}))
+    .concat(ts.filter(x => x.h).map(x => ({x, k: minDe(x.h), z: 1})))
+    .sort((a, b) => a.k - b.k || a.z - b.z);
+  const sinHora = ts.filter(x => !x.h);
+  const bloqueLi = o => {
     const b = o.b, ini = minDe(b.hora_inicio), fin = minDe(b.hora_fin), now = esHoy && nowM >= ini && nowM < fin;
     if (bForm && bForm.id === b.id && bForm.f === f) return `<li class="it pb">${bloqueForm(o, f)}</li>`;
     const ask = bAsk && bAsk.id === b.id && bAsk.f === f
       ? `<div class="inl"><span class="sub">¿Lo saco solo este día o de todos los días?</span><button class="btn sm" type="button" data-bsolo="${esc(b.id)}" data-f="${esc(f)}">Solo este día</button><button class="btn ghost sm" type="button" data-btodos="${esc(b.id)}">Todos los días</button><button class="btn ghost sm" type="button" data-bno>Cancelar</button></div>` : '';
     const rep = o.rec ? `<span class="sub">Se repite: ${b.dias_semana.map(Number).sort().map(n => DIAS3[n - 1]).join(', ')}</span>` : '';
     return `<li class="it pb${o.done ? ' done' : ''}${now ? ' now' : ''}"><button class="ck" type="button" data-bk="${esc(b.id)}" data-f="${esc(f)}" aria-pressed="${o.done}" aria-label="${o.done ? 'Desmarcar' : 'Marcar'}: ${esc(b.titulo)}">${CK}</button><div><span class="hr num">${hhmm(b.hora_inicio)} – ${hhmm(b.hora_fin)}${now ? ' · ahora' : ''}</span><button class="t" type="button" data-bedit="${esc(b.id)}" data-f="${esc(f)}" title="Editar">${esc(b.titulo)}</button>${rep}${ask}</div><button class="x" type="button" data-bdel="${esc(b.id)}" data-f="${esc(f)}" aria-label="Sacar del plan: ${esc(b.titulo)}" title="Sacar del plan">×</button></li>`;
-  }).join('');
+  };
+  const items = filas.map(r => r.o ? bloqueLi(r.o) : planTarea(r.x.t, r.x.h)).join('');
+  const sinH = sinHora.length ? `<h3 class="psub">Sin hora</h3><ul class="list">${sinHora.map(x => planTarea(x.t, '')).join('')}</ul>` : '';
+  const addT = `<form class="add padd" data-mform="tadd" data-f="${esc(f)}" autocomplete="off"><input id="pa-${esc(f)}" type="text" maxlength="300" placeholder="Agregar una tarea" aria-label="Agregar una tarea"><input id="pa-h-${esc(f)}" type="time" aria-label="Hora (opcional)" title="Hora (opcional)"><button class="btn soft" type="submit">Agregar</button></form>`;
   const add = bForm && bForm.nuevo && bForm.f === f ? bloqueForm(null, f) : `<button class="btn soft" type="button" data-badd="${esc(f)}">Agregar bloque al plan</button>`;
-  const hechos = os.filter(o => o.done).length;
-  return `<section class="panel"><div class="ph"><h2>Plan del día</h2><span class="lbl num">${os.length ? `${hechos}/${os.length}` : ''}</span></div>${os.length ? `<ul class="list">${items}</ul>` : '<p class="empty">Nada con horario este día. Armá tu plan por bloques.</p>'}${add}</section>`;
+  const tot = os.length + ts.length, hechos = os.filter(o => o.done).length + ts.filter(x => x.t.completada).length;
+  return `<section class="panel"><div class="ph"><h2>Plan del día</h2><span class="lbl num">${tot ? `${hechos}/${tot}` : ''}</span></div>${filas.length ? `<ul class="list">${items}</ul>` : (sinHora.length ? '' : '<p class="empty">Nada para este día. Agregá una tarea con su hora o un bloque al plan.</p>')}${sinH}${addT}${add}</section>`;
 }
 function addTaskForm(f, id, ph){
   return `<form class="add" data-mform="tadd" data-f="${esc(f || '')}" autocomplete="off"><input id="${id}" type="text" maxlength="300" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><button class="btn soft" type="submit">Agregar</button></form>`;
@@ -2176,7 +2215,7 @@ function sinFechaHtml(){
   return `<section class="panel" data-dropday=""><div class="ph"><h2>Sin fecha</h2><span class="lbl num">${ts.filter(t => !t.completada).length} pendientes</span></div><ul class="list">${ts.map(t => tItem(t)).join('')}</ul></section>`;
 }
 function tDiaHtml(){
-  // 5/12: en Día va directo el Plan del día, con horas (las tareas sueltas se ven en Semana y en Hoy)
+  // 7/12: en Día va el Plan del día con todo por hora: los bloques y las tareas del día
   return planHtml(tref);
 }
 function tSemanaHtml(){
@@ -2381,6 +2420,8 @@ document.addEventListener('submit', e => {
     const t = inp.value.trim(); if (!t) return;
     inp.value = '';
     const nt = tNew(t, f.dataset.f || null, sel ? sel.value : tproj);
+    const hIn = f.querySelector('input[type=time]');
+    if (hIn && hIn.value && f.dataset.f){ setTaskHora(nt.id, f.dataset.f, hIn.value); hIn.value = ''; }
     justRef = 'task:' + nt.id;
     pmsg(f.dataset.f ? `Agregada al ${fmtD(f.dataset.f, {weekday: 'long', day: 'numeric'})}.` : 'Agregada sin fecha.', 'ok');
     inp.focus();
@@ -2397,6 +2438,8 @@ document.addEventListener('submit', e => {
     if (titulo !== t.titulo) patch.titulo = titulo.slice(0, 300);
     if (pj !== (t.project_id || null)) patch.project_id = pj;
     const movida = fecha !== antes0;
+    const hEl = $('te-h-' + t.id);
+    if (hEl && fecha && (hEl.value !== (f.dataset.h0 || '') || movida)) setTaskHora(t.id, fecha, hEl.value);
     if (Object.keys(patch).length) tSet(t.id, patch); else render();
     pmsg(movida ? (fecha ? `Guardada. La pasé al ${fmtD(fecha, {weekday: 'long', day: 'numeric'})}.` : 'Guardada sin fecha.') : 'Guardada.', 'ok');
     return;
