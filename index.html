@@ -2764,7 +2764,6 @@ function fResumenHtml(){
     const t2 = !l.tope ? '' : l.gastado > l.tope ? 'bad' : l.gastado / l.tope > Math.max(esp, .1) + .15 ? 'warn' : 'good';
     return `<div class="row nock"><div class="nm"><b>${esc(l.nombre)}</b><span>${r >= 0 ? 'Quedan ' + money(r) : 'Te pasaste ' + money(-r)}${l.ventas ? ` · incluye ${money(l.ventas)} de lo que vendiste` : ''}</span><div class="bar ${t2}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div><div class="am num">${money(l.gastado)} <small>de ${money(l.tope)}</small></div></div>`;
   }).join('');
-  const notas = [c.usdAhorro ? `De tus dólares salieron ${usd(c.usdAhorro)}: son ahorro, no cuentan acá.` : '', 'Sale de "Gastos e ingresos del mes": anotá ahí todo lo que entra y sale. Si pagás con tarjeta algo de un límite (ej: nafta), tildá "Con tarjeta" y suma en los dos. Tildar algo de la lista (una cuenta, un ingreso, una compra o una venta) lo anota solo en tus movimientos; tocá el monto de una cuenta para cambiarlo. Te aviso el día antes de las que pagás a mano.'].filter(Boolean).join(' ');
   const top = armar + `<section class="panel fq">
     <div class="ph"><h2>Te quedan</h2><span class="lbl">${m === hoyM ? (c.carry ? 'Lo que te quedó + lo que entró − lo que salió' : 'Lo que entró menos lo que salió') : esc(mesLabel(m))}</span></div>
     <div class="fqbig num ${c.queda < 0 ? 'neg' : ''}">${money(c.queda)}</div>
@@ -2778,7 +2777,6 @@ function fResumenHtml(){
     </div>
     ${c.lim.length ? `<div class="ph" style="margin-top:18px"><h2>Tus límites</h2><span class="lbl">Cuánto usaste de lo que te pusiste</span></div><div class="sec">${limRows}</div>` : ''}
     ${fCuentasHtml(m, c)}
-    <p class="vnota">${esc(notas)}</p>
   </section>`;
   const izq = fSeccion(m, 'ingreso') + fSeccion(m, 'esencial', {head: its => its.length ? `${money(gastEse)} de ${money(its.reduce((x, e) => x + topeLim(m, e), 0))}` : ''});
   const der = fSeccion(m, 'compra', {head: () => pendC ? `${money(pendC)} pendiente` : '', pill: fComprasPill(m, c.queda)}) + fSeccion(m, 'venta', {head: () => `${money(vendible)} posibles${vendido ? ' · ' + money(vendido) + ' vendido' : ''}`}) ;
