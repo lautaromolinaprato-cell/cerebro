@@ -1,6 +1,6 @@
 // Cerebro: primero la red (siempre la versión nueva, sin la caché del navegador); si no hay conexión, lo último guardado.
-const CACHE = 'cerebro-v35';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'cerebro-v36';
+const SHELL = ['./', './index.html', './supabase.js?v=2.120.0', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
