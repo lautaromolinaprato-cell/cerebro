@@ -80,6 +80,10 @@ p{margin:0}
 .alerts{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:70ch}
 .alerts li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .alerts li::before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:2px;background:var(--warn);transform:rotate(45deg)}
+.sigue{display:grid;gap:6px;max-width:70ch}
+.sigue[hidden]{display:none}
+.sigue .alerts li::before{background:var(--accent)}
+.vhechos{justify-self:start;margin-left:0}
 .banner{background:var(--warn-dim);border:1px solid rgba(242,184,75,.35);border-radius:10px;padding:10px 14px;font-size:15px}
 
 /* Columnas */
@@ -801,6 +805,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
       <h1 id="saludo">Hola, socio</h1>
       <p class="jarvis" id="jarvis">Conectando con tu Cerebro…</p>
       <div class="foco" id="foco" hidden><span class="lbl">Foco de hoy</span><p id="foco-t"></p></div>
+      <div class="sigue" id="sigue" hidden><span class="lbl">Lo que te queda hoy</span><ul class="alerts" id="sigue-l"></ul></div>
       <ul class="alerts" id="alerts"></ul>
     </div>
   </section>
@@ -1080,7 +1085,7 @@ function renderPlata(){
     <div class="sec xtra"><p class="lbl">Para vender · ${money(vendible)} posibles${vendido ? ` · ${money(vendido)} vendido` : ''}</p>${ventas.map(ventaRow).join('') || '<p class="empty">Nada para vender anotado.</p>'}</div>`;
 }
 let lastDel = null;
-let openRef = null, editMeta = null, justRef = null, writeChain = Promise.resolve(), showAllAlerts = false;
+let openRef = null, editMeta = null, justRef = null, writeChain = Promise.resolve(), showAllAlerts = false, verHechos = false;
 
 /* ---------- Estado derivado ---------- */
 let manana = null, vista = 'hoy', movRef = null;
@@ -1122,7 +1127,7 @@ function armarDia(){
   estado = Object.assign({}, base, {fecha: hoy, generado: mn.generado, saludo: mn.saludo, foco: mn.foco, alertas: mn.alertas || [], bloques: mn.bloques, avisos: mn.avisos || [], nuevas_sincronizadas: mn.nuevas_sincronizadas || [], dieta, _plan: true});
   manana = null;
 }
-setInterval(() => { if (estadoRaw && today() !== diaVisto) render(); }, 60e3);
+setInterval(() => { if (estadoRaw && today() !== diaVisto) render(); else if (document.visibilityState === 'visible') { try { renderTop(allItems('hoy')); } catch (e) {} } }, 60e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && estadoRaw && today() !== diaVisto) render(); });
 const listDate = () => (estado && estado.fecha) || today();
 const hasManana = () => !!(manana && manana.fecha && manana.fecha > listDate() && Array.isArray(manana.bloques) && manana.bloques.length);
@@ -1309,9 +1314,39 @@ function renderTop(items){
   $('jarvis').textContent = estado
     ? (esHoy && estado.saludo ? estado.saludo : (done === total && total ? 'Lista cerrada. Así se construye el 1%.' : 'Acá tenés lo pendiente. Vamos con lo próximo.'))
     : (loaded.e ? 'Tu primera lista la arma tu socio a las 00:01.' : (db ? 'Conectando con tu Cerebro…' : 'Iniciá sesión para ver tus datos.'));
-  const foco = estado && estado.foco;
+  // 12/12: lo que ya hiciste sale solo de arriba; queda lo pendiente de hoy
+  const f0 = today(), esHoyLista = !estado || !estado.fecha || estado.fecha === f0;
+  const refHecho = ref => {
+    if (!ref) return false;
+    if (/^block:/.test(ref)){ const id = ref.slice(6); const o = M.ok ? ocurrencias(f0).find(x => x.b.id === id) : null; return o ? o.done : !(M.ok && M.blocks.some(b => b.id === id)); }
+    if (/^task:/.test(ref) && M.ok){ const t = M.tasks.find(x => 'task:' + x.id === ref); return !t || !!t.completada || (t.fecha || null) !== f0; }
+    try { return isDone({ref, _f: f0}); } catch (e) { return false; }
+  };
+  const foco = estado && estado.foco && !refHecho(estado.foco_ref) ? estado.foco : '';
   $('foco').hidden = !foco; $('foco-t').textContent = foco || '';
-  const all = (estado && Array.isArray(estado.alertas)) ? estado.alertas : [];
+  const sigue = [];
+  if (M.ok && esHoyLista){
+    const ah = new Date(), nm = ah.getHours() * 60 + ah.getMinutes();
+    ocurrencias(f0).forEach(o => {
+      if (o.done) return;
+      const ini = minDe(o.b.hora_inicio), fin = o.b.hora_fin ? minDe(o.b.hora_fin) : ini + 30;
+      if (fin <= nm || /dormir|celular afuera/i.test(o.b.titulo || '')) return;
+      sigue.push({m: ini, t: hhmm(o.b.hora_inicio) + ' · ' + o.b.titulo});
+    });
+    tasksOn(f0).forEach(t => {
+      if (t.completada) return;
+      const h = horaTarea(t, f0), m = h ? minDe(h) : 1440;
+      if (h && m + 60 <= nm) return;
+      sigue.push({m, t: (h ? h + ' · ' : '') + t.titulo});
+    });
+    sigue.sort((a, b) => a.m - b.m);
+  }
+  $('sigue').hidden = !sigue.length;
+  $('sigue-l').innerHTML = sigue.slice(0, 3).map(x => `<li><span class="clamp2">${esc(x.t)}</span></li>`).join('');
+  const all = ((estado && Array.isArray(estado.alertas)) ? estado.alertas : [])
+    .filter(a => a && (typeof a === 'string' || !refHecho(a.ref)))
+    .map(a => typeof a === 'string' ? a : String(a.t || a.texto || ''))
+    .filter(Boolean);
   const al = showAllAlerts ? all : all.slice(0, 3);
   $('alerts').innerHTML = al.map(a => `<li><span class="clamp2">${esc(a)}</span></li>`).join('')
     + (all.length > 3 ? `<li style="list-style:none"><button class="more" type="button" data-more>${showAllAlerts ? 'Ver menos' : `+${all.length - 3} alertas más`}</button></li>` : '');
@@ -1352,12 +1387,16 @@ function itemHtml(it){
 // 7/12: Hoy no muestra tareas (pedido de Lauti): todas viven en Tareas, en el Plan del día con su hora.
 const esTareaIt = it => !!it.nueva || /^task:/.test(it.ref || '');
 function renderHoy(){
-  const v = curVista(), bs = bloques(v).map(b => Object.assign({}, b, {items: b.items.filter(it => !esTareaIt(it))})).filter(b => b.items.length);
+  const v = curVista(), bsAll = bloques(v).map(b => Object.assign({}, b, {items: b.items.filter(it => !esTareaIt(it))})).filter(b => b.items.length);
+  // 12/12: en Hoy, lo que ya hiciste se esconde solo (se puede ver con "Ver lo que ya hiciste")
+  const ocultar = v !== 'manana' && !verHechos;
+  const nHechos = bsAll.reduce((n, b) => n + b.items.filter(it => isDone(it) && it.ref !== justRef).length, 0);
+  const bs = ocultar ? bsAll.map(b => Object.assign({}, b, {items: b.items.filter(it => !isDone(it) || it.ref === justRef)})).filter(b => b.items.length) : bsAll;
   const box = $('bloques');
   const seg = $('vista-seg'); seg.hidden = !hasManana();
   seg.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === v)));
   $('h-hoy').textContent = v === 'manana' ? 'Mañana' : 'Hoy';
-  const its = bs.flatMap(b => b.items), dn = its.filter(isDone).length;
+  const its = bsAll.flatMap(b => b.items), dn = its.filter(isDone).length;
   $('hoy-cnt').textContent = v === 'manana' ? fmtD(manana.fecha, {weekday:'short', day:'numeric'}) : (its.length ? `${dn}/${its.length}` : '');
   const nota = $('vista-nota'); nota.hidden = v !== 'manana';
   if (v === 'manana') nota.textContent = manana.borrador
@@ -1367,13 +1406,15 @@ function renderHoy(){
   // conservar lo que se está escribiendo en un formulario abierto
   const typed = {}; box.querySelectorAll('.inl input').forEach(i => { typed[i.id] = i.value; });
   const hadFocus = document.activeElement && document.activeElement.id;
+  const verBtn = v !== 'manana' && (nHechos || verHechos) ? `<button class="linkb vhechos" type="button" data-verhechos>${verHechos ? 'Esconder lo que ya hiciste' : `Ver lo que ya hiciste (${nHechos})`}</button>` : '';
   if (!bs.length){
-    box.innerHTML = `<p class="empty">${loaded.e ? 'Nada más para tildar acá: tu día está en Tareas.' : (db ? 'Cargando tu lista…' : 'Iniciá sesión para ver tu lista.')}</p>`;
+    box.innerHTML = `<p class="empty">${loaded.e ? (bsAll.length ? 'Ya hiciste todo lo de acá. Lo que te queda del día está en Tareas.' : 'Nada más para tildar acá: tu día está en Tareas.') : (db ? 'Cargando tu lista…' : 'Iniciá sesión para ver tu lista.')}</p>` + verBtn;
   } else {
     box.innerHTML = bs.map(b => {
-      const d = b.items.filter(isDone).length, full = d === b.items.length;
-      return `<div class="block"><div class="bh${full ? ' full' : ''}"><span class="hora">${esc(b.hora)}</span><h3>${esc(b.titulo)}</h3><span class="cnt num">${d}/${b.items.length}</span></div><ul class="list">${b.items.map(itemHtml).join('')}</ul></div>`;
-    }).join('');
+      const full = bsAll.find(x => x.hora === b.hora && x.titulo === b.titulo) || b;
+      const d = full.items.filter(isDone).length, lleno = d === full.items.length;
+      return `<div class="block"><div class="bh${lleno ? ' full' : ''}"><span class="hora">${esc(b.hora)}</span><h3>${esc(b.titulo)}</h3><span class="cnt num">${d}/${full.items.length}</span></div><ul class="list">${b.items.map(itemHtml).join('')}</ul></div>`;
+    }).join('') + verBtn;
   }
   Object.keys(typed).forEach(id => { const i = $(id); if (i) i.value = typed[id]; });
   if (hadFocus && $(hadFocus) && $(hadFocus).tagName === 'INPUT') $(hadFocus).focus();
@@ -1549,6 +1590,7 @@ function render(){
 /* ---------- Eventos ---------- */
 document.addEventListener('click', e => {
   if (e.target.closest('[data-more]')){ showAllAlerts = !showAllAlerts; render(); return; }
+  if (e.target.closest('[data-verhechos]')){ verHechos = !verHechos; render(); return; }
   if (e.target.closest('[data-cancel]')){ openRef = null; render(); return; }
   const vb = e.target.closest('[data-vista]');
   if (vb){ vista = vb.dataset.vista; movRef = null; openRef = null; render(); return; }
