@@ -961,7 +961,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 </section>
 
 <section class="login" id="login" hidden>
-  <form id="login-form" autocomplete="on">
+  <form id="login-form" autocomplete="on" novalidate>
     <div class="brand"><span class="jv-orb" aria-hidden="true"></span><span>Cerebro</span></div>
     <p id="login-sub">Entrá con tu cuenta.</p>
     <input id="login-email" type="email" autocomplete="username" placeholder="Mail" aria-label="Mail" required>
@@ -4104,10 +4104,15 @@ $('login-toggle').addEventListener('click', () => {
 });
 $('login-form').addEventListener('submit', async e => {
   e.preventDefault(); e.stopPropagation();
-  if (!sb) return;
   const email = $('login-email').value.trim(), password = $('login-pass').value;
   const btn = $('login-btn'), er = $('login-err');
-  btn.disabled = true; er.hidden = true;
+  const aviso = t => { er.hidden = false; er.textContent = t; };
+  if (!sb) return aviso('La app no terminó de cargar. Cerrala del todo y volvé a abrirla.');
+  if (!email || !email.includes('@')) return aviso('Poné tu mail.');
+  if (!password) return aviso('Poné tu contraseña.');
+  const txt = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Entrando…'; er.hidden = true;
+  const espera = new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT')), 15000));
   try {
     if (modoAlta){
       const {data, error} = await sb.auth.signUp({email, password});
@@ -4115,19 +4120,21 @@ $('login-form').addEventListener('submit', async e => {
       if (data && data.session) startApp();
       else { er.hidden = false; er.textContent = 'Listo. Te mandamos un mail para confirmar la cuenta: confirmala y después entrá acá.'; }
     } else {
-      const {error} = await sb.auth.signInWithPassword({email, password});
+      const {error} = await Promise.race([sb.auth.signInWithPassword({email, password}), espera]);
       if (error) throw error;
       startApp();
     }
   } catch (err) {
     const m = String((err && err.message) || '');
     er.hidden = false;
-    er.textContent = /Registro cerrado|Database error saving new user/i.test(m) ? 'Esta app es privada.'
+    er.textContent = m === 'TIMEOUT' ? 'No responde la conexión. Revisá internet (probá con datos) y tocá Entrar de nuevo.'
+      : /Failed to fetch|Load failed|NetworkError/i.test(m) ? 'Sin conexión con el Cerebro. Revisá internet y tocá Entrar de nuevo.'
+      : /Registro cerrado|Database error saving new user/i.test(m) ? 'Esta app es privada.'
       : /Invalid login credentials/i.test(m) ? 'Mail o contraseña incorrectos.'
       : /Email not confirmed/i.test(m) ? 'Confirmá tu cuenta desde el mail que te mandamos y volvé a entrar.'
       : /already registered/i.test(m) ? 'Esa cuenta ya existe: entrá con tu contraseña.'
       : 'No se pudo. ' + m;
-  } finally { btn.disabled = false; }
+  } finally { btn.disabled = false; btn.textContent = txt; }
 });
 $('salir').addEventListener('click', async () => { if (sb) await sb.auth.signOut(); location.reload(); });
 let claveNonce = false;
@@ -4173,9 +4180,11 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 if (PAGES[location.hash.slice(1)]) setPage(location.hash.slice(1), false);
 render();
 renderJv();
+window.addEventListener('error', ev => { if (!$('login').hidden){ const er = $('login-err'); er.hidden = false; er.textContent = 'Error: ' + (ev.message || 'desconocido'); } });
+window.addEventListener('unhandledrejection', ev => { if (!$('login').hidden){ const er = $('login-err'); er.hidden = false; er.textContent = 'Error: ' + String((ev.reason && ev.reason.message) || ev.reason || 'desconocido'); } });
 (async () => {
   if (!window.supabase){ showLogin('No se pudo cargar la app. Revisá tu conexión y volvé a abrirla.'); return; }
-  sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+  sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: (nombre, espera, fn) => fn()}});
   sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT') showLogin(); else if (session && !started && ev === 'SIGNED_IN') startApp(); });
   const {data} = await sb.auth.getSession();
   if (data && data.session) startApp(); else showLogin();
