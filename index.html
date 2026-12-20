@@ -766,6 +766,29 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 .dcmp figure{margin:0;display:grid;gap:4px;font-size:12.5px;color:var(--muted);text-align:center}
 .dcmp img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
 .dreglas{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14.5px;color:var(--dim-fg)}
+/* ---------- Ubicación (20/12): la línea de Hoy y su página ---------- */
+.ubic{all:unset;box-sizing:border-box;cursor:pointer;justify-self:start;max-width:100%;margin-top:-5px;font-size:15px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.ubic[hidden]{display:none}
+.ubic svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px;fill:none;stroke:var(--fg);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ubic b{font-weight:700;color:var(--fg)}
+.ubic:hover b{text-decoration:underline;text-underline-offset:3px}
+.ubic:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:6px}
+.ubic.vacio svg{stroke:var(--muted)}
+#pgb-ubic{max-width:760px}
+.uhero{gap:6px}
+.uhero .ulug{font-family:var(--f-display);font-size:clamp(30px,6vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere}
+.uhero .ulug.vacio{color:var(--muted)}
+.uhero .usub{font-size:15.5px;color:var(--dim-fg)}
+.uhero .usig{margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.uhero .usig b{color:var(--fg);font-weight:700}
+.ueh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ueh b{font-family:var(--f-display);font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+.ueh .pq{font-size:13.5px;color:var(--muted);flex-basis:100%}
+.ueh .linkb{font-size:13.5px}
+.pe:not(.now):not(.done) .ueh b{color:var(--dim-fg)}
+.pe.done .ueh b{color:var(--muted)}
+.uadd{margin-top:0;padding-top:16px;border-top:1px solid var(--line)}
+.uadd input[name=lugar],.uform input[name=lugar]{flex:1 1 180px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -780,6 +803,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <button class="nv" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
   <button class="nv" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
   <button class="nv" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>Mi futuro</span></button>
+  <button class="nv" type="button" data-page="ubicacion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.8A7 7 0 0 1 19 9.7c0 5.7-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg><span>Ubicación</span></button>
   <button class="salir" type="button" id="cambiar-clave">Cambiar contraseña</button>
   <button class="salir" type="button" id="salir">Cerrar sesión</button>
 </nav>
@@ -792,6 +816,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <button class="tb" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
   <button class="tb" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
   <button class="tb" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>Mi futuro</span></button>
+  <button class="tb" type="button" data-page="ubicacion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.8A7 7 0 0 1 19 9.7c0 5.7-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg><span>Ubicación</span></button>
 </nav>
 <div class="wrap" id="pg-inicio">
   <section class="top" id="sec-top" aria-label="Resumen del día">
@@ -801,6 +826,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
     <div class="hello">
       <div class="fecha-row"><p class="lbl" id="fecha"></p><button class="avbtn" id="av-btn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="av-t">Activar avisos</span></button></div>
       <p class="avmsg" id="av-msg" role="status" aria-live="polite" hidden></p>
+      <button class="ubic" id="ubic-hoy" type="button" data-page="ubicacion" hidden></button>
       <h1 id="saludo">Hola, socio</h1>
       <p class="jarvis" id="jarvis">Conectando con tu Cerebro…</p>
       <div class="foco" id="foco" hidden><span class="lbl">Foco de hoy</span><p id="foco-t"></p></div>
@@ -933,6 +959,12 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <div class="pgh"><h1>Dieta</h1></div>
   <p class="msg" id="d-msg" role="status" aria-live="polite"></p>
   <div id="dieta-pg" style="display:grid;gap:22px"><p class="empty">Cargando tu dieta…</p></div>
+</div>
+
+<div class="wrap" id="pg-ubicacion" hidden>
+  <div class="pgh"><h1>Ubicación</h1></div>
+  <p class="msg" id="u-msg" role="status" aria-live="polite"></p>
+  <div id="pgb-ubic" style="display:grid;gap:22px"><p class="empty">Cargando tus lugares…</p></div>
 </div>
 
 <button class="jv-fab" id="jv-fab" type="button" aria-controls="zona-socio"><span class="jv-orb" aria-hidden="true"></span><span>Socio</span><span class="jv-badge num" id="jv-badge" hidden></span></button>
@@ -1605,8 +1637,8 @@ function render(){
   plata = (M.ok && plataDesdeTablas(plataDoc)) || plataDoc;
   armarDia();
   renderTop(allItems('hoy'));
-  renderHoy(); renderNegocio(); renderMetas(); renderPlata(); renderFinales(); renderSemana(); renderDieta(); renderSocio(); renderFoot();
-  if (page === 'tareas') renderTareas(); else if (page === 'habitos') renderHabitos(); else if (page === 'finanzas') renderFinanzas(); else if (page === 'dieta') renderDietaPg(); else if (page === 'socio') renderSocioPg(); else if (page === 'path') renderPath();
+  renderHoy(); renderNegocio(); renderMetas(); renderPlata(); renderFinales(); renderSemana(); renderDieta(); renderSocio(); renderFoot(); renderUbicHoy();
+  if (page === 'tareas') renderTareas(); else if (page === 'habitos') renderHabitos(); else if (page === 'finanzas') renderFinanzas(); else if (page === 'dieta') renderDietaPg(); else if (page === 'socio') renderSocioPg(); else if (page === 'path') renderPath(); else if (page === 'ubicacion') renderUbicPg();
 }
 
 /* ---------- Eventos ---------- */
@@ -2186,8 +2218,152 @@ function pathWrite(fn, okMsg){
     .catch(() => pmsg('No se pudo guardar. Revisá la conexión.', 'err'));
 }
 
+/* ---------- Ubicación: cálculo (dónde estás cada día; doc cerebro_docs 'cerebro/ubicaciones', desde el 20/12) ---------- */
+// data.tramos = [{desde, hasta, lugar}]: fechas YYYY-MM-DD, los dos días cuentan y hasta null = sin fecha de fin.
+// Si un tramo termina el día que empieza otro, ese día es de viaje. Si dos tramos se pisan, manda el que empezó
+// último (y con el mismo inicio, el más corto): así un viaje corto gana sobre el lugar de siempre.
+// Un tramo con eliminado: true no cuenta (se sacó desde la app y se puede deshacer).
+const UB_F = /^\d{4}-\d{2}-\d{2}$/;
+const ubKey = t => [t.desde, t.hasta || '', String(t.lugar || '').trim()].join('|');
+const ubOrd = (a, b) => String(a.desde).localeCompare(String(b.desde)) || String(a.hasta || '9999').localeCompare(String(b.hasta || '9999'));
+function ubTramos(d){
+  return (d && Array.isArray(d.tramos) ? d.tramos : [])
+    .filter(t => t && !t.eliminado && UB_F.test(t.desde || '') && String(t.lugar || '').trim() && (!t.hasta || (UB_F.test(t.hasta) && t.hasta >= t.desde)))
+    .map(t => ({desde: t.desde, hasta: t.hasta || null, lugar: String(t.lugar).trim()}))
+    .sort(ubOrd);
+}
+// El día f: cur = dónde estás, de = de dónde salís si ese día viajás, null si no
+function ubicDia(ts, f){
+  const m = ts.filter(t => t.desde <= f && (!t.hasta || f <= t.hasta));
+  const cur = m.reduce((a, t) => !a || t.desde > a.desde || (t.desde === a.desde && (t.hasta || '9999') < (a.hasta || '9999')) ? t : a, null);
+  const de = cur && cur.desde === f ? m.find(t => t !== cur && t.hasta === f) || null : null;
+  return {cur, de};
+}
+// Adónde vas después de cur: el lugar del día siguiente a su último día; si no tiene fin, el próximo tramo que empieza
+function ubDespues(ts, cur, f){
+  if (cur && cur.hasta){
+    const d1 = addDays(cur.hasta, 1), x = ubicDia(ts, d1).cur;
+    if (x && x !== cur) return {t: x, desde: x.desde > f ? x.desde : d1};
+  }
+  const s = ts.find(t => t.desde > f && t !== cur);
+  return s ? {t: s, desde: s.desde} : null;
+}
+// "martes 22" si es del mismo mes que f; "jueves 21 de enero" si no (largo: siempre con el mes)
+const ubDia = (x, f, largo) => fmtD(x, largo || x.slice(0, 7) !== f.slice(0, 7) ? {weekday: 'long', day: 'numeric', month: 'long'} : {weekday: 'long', day: 'numeric'}).replace(',', '');
+const ubRango = t => !t.hasta ? 'Desde el ' + fmtD(t.desde) : t.hasta === t.desde ? 'Solo el ' + fmtD(t.desde) : `Del ${fmtD(t.desde)} al ${fmtD(t.hasta)}`;
+// La línea de Hoy: {lugar, det}; null si no hay nada cargado
+function ubicLinea(ts, f){
+  if (!ts.length) return null;
+  const {cur, de} = ubicDia(ts, f);
+  if (!cur) return {lugar: '', det: 'Sin ubicación cargada para hoy'};
+  if (de) return {lugar: de.lugar + ' → ' + cur.lugar, det: 'día de viaje'};
+  if (!cur.hasta) return {lugar: cur.lugar, det: ''};
+  const n = dayN(cur.hasta) - dayN(f);
+  if (n === 0){ const d = ubDespues(ts, cur, f); return {lugar: cur.lugar, det: 'último día' + (d && d.desde === addDays(f, 1) ? ', mañana ' + d.t.lugar : '')}; }
+  return {lugar: cur.lugar, det: n === 1 ? 'hasta mañana' : 'hasta el ' + ubDia(cur.hasta, f)};
+}
+
+/* ---------- Ubicación: pantalla (la línea de Hoy y la página para agregar y editar tramos) ---------- */
+let ubicDoc = null, ubicEdit = null, ubicAnt = false;
+const UB_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.8A7 7 0 0 1 19 9.7c0 5.7-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg>';
+function renderUbicHoy(){
+  const el = $('ubic-hoy'); if (!el) return;
+  const l = ubicLinea(ubTramos(ubicDoc), today());
+  el.hidden = !l; if (!l) return;
+  el.classList.toggle('vacio', !l.lugar);
+  el.innerHTML = UB_PIN + (l.lugar ? `<b>${esc(l.lugar)}</b>${l.det ? `<span> · ${esc(l.det)}</span>` : ''}` : `<span>${esc(l.det)}</span>`);
+  el.setAttribute('aria-label', (l.lugar ? `Hoy: ${l.lugar}${l.det ? ', ' + l.det : ''}` : l.det) + '. Abrir Ubicación');
+}
+function ubForm(tipo, t, k){
+  const id = tipo === 'add' ? 'u-a' : 'u-e-' + hashS(k), v = t || {};
+  const btns = tipo === 'add' ? '<button class="btn soft" type="submit">Agregar</button>'
+    : `<button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-ucancel>Cancelar</button><button class="btn ghost" type="button" data-uquitar="${esc(k)}">Quitar</button>`;
+  return `<form class="inl mvf ${tipo === 'add' ? 'uadd' : 'uform'}" data-uform="${tipo}"${k ? ` data-k="${esc(k)}"` : ''} autocomplete="off"><input id="${id}-l" name="lugar" type="text" maxlength="60" value="${esc(v.lugar || '')}" placeholder="${tipo === 'add' ? 'Lugar, ej. Córdoba' : 'Lugar'}" aria-label="Lugar"><label class="mvl">Desde<input id="${id}-d" name="desde" type="date" value="${esc(v.desde || '')}"></label><label class="mvl">Hasta<input id="${id}-h" name="hasta" type="date" value="${esc(v.hasta || '')}"></label>${btns}</form>`;
+}
+function renderUbicPg(){
+  const box = $('pgb-ubic'); if (!box) return;
+  if (!ubicDoc && !loaded.e){ box.innerHTML = '<p class="empty">Cargando tus lugares…</p>'; return; }
+  const f = today(), ts = ubTramos(ubicDoc), {cur, de} = ubicDia(ts, f), sig = ubDespues(ts, cur, f);
+  let lbl = 'Hoy', lug = '', sub = '';
+  if (!ts.length) sub = 'Todavía no cargaste dónde vas a estar. Agregá el primer tramo abajo y aparece en Hoy todos los días.';
+  else if (!cur) sub = 'No tenés nada cargado para hoy.';
+  else if (de){ lbl = 'Hoy viajás'; lug = de.lugar + ' → ' + cur.lugar; sub = cur.hasta ? `En ${cur.lugar} hasta el ${ubDia(cur.hasta, f, true)}.` : ''; }
+  else {
+    lbl = 'Hoy estás en'; lug = cur.lugar;
+    const n = cur.hasta ? dayN(cur.hasta) - dayN(f) : null;
+    sub = n == null ? (cur.desde < f ? `Desde el ${ubDia(cur.desde, f, true)}, sin fecha de fin.` : 'Desde hoy, sin fecha de fin.')
+      : n === 0 ? 'Hoy es el último día.' : n === 1 ? 'Hasta mañana.' : `Hasta el ${ubDia(cur.hasta, f, true)} · ${n} días más.`;
+  }
+  const enN = x => { const n = dayN(x) - dayN(f); return n === 1 ? 'desde mañana' : `desde el ${ubDia(x, f, true)} (en ${n} días)`; };
+  const hero = `<section class="panel uhero"><span class="lbl">${esc(lbl)}</span><p class="ulug${lug ? '' : ' vacio'}">${esc(lug || 'Sin ubicación')}</p>${sub ? `<p class="usub">${esc(sub)}</p>` : ''}${sig ? `<p class="usig">${cur ? 'Después' : 'Próximo'}: <b>${esc(sig.t.lugar)}</b>, ${esc(enN(sig.desde))}.</p>` : ''}</section>`;
+  const pas = ts.filter(t => t.hasta && t.hasta < f), ver = (ubicAnt ? pas : []).concat(ts.filter(t => !(t.hasta && t.hasta < f)));
+  const li = t => {
+    const k = ubKey(t), hoy = t.desde <= f && (!t.hasta || f <= t.hasta), pasado = !!t.hasta && t.hasta < f, ed = ubicEdit === k;
+    const dur = t.hasta ? dayN(t.hasta) - dayN(t.desde) + 1 : 0, en = !hoy && !pasado ? dayN(t.desde) - dayN(f) : 0;
+    const meta = [ubRango(t), dur ? dur + (dur === 1 ? ' día' : ' días') : 'sin fecha de fin', en === 1 ? 'empieza mañana' : en > 1 ? `en ${en} días` : ''].filter(Boolean).join(' · ');
+    return `<li class="pe${pasado ? ' done' : hoy ? ' now' : ''}"><span class="pdot" aria-hidden="true"></span><div class="ueh"><b>${esc(t.lugar)}</b>${hoy ? '<span class="chip">Hoy</span>' : ''}${ed ? '' : `<button class="linkb" type="button" data-uedit="${esc(k)}" aria-label="Editar ${esc(t.lugar)}, ${esc(ubRango(t).toLowerCase())}">Editar</button>`}<span class="pq">${esc(meta)}</span></div>${ed ? ubForm('edit', t, k) : ''}</li>`;
+  };
+  const lista = `<section class="panel"><div class="ph"><h2>Tus tramos</h2>${pas.length ? `<button class="linkb" type="button" data-uant>${ubicAnt ? 'Ocultar los anteriores' : `Ver los anteriores (${pas.length})`}</button>` : ''}</div>${ver.length ? `<ol class="pruta">${ver.map(li).join('')}</ol>` : (ts.length ? '<p class="empty">No hay nada por venir.</p>' : '')}${ubForm('add')}<p class="vnota">Los dos días cuentan. Si no sabés hasta cuándo, dejá Hasta vacío. Si un tramo termina el día que empieza otro, ese día figura como viaje.</p></section>`;
+  keepTyping(box, () => { box.innerHTML = hero + lista; });
+}
+// Aplica el cambio acá al toque y lo guarda contra la última versión del servidor (si otro chat escribió en el medio, no lo pisa)
+function ubicWrite(fn, okMsg, extra){
+  if (!db){ pmsg('No se puede guardar desde esta vista.', 'err'); return; }
+  const prep = d => { d = d && typeof d === 'object' ? d : {}; if (!Array.isArray(d.tramos)) d.tramos = []; fn(d); d.tramos.sort((a, b) => ubOrd(a || {}, b || {})); return d; };
+  const nf = e => e && e.message === 'ubic-nf';
+  try { ubicDoc = prep(ubicDoc ? JSON.parse(JSON.stringify(ubicDoc)) : null); }
+  catch (e) { pmsg(nf(e) ? 'Ese tramo cambió desde otro lado. Fijate cómo quedó y probá de nuevo.' : 'No se pudo guardar.', 'err'); return; }
+  render();
+  writeChain = writeChain.then(() => db.doc('cerebro/ubicaciones').mutate(prep))
+    .then(() => { if (okMsg) pmsg(okMsg, 'ok', extra); })
+    .catch(e => { pmsg(nf(e) ? 'Ese tramo cambió desde otro lado. Ya te muestro cómo quedó.' : 'No se pudo guardar. Revisá la conexión.', 'err'); if (db) db.load().catch(() => {}); });
+}
+const ubBuscar = (d, k, sacado) => d.tramos.find(y => y && !!y.eliminado === sacado && ubKey(y) === k);
+function ubQuitar(k){
+  const t = ubTramos(ubicDoc).find(x => ubKey(x) === k); if (!t) return;
+  ubicEdit = null;
+  ubicWrite(d => { const x = ubBuscar(d, k, false); if (!x) throw new Error('ubic-nf'); x.eliminado = true; x.eliminado_en = iso(); },
+    `Saqué ${t.lugar} (${ubRango(t).toLowerCase()}).`, `<button class="undo" type="button" data-uundo="${esc(k)}">Deshacer</button>`);
+}
+function ubVolver(k){
+  ubicWrite(d => { const x = ubBuscar(d, k, true); if (!x) throw new Error('ubic-nf'); delete x.eliminado; delete x.eliminado_en; }, 'Volvió.');
+}
+document.addEventListener('click', e => {
+  if (page !== 'ubicacion') return;
+  const q = s => e.target.closest(s);
+  let b;
+  if ((b = q('[data-uedit]'))){
+    ubicEdit = b.dataset.uedit; renderUbicPg();
+    const i = $('u-e-' + hashS(ubicEdit) + '-l'); if (i && window.matchMedia('(pointer:fine)').matches) i.focus();
+    return;
+  }
+  if (q('[data-ucancel]')){ ubicEdit = null; renderUbicPg(); return; }
+  if ((b = q('[data-uquitar]'))){ ubQuitar(b.dataset.uquitar); return; }
+  if ((b = q('[data-uundo]'))){ ubVolver(b.dataset.uundo); return; }
+  if (q('[data-uant]')){ ubicAnt = !ubicAnt; renderUbicPg(); return; }
+});
+document.addEventListener('submit', e => {
+  const fm = e.target, tipo = fm.dataset.uform;
+  if (!tipo || page !== 'ubicacion') return;
+  e.preventDefault();
+  const v = {desde: fm.elements.desde.value, hasta: fm.elements.hasta.value || null, lugar: fm.elements.lugar.value.trim().replace(/\s+/g, ' ').slice(0, 60)};
+  const er = !v.lugar ? 'Poné el lugar.' : !UB_F.test(v.desde) ? 'Elegí desde qué día.' : v.hasta && !UB_F.test(v.hasta) ? 'Revisá el día de Hasta.' : v.hasta && v.hasta < v.desde ? 'Hasta no puede ser antes de Desde.' : '';
+  if (er){ pmsg(er, 'err'); return; }
+  const nk = ubKey(v), k0 = fm.dataset.k || '', ts = ubTramos(ubicDoc);
+  if (tipo === 'edit' && nk === k0){ ubicEdit = null; renderUbicPg(); return; }
+  if (ts.some(t => ubKey(t) === nk)){ pmsg('Ese tramo ya está cargado.', 'err'); return; }
+  const ok = `${v.lugar}, ${ubRango(v).toLowerCase()}.`;
+  if (tipo === 'add'){
+    fm.reset();
+    ubicWrite(d => { d.tramos.push({desde: v.desde, hasta: v.hasta, lugar: v.lugar}); }, 'Agregado: ' + ok);
+    return;
+  }
+  ubicEdit = null;
+  ubicWrite(d => { const x = ubBuscar(d, k0, false); if (!x) throw new Error('ubic-nf'); x.desde = v.desde; x.hasta = v.hasta; x.lugar = v.lugar; }, 'Guardado: ' + ok);
+});
+
 /* ---------- Páginas ---------- */
-const PAGES = {inicio: 'pg-inicio', tareas: 'pg-tareas', habitos: 'pg-habitos', finanzas: 'pg-finanzas', dieta: 'pg-dieta', finales: 'pg-finales', negocio: 'pg-negocio', metas: 'pg-metas', path: 'pg-path', socio: 'pg-socio'};
+const PAGES = {inicio: 'pg-inicio', tareas: 'pg-tareas', habitos: 'pg-habitos', finanzas: 'pg-finanzas', dieta: 'pg-dieta', finales: 'pg-finales', negocio: 'pg-negocio', metas: 'pg-metas', path: 'pg-path', socio: 'pg-socio', ubicacion: 'pg-ubicacion'};
 function setPage(p, push){
   if (p === 'metas') p = 'path'; // desde el 5/12 las Metas están abajo de todo en Mi futuro
   let bajarASocio = false;
@@ -2210,7 +2386,7 @@ function irASocio(){
 }
 window.addEventListener('popstate', () => setPage(location.hash.slice(1) || 'inicio', false));
 function pmsg(t, cls, extra){
-  const m = $({habitos: 'h-msg', finanzas: 'f-msg', dieta: 'd-msg', socio: 's-msg', finales: 'fi-msg', negocio: 'n-msg', metas: 'me-msg', path: 'pa-msg', inicio: 'msg'}[page] || 't-msg'); if (!m) return;
+  const m = $({habitos: 'h-msg', finanzas: 'f-msg', dieta: 'd-msg', socio: 's-msg', finales: 'fi-msg', negocio: 'n-msg', metas: 'me-msg', path: 'pa-msg', ubicacion: 'u-msg', inicio: 'msg'}[page] || 't-msg'); if (!m) return;
   m.className = 'msg' + (cls ? ' ' + cls : '');
   m.innerHTML = esc(t || '') + (extra || '');
 }
@@ -4118,8 +4294,8 @@ function subscribeAll(){
     plataDoc = p; plata = p; pagos = g && g.items ? g : {items:{}}; loaded.p = true; mRender();
   });
   db.collection('cerebro').onSnapshot(snap => {
-    let e = null, mn = null, ag = null; snap.docs.forEach(d => { if (d.id === 'estado') e = d.data(); if (d.id === 'socio') socio = d.data(); if (d.id === 'manana') mn = d.data(); if (d.id === 'agenda') ag = d.data(); if (d.id === 'path') pathDoc = d.data(); });
-    estadoRaw = e; mananaRaw = mn; agendaRaw = ag; loaded.e = true; mRender();
+    let e = null, mn = null, ag = null, ub = null; snap.docs.forEach(d => { if (d.id === 'estado') e = d.data(); if (d.id === 'socio') socio = d.data(); if (d.id === 'manana') mn = d.data(); if (d.id === 'agenda') ag = d.data(); if (d.id === 'path') pathDoc = d.data(); if (d.id === 'ubicaciones') ub = d.data(); });
+    estadoRaw = e; mananaRaw = mn; agendaRaw = ag; ubicDoc = ub; loaded.e = true; mRender();
   });
   db.collection('ticks').onSnapshot(snap => {
     const all = {}; snap.docs.forEach(d => { all[d.id] = d.data() || {}; });
