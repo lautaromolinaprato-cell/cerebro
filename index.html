@@ -1374,7 +1374,7 @@ function toggle(ref){
   const it = allItems('hoy').find(i => i.ref === ref);
   if (!it) return;
   const done = isDone(it);
-  if (done && /^comida:/.test(ref) && M.ok && dHasMeal(listDate(), ref.slice(7))){ msg('Ya está cargada en tu dieta. Para cambiarla, andá a Dieta.', '', ''); return; }
+  if (done && /^comida:/.test(ref) && M.ok && dHasMeal(listDate(), ref.slice(7))){ msg('Ya está cargada. Para cambiarla, andá a Físico → Comidas.', '', ''); return; }
   if (!done && (it.pide === 'kg' || it.pide === 'comida' || it.pide === 'medidas')){ openRef = openRef === ref ? null : ref; render(); focusOpen(); return; }
   openRef = null;
   setTick(ref, !done);
@@ -1852,7 +1852,7 @@ document.addEventListener('submit', e => {
     const kg = parseFloat(String($('in-kg').value).trim().replace(/\s/g, '').replace(',', '.'));
     if (!(kg >= 40 && kg <= 200)){ msg('Revisá el peso: tiene que estar entre 40 y 200 kg.', 'err'); return; }
     openRef = null; setTick(f.dataset.ref, true, Math.round(kg*10)/10);
-    if (M.ok) dGuardarPeso(listDate(), kg);
+    if (M.ok){ dGuardarPeso(listDate(), kg); dMarcarSemana(listDate()); }
     msg(`Peso anotado: ${nf(kg, 1)} kg.`, 'ok');
     return;
   }
@@ -1860,8 +1860,8 @@ document.addEventListener('submit', e => {
     const c = dNum($('in-cin').value), b = dNum($('in-bra').value), er = dMedErr(c, b);
     if (er){ msg(er, 'err'); return; }
     openRef = null; setTick(f.dataset.ref, true, capi(medTxt(c, b)));
-    if (M.ok) dGuardarMedidas(listDate(), c, b);
-    msg(`Medidas anotadas: ${medTxt(c, b)}. La foto la sumás en Dieta.`, 'ok');
+    if (M.ok){ dGuardarMedidas(listDate(), c, b); dMarcarSemana(listDate()); }
+    msg(`Medidas anotadas: ${medTxt(c, b)}. La foto la sumás en Físico → Registros.`, 'ok');
     return;
   }
   if (f.dataset.form === 'comida'){
