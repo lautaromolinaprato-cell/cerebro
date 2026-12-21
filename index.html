@@ -789,6 +789,82 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 .pe.done .ueh b{color:var(--muted)}
 .uadd{margin-top:0;padding-top:16px;border-top:1px solid var(--line)}
 .uadd input[name=lugar],.uform input[name=lugar]{flex:1 1 180px}
+/* ---------- 21/12: Hoy con 3 pilares, Socio al día y Físico (Comidas, Gym y Registros) ---------- */
+.pilares{display:grid;gap:9px;max-width:70ch}
+.pilares[hidden]{display:none}
+.nb[hidden]{display:none}
+.pil{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pil li{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:500;line-height:1.35}
+.pk{all:unset;box-sizing:border-box;flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line3);display:grid;place-items:center;transition:background .15s,border-color .15s}
+button.pk{cursor:pointer}
+button.pk:hover{border-color:var(--fg)}
+.pk svg{width:14px;height:14px;fill:none;stroke:var(--inv-fg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.pil li.done .pk{background:var(--accent-strong);border-color:var(--accent-strong)}
+.pil li.done .pk svg{opacity:1}
+.pil li.done .pt{color:var(--muted);text-decoration:line-through}
+.pk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sl li.hecho{color:var(--muted)}
+.sl li.hecho span{text-decoration:line-through}
+.sl li.hecho::before{background:var(--line3)!important}
+.tb span{white-space:nowrap}
+.fst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fst .kpi b{font-size:28px}
+.fst .fsub{font-size:12.5px;line-height:1.3}
+.fprom{display:grid;gap:6px}
+.fprom .dt{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.fprom .dt .num{color:var(--fg);font-weight:600}
+.fhub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ftile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:132px;transition:border-color .15s,transform .15s}
+.ftile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.ftile b{font-family:var(--f-display);font-size:21px;font-weight:800;letter-spacing:-.01em}
+.ftile span{font-size:14px;color:var(--muted)}
+.ftile:hover{border-color:var(--line3)}
+.ftile:active{transform:scale(.98)}
+.ftile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wkd{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:1px;padding:7px 2px;border-radius:12px;border:1px solid var(--line)}
+.wkd span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wkd b{font-family:var(--f-display);font-size:17px;font-weight:800;line-height:1.1}
+.wkd small{font-size:11px;color:var(--muted);min-height:1.3em}
+.wkd.sel{background:var(--inv-bg);border-color:var(--inv-bg)}
+.wkd.sel span,.wkd.sel b,.wkd.sel small{color:var(--inv-fg)}
+.wkd:disabled{opacity:.3;cursor:default}
+.wkd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dhd{display:grid;gap:2px}
+.dhd h2{font-size:26px}
+.dhd p{font-size:15px;color:var(--muted)}
+.row.sel{background:var(--accent-dim);border-radius:8px;padding-left:8px;padding-right:8px}
+.mv svg{stroke-linejoin:round}
+.gtop{gap:14px}
+.gbtns{display:flex;gap:10px;align-items:stretch}
+.gdone{flex:1 1 auto;min-width:0;padding:14px 12px;font-size:15.5px;white-space:normal;line-height:1.25}
+.gdone.on{background:var(--good);color:#fff}
+.gcar{flex:0 0 auto;padding:13px 14px}
+.gcar.on{color:var(--good);border-color:rgba(34,197,94,.45)}
+.gseg{flex-wrap:wrap;border-radius:14px;justify-self:start}
+.gx .am{display:flex;align-items:center;gap:6px}
+.gv{display:grid;justify-items:end;gap:1px}
+.gw{font-family:var(--f-display);font-weight:700;font-size:15px;white-space:nowrap}
+.gd{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.gd.up{color:var(--good)} .gd.down{color:var(--bad)}
+.rfotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rfotos figure{margin:0;display:grid;gap:4px;font-size:12px;color:var(--muted);text-align:center}
+.rfotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.rph{display:block;width:100%;aspect-ratio:3/4;border-radius:10px;background:var(--track)}
+.dok.chk b{font-size:18px;line-height:1.35}
+.hgrid td.hwk{text-align:left;padding-left:8px}
+.hgrid td.hwk .hc{vertical-align:middle;margin-right:10px}
+.hgrid td.hwk .sub{display:inline;font-size:12.5px}
+@media (max-width:560px){
+  .pil li{font-size:16px}
+  .fhub{grid-template-columns:1fr}
+  .ftile{min-height:0;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:16px}
+  .ftile svg{grid-row:span 2;margin:0}
+  .fst{gap:10px}
+  .fst .kpi b{font-size:22px}
+  .rfotos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gx .nm b{font-size:15px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -797,11 +873,11 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
   <div class="brand"><span class="jv-orb" aria-hidden="true"></span><span>Cerebro</span></div>
   <button class="nv" type="button" data-page="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Hoy</span></button>
   <button class="nv" type="button" data-page="tareas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2 2 4-4"/></svg><span>Tareas</span></button>
+  <button class="nv" type="button" data-page="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Físico</span></button>
   <button class="nv" type="button" data-page="habitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.5 2.3-4.5 0 2 1 3.2 2.2 3.2 0-3.4-1-5.4 0-8.2z"/></svg><span>Hábitos</span></button>
-  <button class="nv" type="button" data-page="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 0-3.2 3-3.2 6.2 0 2.4 1.2 3.8 3.2 3.8v8"/></svg><span>Dieta</span></button>
-  <button class="nv" type="button" data-page="finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c3 2 7 2 10 0v-4.8"/></svg><span>Finales</span></button>
-  <button class="nv" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
-  <button class="nv" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
+  <button class="nv" type="button" data-page="finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c3 2 7 2 10 0v-4.8"/></svg><span>Universidad</span></button>
+  <button class="nv" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Mis Finanzas</span></button>
+  <button class="nv" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Mis Negocios</span></button>
   <button class="nv" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>Mi futuro</span></button>
   <button class="nv" type="button" data-page="ubicacion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.8A7 7 0 0 1 19 9.7c0 5.7-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg><span>Ubicación</span></button>
   <button class="salir" type="button" id="cambiar-clave">Cambiar contraseña</button>
@@ -810,11 +886,11 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 <nav class="tab-bar" aria-label="Secciones">
   <button class="tb" type="button" data-page="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Hoy</span></button>
   <button class="tb" type="button" data-page="tareas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2 2 4-4"/></svg><span>Tareas</span></button>
+  <button class="tb" type="button" data-page="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Físico</span></button>
   <button class="tb" type="button" data-page="habitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.5 2.3-4.5 0 2 1 3.2 2.2 3.2 0-3.4-1-5.4 0-8.2z"/></svg><span>Hábitos</span></button>
-  <button class="tb" type="button" data-page="dieta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 0-3.2 3-3.2 6.2 0 2.4 1.2 3.8 3.2 3.8v8"/></svg><span>Dieta</span></button>
-  <button class="tb" type="button" data-page="finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c3 2 7 2 10 0v-4.8"/></svg><span>Finales</span></button>
-  <button class="tb" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Finanzas</span></button>
-  <button class="tb" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Negocio</span></button>
+  <button class="tb" type="button" data-page="finales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c3 2 7 2 10 0v-4.8"/></svg><span>Universidad</span></button>
+  <button class="tb" type="button" data-page="finanzas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg><span>Mis Finanzas</span></button>
+  <button class="tb" type="button" data-page="negocio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg><span>Mis Negocios</span></button>
   <button class="tb" type="button" data-page="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-5 12-3 12-9 0-2-1.5-3.5-3.5-3.5"/><circle cx="6" cy="20" r="1.3"/><path d="M14 3.5v6M14 3.5l4.5 1.6L14 6.8"/></svg><span>Mi futuro</span></button>
   <button class="tb" type="button" data-page="ubicacion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.8A7 7 0 0 1 19 9.7c0 5.7-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg><span>Ubicación</span></button>
 </nav>
@@ -828,10 +904,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
       <p class="avmsg" id="av-msg" role="status" aria-live="polite" hidden></p>
       <button class="ubic" id="ubic-hoy" type="button" data-page="ubicacion" hidden></button>
       <h1 id="saludo">Hola, socio</h1>
-      <p class="jarvis" id="jarvis">Conectando con tu Cerebro…</p>
-      <div class="foco" id="foco" hidden><span class="lbl">Foco de hoy</span><p id="foco-t"></p></div>
-      <div class="sigue" id="sigue" hidden><span class="lbl">Lo que te queda hoy</span><ul class="alerts" id="sigue-l"></ul></div>
-      <ul class="alerts" id="alerts"></ul>
+      <div class="pilares" id="pilares" hidden><p class="lbl" id="pil-lbl">Tus 3 pilares de hoy</p><ul class="pil" id="pil-l"></ul></div>
     </div>
   </section>
 
@@ -858,12 +931,12 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
     </section>
 
     <section class="panel" id="sec-diet" aria-labelledby="h-diet">
-      <div class="ph"><h2 id="h-diet">Dieta</h2><span class="lbl" id="diet-dia"></span><button class="linkb abrir" type="button" data-page="dieta" style="margin-left:0">Abrir</button></div>
+      <div class="ph"><h2 id="h-diet">Físico</h2><span class="lbl" id="diet-dia"></span><button class="linkb abrir" type="button" data-page="dieta" style="margin-left:0">Abrir</button></div>
       <div id="dieta"><p class="empty">Cargando dieta…</p></div>
     </section>
 
     <section class="panel" id="sec-neg" aria-labelledby="h-neg">
-      <div class="ph"><h2 id="h-neg">Negocio</h2><span class="lbl" id="neg-upd"></span><button class="linkb abrir" type="button" data-page="negocio" style="margin-left:0">Abrir</button></div>
+      <div class="ph"><h2 id="h-neg">Negocios</h2><span class="lbl" id="neg-upd"></span><button class="linkb abrir" type="button" data-page="negocio" style="margin-left:0">Abrir</button></div>
       <div id="negocio" style="display:grid;gap:18px"><p class="empty">Cargando números…</p></div>
     </section>
     </div>
@@ -915,20 +988,20 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 </div>
 
 <div class="wrap" id="pg-finanzas" hidden>
-  <div class="pgh"><h1>Finanzas</h1><div class="seg big" id="f-seg" role="group" aria-label="Vista"></div></div>
+  <div class="pgh"><h1>Mis Finanzas</h1><div class="seg big" id="f-seg" role="group" aria-label="Vista"></div></div>
   <div class="pgh" id="f-per"><div class="per"><button class="nb" type="button" data-fnav="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pl" id="f-lbl" aria-live="polite"></span><button class="nb" type="button" data-fnav="1" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn ghost sm" type="button" data-fnav="0">Este mes</button></div></div>
   <p class="msg" id="f-msg" role="status" aria-live="polite"></p>
   <div id="finanzas" style="display:grid;gap:22px"><p class="empty">Cargando tus finanzas…</p></div>
 </div>
 
 <div class="wrap" id="pg-finales" hidden>
-  <div class="pgh"><h1>Finales</h1></div>
+  <div class="pgh"><h1>Universidad</h1></div>
   <p class="msg" id="fi-msg" role="status" aria-live="polite"></p>
   <div class="pgbody" id="pgb-finales"></div>
 </div>
 
 <div class="wrap" id="pg-negocio" hidden>
-  <div class="pgh"><h1>Negocio</h1></div>
+  <div class="pgh"><h1>Mis Negocios</h1></div>
   <p class="msg" id="n-msg" role="status" aria-live="polite"></p>
   <div class="pgbody" id="pgb-negocio"></div>
 </div>
@@ -956,9 +1029,9 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 </div>
 
 <div class="wrap" id="pg-dieta" hidden>
-  <div class="pgh"><h1>Dieta</h1></div>
+  <div class="pgh"><button class="nb" type="button" id="d-back" data-page="dieta" aria-label="Volver a Físico" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="d-h1">Físico</h1></div>
   <p class="msg" id="d-msg" role="status" aria-live="polite"></p>
-  <div id="dieta-pg" style="display:grid;gap:22px"><p class="empty">Cargando tu dieta…</p></div>
+  <div id="dieta-pg" style="display:grid;gap:22px"><p class="empty">Cargando…</p></div>
 </div>
 
 <div class="wrap" id="pg-ubicacion" hidden>
@@ -1103,7 +1176,7 @@ function renderPlata(){
   box.innerHTML = `
     <div class="kpis">
       <div class="kpi"><b class="num">${money(plata.libre)}</b><span>Te quedan<span class="det"> este mes: lo que entró menos lo que salió (no son tus ahorros)</span></span></div>
-      <div class="kpi"><b class="num">${money(porPagar)}</b><span>${pend.length ? `Fijos por pagar (${pend.length})` : 'Fijos del mes: todo pagado'}</span></div>
+      <div class="kpi"><b class="num">${money(porPagar)}</b><span>Falta pagar${pend.length ? `<span class="det"> · ${pend.length} ${pend.length === 1 ? 'cuenta' : 'cuentas'}</span>` : ' · todo pagado'}</span></div>
       ${(() => {
         const cs = Array.isArray(plata.cuentas) ? plata.cuentas : [];
         if (!cs.length) return '';
@@ -1158,7 +1231,7 @@ function armarDia(){
   }
   const base = e || {};
   const dieta = mn.dieta || (base.dieta ? Object.assign({}, base.dieta, {dia: hoy, kcal: 0, nota: ''}) : undefined);
-  estado = Object.assign({}, base, {fecha: hoy, generado: mn.generado, saludo: mn.saludo, foco: mn.foco, alertas: mn.alertas || [], bloques: mn.bloques, avisos: mn.avisos || [], nuevas_sincronizadas: mn.nuevas_sincronizadas || [], dieta, _plan: true});
+  estado = Object.assign({}, base, {fecha: hoy, generado: mn.generado, saludo: mn.saludo, foco: mn.foco, alertas: mn.alertas || [], pilares: mn.pilares || [], bloques: mn.bloques, avisos: mn.avisos || [], nuevas_sincronizadas: mn.nuevas_sincronizadas || [], dieta, _plan: true});
   manana = null;
 }
 setInterval(() => { if (estadoRaw && today() !== diaVisto) render(); else if (document.visibilityState === 'visible') { try { renderTop(allItems('hoy')); } catch (e) {} } }, 60e3);
@@ -1331,6 +1404,38 @@ function ringSvg(p){
 }
 function greeting(){ const h = new Date().getHours(); return h < 12 ? 'Buen día, socio' : h < 20 ? 'Buenas tardes, socio' : 'Buenas noches, socio'; }
 
+// Hecho o no, según su tabla: task:, habit:, block:, comida:, fijo:/compra:/venta: (null si no se sabe)
+function pilarDone(ref, f){
+  if (!ref) return null;
+  f = f || today();
+  if (/^block:/.test(ref)){ const id = ref.slice(6), o = M.ok ? ocurrencias(f).find(x => x.b.id === id) : null; return o ? o.done : null; }
+  if (isPlataRef(ref)) return plataDone(ref);
+  const md = mDone(ref, f); if (md != null) return md;
+  const tk = tickOf(ref, f); return tk ? !!tk.hecho : null;
+}
+function pilaresHoy(){
+  const f = today(), src = estado && estado.fecha === f && Array.isArray(estado.pilares) ? estado.pilares : [];
+  return src.map(p => typeof p === 'string' ? {t: p} : p).filter(p => p && (p.t || p.texto)).slice(0, 3).map(p => {
+    const ref = p.ref || null, d = ref ? pilarDone(ref, f) : null;
+    return {t: String(p.t || p.texto), ref, done: d != null ? d : !!p.hecho};
+  });
+}
+function pilHtml(p){
+  const can = p.ref && /^(task|habit|block|fijo|compra|venta):/.test(p.ref);
+  const ck = can ? `<button class="pk" type="button" data-pil="${esc(p.ref)}" aria-pressed="${p.done}" aria-label="${p.done ? 'Desmarcar' : 'Marcar'}: ${esc(p.t)}">${CK}</button>` : `<span class="pk" aria-hidden="true">${CK}</span>`;
+  return `<li class="${p.done ? 'done' : ''}">${ck}<span class="pt">${esc(p.t)}</span></li>`;
+}
+function pilToggle(ref){
+  const f = today(), [k, id] = String(ref).split(/:(.*)/s);
+  if (isPlataRef(ref)){ const v = !plataDone(ref); setPlata(ref, v); msg(v ? '¡Hecho!' : 'Desmarcado.', v ? 'ok' : ''); return; }
+  if (!M.ok){ msg('Todavía no cargó. Probá en un segundo.', 'err'); return; }
+  let v = null;
+  if (k === 'task'){ const t = taskById(id); if (t){ v = !t.completada; tSet(id, {completada: v}); } }
+  else if (k === 'habit'){ if (M.habits.some(h => h.id === id)){ v = !hOn(id, f); hSet(id, f, v); } }
+  else if (k === 'block'){ const o = ocurrencias(f).find(x => x.b.id === id); if (o){ v = !o.done; bToggle(id, f); } }
+  if (v != null) msg(v ? '¡Hecho!' : 'Desmarcado.', v ? 'ok' : '');
+}
+
 function renderTop(items){
   let total = items.length, done = items.filter(isDone).length;
   // 7/12: el anillo mide el Plan del día (bloques + tareas de hoy), que es donde vive todo lo del día
@@ -1344,23 +1449,12 @@ function renderTop(items){
   $('ring-of').textContent = total ? `${done} de ${total} hechos` : 'Sin lista todavía';
   $('fecha').textContent = fmtD(today(), {weekday:'long', day:'numeric', month:'long'});
   $('saludo').textContent = greeting();
-  const esHoy = estado && estado.fecha === today();
-  $('jarvis').textContent = estado
-    ? (esHoy && estado.saludo ? estado.saludo : (done === total && total ? 'Lista cerrada. Así se construye el 1%.' : 'Acá tenés lo pendiente. Vamos con lo próximo.'))
-    : (loaded.e ? 'Tu primera lista la arma tu socio a las 00:01.' : (db ? 'Conectando con tu Cerebro…' : 'Iniciá sesión para ver tus datos.'));
-  // 12/12: lo que ya hiciste sale solo de arriba; queda lo pendiente de hoy
+  // 21/12: debajo del saludo, solo los 3 pilares del día que eligió el socio (estado.pilares, con ref): se tachan solos.
+  // Si todavía no hay pilares de hoy, lo próximo que te queda del Plan del día.
   const f0 = today(), esHoyLista = !estado || !estado.fecha || estado.fecha === f0;
-  const refHecho = ref => {
-    if (!ref) return false;
-    if (/^block:/.test(ref)){ const id = ref.slice(6); const o = M.ok ? ocurrencias(f0).find(x => x.b.id === id) : null; return o ? o.done : !(M.ok && M.blocks.some(b => b.id === id)); }
-    if (/^task:/.test(ref) && M.ok){ const t = M.tasks.find(x => 'task:' + x.id === ref); return !t || !!t.completada || (t.fecha || null) !== f0; }
-    try { return isDone({ref, _f: f0}); } catch (e) { return false; }
-  };
-  const foco = estado && estado.foco && !refHecho(estado.foco_ref) ? estado.foco : '';
-  $('foco').hidden = !foco; $('foco-t').textContent = foco || '';
-  const sigue = [];
-  if (M.ok && esHoyLista){
-    const ah = new Date(), nm = ah.getHours() * 60 + ah.getMinutes();
+  let lista = pilaresHoy(), deSocio = lista.length > 0;
+  if (!deSocio && M.ok && esHoyLista){
+    const ah = new Date(), nm = ah.getHours() * 60 + ah.getMinutes(), sigue = [];
     ocurrencias(f0).forEach(o => {
       if (o.done) return;
       const ini = minDe(o.b.hora_inicio), fin = o.b.hora_fin ? minDe(o.b.hora_fin) : ini + 30;
@@ -1374,16 +1468,11 @@ function renderTop(items){
       sigue.push({m, t: (h ? h + ' · ' : '') + t.titulo});
     });
     sigue.sort((a, b) => a.m - b.m);
+    lista = sigue.slice(0, 3).map(x => ({t: x.t, ref: null, done: false}));
   }
-  $('sigue').hidden = !sigue.length;
-  $('sigue-l').innerHTML = sigue.slice(0, 3).map(x => `<li><span class="clamp2">${esc(x.t)}</span></li>`).join('');
-  const all = ((estado && Array.isArray(estado.alertas)) ? estado.alertas : [])
-    .filter(a => a && (typeof a === 'string' || !refHecho(a.ref)))
-    .map(a => typeof a === 'string' ? a : String(a.t || a.texto || ''))
-    .filter(Boolean);
-  const al = showAllAlerts ? all : all.slice(0, 3);
-  $('alerts').innerHTML = al.map(a => `<li><span class="clamp2">${esc(a)}</span></li>`).join('')
-    + (all.length > 3 ? `<li style="list-style:none"><button class="more" type="button" data-more>${showAllAlerts ? 'Ver menos' : `+${all.length - 3} alertas más`}</button></li>` : '');
+  $('pilares').hidden = !lista.length;
+  $('pil-lbl').textContent = deSocio ? 'Tus 3 pilares de hoy' : 'Lo que te queda hoy';
+  $('pil-l').innerHTML = lista.map(pilHtml).join('');
   const b = $('banner');
   if (estado && estado.fecha && estado.fecha !== today()){
     b.hidden = false;
@@ -1559,7 +1648,7 @@ function renderDieta(){
     <div class="kpi"><b class="num">${d.cintura != null ? cmf(d.cintura) : '—'}<small> cm</small></b><span>Cintura<span class="det">${d.med_fecha ? (d.brazo != null ? ' · brazo ' + cmf(d.brazo) + ' cm' : '') + ' · ' + esc(fmtD(d.med_fecha, {weekday:'short', day:'numeric'})) : ' · todavía sin medir'}</span></span></div>
     <div class="bar ${!meta ? '' : kc > meta*1.05 ? 'bad' : kc > meta ? 'warn' : 'good'}"><i style="width:${Math.round(p*100)}%"></i></div>
   </div>
-  <div class="dl det"><span>${esc(d.pausa ? d.dia : (d.nota || ''))}</span><button class="linkb" type="button" data-page="dieta" style="margin-left:0">Abrir dieta</button></div>`;
+  <div class="dl det"><span>${esc(d.pausa ? d.dia : (d.nota || ''))}</span><button class="linkb" type="button" data-page="dieta" style="margin-left:0">Abrir Físico</button></div>`;
 }
 
 function mesesSvg(ms){
@@ -1582,19 +1671,28 @@ function mesesSvg(ms){
       + `<text x="${(x + bw/2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Inter, sans-serif">${esc(m.m)}${m.curso ? ' (en curso)' : ''}</text>`;
   }).join('') + `</svg>`;
 }
+// 21/12: en vez de 13 kpis con textos largos, cifras cortas en estado.negocio.cifras: {clave: {n, d, en}}
+const CIFRAS = {
+  facturado: {k: 'Facturado con Routly', plata: true}, gasto: {k: 'Gastado en publicidad', plata: true}, ventas: {k: 'Ventas del mes'},
+  tiktok: {k: 'Seguidores en TikTok'}, ig_routly: {k: 'Seguidores en Routly', vacio: 'Lo leo de tu Chrome'}, clientes: {k: 'Clientes de Routly'}
+};
+function cifraHtml(key, c){
+  const def = CIFRAS[key], x = c[key] || null, v = x && x.n != null && !isNaN(+x.n) ? (def.plata ? money(+x.n) : nf(+x.n)) : '—';
+  const sub = x && x.d ? x.d : x && x.n != null ? '' : (def.vacio || 'Sin dato todavía');
+  return `<div class="kpi"><b class="num">${v}</b><span>${esc(def.k)}${sub ? `<span class="det"> · ${esc(sub)}</span>` : ''}</span></div>`;
+}
 function renderNegocio(){
   const box = $('negocio');
   const n = estado && estado.negocio;
   if (!n){ box.innerHTML = `<p class="empty">${loaded.e ? 'Sin números del negocio todavía.' : 'Cargando números…'}</p>`; return; }
   const upd = n.actualizado || (estado && estado.generado);
-  $('neg-upd').textContent = upd ? 'Actualizado ' + fmtUpd(upd) : (n.titulo || 'Routly');
-  const kp = Array.isArray(n.kpis) ? n.kpis : [];
-  const ms = Array.isArray(n.meses) ? n.meses : [];
-  const rs = recosNeg();
-  box.innerHTML = `
-    ${kp.length ? `<div class="kgrid">${kp.map((k, i) => `<div class="kpi${i >= 4 ? ' xtra' : ''}"><b class="num">${esc(k.v)}</b><span>${esc(k.k)}${k.d ? `<span class="det"> · ${esc(k.d)}</span>` : ''}</span></div>`).join('')}</div>` : ''}
-    ${ms.length ? `<div class="sec xtra"><p class="lbl">Ventas por mes</p><div class="mchart">${mesesSvg(ms)}</div></div>` : ''}
-    ${rs.length ? `<div class="sec xtra"><p class="lbl">Recomendaciones de tu socio</p><ol class="recos">${rs.map(recoHtml).join('')}</ol><p class="vnota">Lo que hacés vos va a tu lista de hoy. Lo de Meta o la tienda lo aplico yo cuando me lo confirmás en Claude.</p></div>` : ''}`;
+  $('neg-upd').textContent = upd ? 'Actualizado ' + fmtUpd(upd) : 'Routly';
+  const c = n.cifras && typeof n.cifras === 'object' ? n.cifras : {};
+  const enPag = page === 'negocio';
+  const keys = enPag ? ['tiktok', 'ig_routly', 'clientes', 'ventas', 'gasto'] : ['facturado', 'gasto', 'ventas', 'tiktok'];
+  const rs = recosNeg().map(r => Object.assign(r, {hecha: recoHecha(r)})).sort((a, b) => a.hecha - b.hecha);
+  box.innerHTML = `<div class="kgrid">${keys.map(k => cifraHtml(k, c)).join('')}</div>
+    ${enPag && rs.length ? `<div class="sec"><div class="ph"><h3>Recomendaciones de la semana</h3><span class="lbl">Se renuevan los domingos</span></div><ol class="recos">${rs.map(recoHtml).join('')}</ol></div>` : ''}`;
 }
 
 /* 12/12: el socio, abajo de todo en Hoy: cómo vas, lo que venís haciendo bien y lo que te exijo hoy (en ítems cortos) y la rueda */
@@ -1614,20 +1712,22 @@ function charlaSecs(){
   return out;
 }
 function renderSocio(){
-  const box = $('socio');
-  const t = socio && socio.tablero, cs = charlaSecs();
-  const arr = x => Array.isArray(x) ? x : (x ? [x] : []);
-  const voy = t && Array.isArray(t.como_voy) ? t.como_voy : (socio && Array.isArray(socio.verdades) ? socio.verdades.slice(0, 5).map(x => ({t: x})) : []);
-  const bien = arr(t && t.bien).length ? arr(t.bien) : (cs.bien || []);
-  const exijo = arr(t && t.exijo).length ? arr(t.exijo) : (cs.exijo || []);
-  const premio = arr(t && t.premio).length ? arr(t.premio) : (cs.premio || cs.rescatar || []);
-  $('socio-upd').textContent = t && t.fecha ? 'Al ' + fmtD(t.fecha, {weekday:'short', day:'numeric', month:'short'}) : '';
-  const txt = x => typeof x === 'string' ? x : (x && x.t) || '';
-  const col = (titulo, items, cls) => items.length ? `<div><p class="lbl">${titulo}</p><ul class="sl${cls ? ' ' + cls : ''}">${items.map(x => `<li class="${esc((x && x.tono) || '')}"><span class="clamp2">${esc(txt(x))}</span></li>`).join('')}</ul></div>` : '';
-  const html = col('Cómo vas', voy) + col('Lo que venís haciendo bien', bien) + col('Lo que te exijo hoy', exijo) + col(cs.rescatar && !arr(t && t.premio).length && !cs.premio ? 'Qué rescatar' : 'Tu premio', premio);
-  box.innerHTML = html || `<p class="empty">${loaded.e ? 'Tu socio todavía no dejó nada acá.' : 'Cargando…'}</p>`;
+  const box = $('socio'), f = today();
+  const t = socio && socio.tablero, alDia = !!(t && t.fecha === f);
+  $('socio-upd').textContent = alDia ? 'Hoy' : '';
   const rb = $('hoy-rueda');
   if (rb){ if (M.ok) keepTyping(rb, () => { rb.innerHTML = rRuedaHtml(); }); else rb.innerHTML = ''; }
+  // 21/12: al día. Si el tablero no es de hoy, no se muestra (lo arma la lista de las 7:45); lo que tiene ref se tacha solo
+  if (!alDia){ box.innerHTML = `<p class="empty">${loaded.e ? 'Tu socio arma lo de hoy a las 7:45.' : 'Cargando…'}</p>`; return; }
+  const cs = charlaSecs(), arr = x => Array.isArray(x) ? x : (x ? [x] : []);
+  const norm = xs => xs.map(x => typeof x === 'string' ? {t: x} : (x || {})).filter(x => x.t).map(x => Object.assign({}, x, {done: x.ref ? pilarDone(x.ref, f) === true : !!x.hecho})).sort((a, b) => a.done - b.done);
+  const voy = norm(arr(t.como_voy));
+  const bien = norm(arr(t.bien).length ? arr(t.bien) : (cs.bien || []));
+  const exijo = norm(arr(t.exijo).length ? arr(t.exijo) : (cs.exijo || []));
+  const premio = norm(arr(t.premio).length ? arr(t.premio) : (cs.premio || cs.rescatar || []));
+  const col = (titulo, items) => items.length ? `<div><p class="lbl">${titulo}</p><ul class="sl">${items.map(x => `<li class="${esc(x.tono || '')}${x.done ? ' hecho' : ''}"><span class="clamp2">${esc(x.t)}</span></li>`).join('')}</ul></div>` : '';
+  const html = col('Cómo vas', voy) + col('Lo que te exijo hoy', exijo) + col('Lo que venís haciendo bien', bien) + col(cs.rescatar && !arr(t.premio).length && !cs.premio ? 'Qué rescatar' : 'Tu premio', premio);
+  box.innerHTML = html || `<p class="empty">Tu socio todavía no dejó nada acá.</p>`;
 }
 
 function renderFoot(){
@@ -1645,7 +1745,8 @@ function render(){
 
 /* ---------- Eventos ---------- */
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-more]')){ showAllAlerts = !showAllAlerts; render(); return; }
+  const pilb = e.target.closest('[data-pil]');
+  if (pilb){ pilToggle(pilb.dataset.pil); return; }
   if (e.target.closest('[data-verhechos]')){ verHechos = !verHechos; render(); return; }
   if (e.target.closest('[data-cancel]')){ openRef = null; render(); return; }
   const vb = e.target.closest('[data-vista]');
@@ -1835,7 +1936,7 @@ document.addEventListener('submit', e => {
 });
 
 /* ---------- Módulos: tareas, plan del día y hábitos (tablas propias del Cerebro) ---------- */
-const M = {ok: false, err: false, tasks: [], projects: [], blocks: [], bd: new Map(), habits: [], hl: new Set(), fin: {items: [], movs: [], cuentas: [], cmovs: [], cot: []}, diet: {items: [], dias: [], pesos: [], fotos: [], medidas: []}, wheel: []};
+const M = {ok: false, err: false, tasks: [], projects: [], blocks: [], bd: new Map(), habits: [], hl: new Set(), fin: {items: [], movs: [], cuentas: [], cmovs: [], cot: []}, diet: {items: [], dias: [], pesos: [], fotos: [], medidas: []}, wheel: [], pasos: [], gym: {ej: [], reg: [], ses: []}};
 let mChan = null, mChain = Promise.resolve(), mRaf = 0, page = 'inicio';
 const uuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
 const isoDow = f => { const d = new Date(f + 'T12:00:00').getDay(); return d === 0 ? 7 : d; };
@@ -1865,7 +1966,7 @@ async function selAll(t, cols, f){
 async function mLoad(){
   try {
     const desde = addDays(today(), -800);
-    const [tk, pj, bl, bd, hb, hl, fi, fm, fc, fcm, fco, di, dd, dp, df, lw, dmd] = await Promise.all([
+    const [tk, pj, bl, bd, hb, hl, fi, fm, fc, fcm, fco, di, dd, dp, df, lw, dmd, pd, gej, grg, gse] = await Promise.all([
       selAll('tasks', 'id,titulo,fecha,completada,orden,project_id,minutos_estimados,premio,creado_en', q => q.eq('eliminado', false)),
       selAll('projects', 'id,nombre,color,orden', q => q.eq('eliminado', false)),
       selAll('plan_blocks', 'id,fecha,titulo,hora_inicio,hora_fin,completado,dias_semana,creado_en', q => q.eq('eliminado', false)),
@@ -1882,10 +1983,15 @@ async function mLoad(){
       selAll('diet_pesos', 'id,fecha,kg,nota', q => q.eq('eliminado', false)),
       selAll('diet_fotos', 'id,fecha,path', q => q.eq('eliminado', false)),
       selAll('life_wheel', 'id,mes,area,puntaje,nota', q => q.eq('eliminado', false)),
-      selAll('diet_medidas', 'id,fecha,cintura,brazo,nota', q => q.eq('eliminado', false))
+      selAll('diet_medidas', 'id,fecha,cintura,brazo,nota', q => q.eq('eliminado', false)),
+      selAll('pasos_dia', 'id,fecha,pasos,kcal_activa,kcal_reposo', q => q.eq('eliminado', false).gte('fecha', addDays(today(), -60))),
+      selAll('gym_ejercicios', 'id,nombre,unidad,orden', q => q.eq('eliminado', false)),
+      selAll('gym_registros', 'id,ejercicio_id,fecha,peso,peso_txt,reps,nota,creado_en', q => q.eq('eliminado', false)),
+      selAll('gym_sesiones', 'id,fecha,dia', q => q.eq('eliminado', false))
     ]);
     M.wheel = lw;
     M.diet = {items: di, dias: dd, pesos: dp, fotos: df, medidas: dmd};
+    M.pasos = pd; M.gym = {ej: gej.sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)), reg: grg, ses: gse};
     M.fin = {items: fi, movs: fm, cuentas: fc, cmovs: fcm, cot: fco};
     M.tasks = tk; M.projects = pj; M.blocks = bl; M.habits = hb;
     M.bd = new Map(bd.map(r => [r.plan_block_id + '|' + r.fecha, r]));
@@ -1933,6 +2039,10 @@ function mListen(){
   on('diet_pesos', r => up(M.diet.pesos, r));
   on('diet_fotos', r => up(M.diet.fotos, r));
   on('diet_medidas', r => up(M.diet.medidas, r));
+  on('pasos_dia', r => up(M.pasos, r));
+  on('gym_ejercicios', r => up(M.gym.ej, r));
+  on('gym_registros', r => up(M.gym.reg, r));
+  on('gym_sesiones', r => up(M.gym.ses, r));
   on('life_wheel', r => up(M.wheel, r));
   mChan = ch.subscribe();
 }
@@ -2377,6 +2487,12 @@ document.addEventListener('submit', e => {
 /* ---------- Páginas ---------- */
 const PAGES = {inicio: 'pg-inicio', tareas: 'pg-tareas', habitos: 'pg-habitos', finanzas: 'pg-finanzas', dieta: 'pg-dieta', finales: 'pg-finales', negocio: 'pg-negocio', metas: 'pg-metas', path: 'pg-path', socio: 'pg-socio', ubicacion: 'pg-ubicacion'};
 function setPage(p, push){
+  p = String(p || '');
+  // 21/12: Físico (página dieta) tiene sub-vistas: #dieta/comidas, #dieta/gym y #dieta/registros
+  let sub = null; const sl = p.indexOf('/');
+  if (sl > 0){ sub = p.slice(sl + 1); p = p.slice(0, sl); }
+  if (p === 'fisico') p = 'dieta';
+  if (p === 'dieta'){ const ns = D_SUBS.includes(sub) ? sub : null; if (ns !== dSub){ dSub = ns; dEditItem = null; gEdit = null; gDia = null; rEdit = false; dDia = today(); } }
   if (p === 'metas') p = 'path'; // desde el 5/12 las Metas están abajo de todo en Mi futuro
   let bajarASocio = false;
   if (p === 'socio'){ p = 'inicio'; bajarASocio = true; } // 12/12: el socio vive abajo de todo en Hoy
@@ -2385,7 +2501,7 @@ function setPage(p, push){
   Object.keys(PAGES).forEach(k => { $(PAGES[k]).hidden = k !== p; });
   mudarPaneles(p);
   if (push !== false){
-    const h = p === 'inicio' ? '' : '#' + p;
+    const h = p === 'inicio' ? '' : '#' + p + (p === 'dieta' && dSub ? '/' + dSub : '');
     if (location.hash !== h) history.pushState(null, '', h || (location.pathname + location.search));
   }
   window.scrollTo(0, 0);
@@ -2562,9 +2678,16 @@ function hCell(h, f, hoy, cls){
   return `<button class="hc${cls ? ' ' + cls : ''}${on ? ' on' : ''}" type="button" data-hk="${esc(h.id)}" data-f="${esc(f)}" aria-pressed="${on}" aria-label="${esc(h.nombre)}, ${esc(fmtD(f, {weekday: 'long', day: 'numeric'}))}"${fut ? ' disabled' : ''}>${CK}</button>`;
 }
 function hDiaHtml(hs){
-  const f = href, dn = hs.filter(h => hOn(h.id, f)).length;
+  const f = href, semOn = h => +h.meta_semanal === 1 ? Array.from({length: 7}, (_, i) => addDays(wkStart(f), i)).some(x => hOn(h.id, x)) : hOn(h.id, f);
+  const dn = hs.filter(semOn).length;
   return `<section class="panel"><div class="ph"><h2>${f === today() ? 'Hoy' : esc(fmtD(f, {weekday: 'long', day: 'numeric'}))}</h2><span class="lbl num">${dn}/${hs.length}</span></div><ul class="list">${hs.map(h => {
-    const on = hOn(h.id, f), st = hStats(h);
+    const st = hStats(h);
+    if (+h.meta_semanal === 1){
+      const lo = wkStart(f), dia = Array.from({length: 7}, (_, i) => addDays(lo, i)).find(x => hOn(h.id, x)), on = !!dia;
+      const at = `data-hw="${esc(h.id)}" data-wk="${lo}" data-f="${esc(f)}"`;
+      return `<li class="it${on ? ' done' : ''}"><button class="ck" type="button" ${at} aria-pressed="${on}" aria-label="${on ? 'Desmarcar' : 'Marcar'}: ${esc(h.nombre)}">${CK}</button><div><button class="t" type="button" ${at}>${hName(h)}</button><span class="sub">${on ? 'Hecho el ' + esc(fmtD(dia, {weekday: 'long'})) + ' · una vez por semana' : 'Una vez por semana, el día que quieras'}</span></div><span></span></li>`;
+    }
+    const on = hOn(h.id, f);
     return `<li class="it${on ? ' done' : ''}"><button class="ck" type="button" data-hk="${esc(h.id)}" data-f="${esc(f)}" aria-pressed="${on}" aria-label="${on ? 'Desmarcar' : 'Marcar'}: ${esc(h.nombre)}">${CK}</button><div><button class="t" type="button" data-hk="${esc(h.id)}" data-f="${esc(f)}">${hName(h)}</button><span class="sub">Racha ${st.act} ${st.act === 1 ? 'día' : 'días'} · récord ${st.rec} · esta semana ${st.sem}/${h.meta_semanal}</span></div><span></span></li>`;
   }).join('')}</ul></section>`;
 }
@@ -2575,6 +2698,11 @@ function hSemanaHtml(hs){
     const c = fs.filter(f => hOn(h.id, f)).length, meta = +h.meta_semanal || 7, p = Math.min(1, c / meta);
     const tone = c >= meta ? 'good' : (s > hoy ? '' : paceTone(p, esp));
     const st = hStats(h);
+    if (meta === 1){
+      // 21/12: los de una vez por semana (Medidas + foto + peso) son un solo cuadrado: se cargan el día que quieras
+      const on = c > 0, dia = fs.find(f => hOn(h.id, f));
+      return `<tr><td class="hn"><span class="hnm">${hName(h)}</span><span class="sub">Una vez por semana</span></td><td colspan="7" class="hwk"><button class="hc hw${on ? ' on' : ''}" type="button" data-hw="${esc(h.id)}" data-wk="${s}" aria-pressed="${on}" aria-label="${esc(h.nombre)}, semana del ${esc(fmtD(s))}"${s > hoy ? ' disabled' : ''}>${CK}</button><span class="sub">${on ? 'Hecho el ' + esc(fmtD(dia, {weekday: 'long'})) : s > hoy ? '' : 'Esta semana, el día que quieras'}</span></td><td class="hs"><b class="num ${tone}">${c ? 1 : 0}/1</b><div class="bar ${tone}"><i style="width:${c ? 100 : 0}%"></i></div></td></tr>`;
+    }
     return `<tr><td class="hn"><span class="hnm">${hName(h)}</span><span class="sub"><span class="hsm">${c}/${meta} · </span>Racha ${st.act} · récord ${st.rec}</span></td>${fs.map(f => `<td>${hCell(h, f, hoy)}</td>`).join('')}<td class="hs"><b class="num ${tone}">${c}/${meta}</b><div class="bar ${tone}"><i style="width:${Math.round(p * 100)}%"></i></div></td></tr>`;
   }).join('');
   const tot = fs.filter(f => f <= hoy).map(f => hs.filter(h => hOn(h.id, f)).length);
@@ -2682,6 +2810,14 @@ document.addEventListener('click', e => {
     if (n === 0) href = today();
     else { href = hv === 'dia' ? addDays(href, n) : hv === 'semana' ? addDays(href, 7 * n) : hv === 'mes' ? mesMas(href, n) : `${+href.slice(0, 4) + n}-01-01`; if (href > today()) href = today(); }
     render(); return;
+  }
+  if ((b = q('[data-hw]'))){
+    if (b.disabled) return;
+    const id = b.dataset.hw, lo = b.dataset.wk, hoy = today(), fs = Array.from({length: 7}, (_, i) => addDays(lo, i)), marc = fs.filter(f => hOn(id, f));
+    if (marc.length){ marc.forEach(f => hSet(id, f, false)); return; }
+    const pref = b.dataset.f, f = pref && pref >= lo && pref <= addDays(lo, 6) && pref <= hoy ? pref : hoy >= lo && hoy <= addDays(lo, 6) ? hoy : addDays(lo, 6) < hoy ? addDays(lo, 6) : null;
+    if (f) hSet(id, f, true);
+    return;
   }
   if ((b = q('[data-hk]'))){ if (b.disabled) return; const id = b.dataset.hk, f = b.dataset.f; if (f > today()) return; hSet(id, f, !hOn(id, f)); return; }
   if (q('[data-hedit]')){ hEditOpen = !hEditOpen; render(); if (hEditOpen) setTimeout(() => { const el = $('h-edit'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 30); return; }
@@ -3122,7 +3258,7 @@ function renderFinanzas(){
 
 /* ---------- Dieta: comidas, pesajes, fotos y plan (reemplaza a Mini Cut) ---------- */
 const MEALS = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Extra'];
-let dietCfg = null, dDia = today(), dBusy = false, dFoto = null, dFotoUrl = null, dFotoPeso = null, dRecoBusy = null, dEditPeso = false, dEditMed = false, lastDDel = null, dVerDias = false;
+let dietCfg = null, dDia = today(), dBusy = false, dFoto = null, dFotoUrl = null, dFotoPeso = null, dRecoBusy = null, lastDDel = null;
 const dUrls = new Map(); // path de la foto → {url, hasta}
 const dCfg = () => dietCfg || {};
 const fromN = n => new Date(n*864e5).toISOString().slice(0, 10);
@@ -3145,37 +3281,6 @@ function dTarget(f){
   const p = ps[ps.length - 1], t = p && p.dias && p.dias[String(isoDow(f))];
   return t ? Object.assign({}, t) : {kcal: null, label: 'Sin plan cargado'};
 }
-const dS0 = () => dayN((dCfg().fase && dCfg().fase.inicio) || today());
-const dWeeks = () => +((dCfg().fase && dCfg().fase.semanas) || 4);
-const dPesoDow = () => +((dCfg().pesaje && dCfg().pesaje.dia) || 5);
-const dWeekOf = f => Math.floor((dayN(f) - dS0())/7);
-const dWeighDay = w => fromN(dS0() + 7*w + dPesoDow() - 1);
-function dLastWeighDay(){ const t = today(); return addDays(t, -((isoDow(t) - dPesoDow() + 7) % 7)); }
-// Pesaje corrido: si no te pesaste el día de pesaje, vale el primero que hiciste después, dentro de esa misma semana (ej. del viernes al sábado)
-function dPesoCorrido(wd, P){ const hi = addDays(wd, 7 - dPesoDow()); return [...P.keys()].filter(f => f > wd && f <= hi).sort()[0] || null; }
-const dPesoSem = (wd, P) => P.has(wd) ? wd : dPesoCorrido(wd, P);
-function dStartKg(P){ const s = [...P].filter(([f]) => f >= fromN(dS0())); return s.length ? s[0][1] : (P.size ? [...P][0][1] : null); }
-function dWeekVal(w, P){
-  const f = dPesoSem(dWeighDay(w), P);
-  if (f) return P.get(f);
-  if (w < dWeekOf(today())){ const a = [...P].filter(([d]) => dWeekOf(d) === w).map(x => x[1]); return a.length ? a.reduce((x, y) => x + y, 0)/a.length : null; }
-  return null;
-}
-function dPace(delta){
-  const c = dCfg().fase || {}, mx = +(c.ritmo_max || .7), mn = +(c.ritmo_min || .5);
-  if (delta == null) return {cls: 'neutral', txt: 'Sin comparación'};
-  if (delta <= -(mx + .15)) return {cls: 'warn', txt: 'Muy rápido · cuidá marcas'};
-  if (delta <= -(mn - .05)) return {cls: 'good', txt: 'En ritmo'};
-  if (delta <= -.2) return {cls: 'warn', txt: 'Lento'};
-  return {cls: 'bad', txt: 'Estancado'};
-}
-function dFotoOfWeek(w, F){
-  const f = dWeighDay(w);
-  if (F.has(f)) return f;
-  const lo = fromN(dS0() + 7*w), hi = fromN(dS0() + 7*w + 6);
-  return [...F.keys()].filter(k => k >= lo && k <= hi).sort().pop() || null;
-}
-
 /* Llamadas a Claude (función dieta) */
 async function dInvoke(body){
   const {data, error} = await sb.functions.invoke('dieta', {body});
@@ -3245,23 +3350,26 @@ function dInsertarGuardadas(f, keys, forzar){
   mDo(() => sb.from('diet_items').insert(rows));
   return sumItems(rows);
 }
-/* Pesajes y fotos */
-// El hábito del viernes: se llamaba "Peso + foto" y desde el 21/12 es "Medidas + foto"
+/* Check semanal (21/12: "Medidas + foto + peso", una vez por semana, el día que quiera) */
 const pesoHabit = () => M.habits.find(h => /peso|medida/i.test(h.nombre) && !h.archivado) || null;
+// Marca el hábito una sola vez por semana (lunes a domingo), el día que cargue el check
+function dMarcarSemana(f){
+  const h = pesoHabit(); if (!h) return;
+  const lo = wkStart(f);
+  if (![0, 1, 2, 3, 4, 5, 6].some(i => hOn(h.id, addDays(lo, i)))) hSet(h.id, f, true);
+}
 function dGuardarPeso(f, kg){
   kg = Math.round(kg*100)/100;
-  const cur = M.diet.pesos.find(p => p.fecha === f);
-  if (cur) cur.kg = kg; else M.diet.pesos.push({id: uuid(), fecha: f, kg});
-  mDo(() => sb.from('diet_pesos').upsert({fecha: f, kg, eliminado: false}, {onConflict: 'fecha'}));
-  const h = pesoHabit();
-  const pd = dPesoDow(), d = isoDow(f), wd = addDays(f, pd - d);
-  if (h && d >= pd && ![...Array(8 - pd).keys()].some(i => hOn(h.id, addDays(wd, i)))) hSet(h.id, f, true);
+  let cur = M.diet.pesos.find(p => p.fecha === f);
+  if (cur) cur.kg = kg; else M.diet.pesos.push(cur = {id: uuid(), fecha: f, kg});
+  const id = cur.id;
+  mDo(() => sb.from('diet_pesos').upsert({id, fecha: f, kg, eliminado: false}, {onConflict: 'fecha'}));
 }
-/* Medidas: desde el 21/12/2026 la semana se sigue con cintura, brazo y foto en lugar de la balanza
-   (lo decidió Lauti después de la consulta con el nutricionista). Tabla diet_medidas, una fila por fecha. */
+/* Medidas: cintura y brazo (tabla diet_medidas, una fila por fecha), desde el 21/12/2026 */
 const D_MED = '2026-12-21';
 const cmf = v => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('es-AR', {maximumFractionDigits: 1});
 const sgnCm = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + cmf(Math.abs(n));
+const sg1 = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + kgf(Math.abs(n), 1);
 const medTxt = (c, b) => [c != null ? `cintura ${cmf(c)} cm` : '', b != null ? `brazo ${cmf(b)} cm` : ''].filter(Boolean).join(' · ');
 const dNum = s => { const v = String(s == null ? '' : s).trim().replace(/\s/g, '').replace(',', '.'); return v === '' ? null : parseFloat(v); };
 function dMedErr(c, b){
@@ -3282,9 +3390,6 @@ function dGuardarMedidas(f, cintura, brazo){
   if (cur) Object.assign(cur, {cintura, brazo, eliminado: false}); else M.diet.medidas.push(cur = {id: uuid(), fecha: f, cintura, brazo});
   const id = cur.id;
   mDo(() => sb.from('diet_medidas').upsert({id, fecha: f, cintura, brazo, eliminado: false}, {onConflict: 'fecha'}));
-  const h = pesoHabit();
-  const pd = dPesoDow(), d = isoDow(f), wd = addDays(f, pd - d);
-  if (h && d >= pd && ![...Array(8 - pd).keys()].some(i => hOn(h.id, addDays(wd, i)))) hSet(h.id, f, true);
 }
 async function toJpeg(file, max){
   max = max || 1600;
@@ -3325,15 +3430,79 @@ function dSignedUrl(path){
   return null;
 }
 
-/* Render de la página */
+/* ---------- Físico (21/12): arriba los números de la semana y tres botones: Comidas, Gym y Registros ---------- */
+const D_SUBS = ['comidas', 'gym', 'registros'];
+let dSub = null, dEditItem = null, rEdit = false, lastRDel = null, gDia = null, gEdit = null, gymDoc = null;
+const ICO = {
+  comidas: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 0-3.2 3-3.2 6.2 0 2.4 1.2 3.8 3.2 3.8v8"/></svg>',
+  gym: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',
+  reg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v4M12 11v9M17 6v14"/></svg>',
+  lapiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  atras: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+};
 function dRelDay(f){ const d = dayN(today()) - dayN(f); return d === 0 ? 'Hoy' : d === 1 ? 'Ayer' : capi(fmtD(f, {weekday: 'long'})); }
-function dBars(f, t, tot){
-  const pas = f < today();
+// Lo de una semana (lunes a domingo): el último peso, las últimas medidas y la última foto
+function dSemana(lo){
+  const hi = addDays(lo, 6), en = x => x.fecha >= lo && x.fecha <= hi, ord = (a, b) => a.fecha.localeCompare(b.fecha);
+  const ps = M.diet.pesos.filter(en).sort(ord), ms = dMeds().filter(en), fs = M.diet.fotos.filter(en).sort(ord);
+  const p = ps[ps.length - 1] || null, m = ms[ms.length - 1] || null;
+  return {lo, hi, peso: p ? +p.kg : null, pf: p ? p.fecha : null, cintura: m && m.cintura != null ? +m.cintura : null, brazo: m && m.brazo != null ? +m.brazo : null, mf: m ? m.fecha : null, foto: fs[fs.length - 1] || null, hay: !!(p || m)};
+}
+// Serie semanal de un número (peso, cintura o brazo): una entrada por semana con dato, de la más vieja a la más nueva
+function dSerie(k, n){
+  const out = []; let lo = wkStart(today());
+  for (let i = 0; i < (n || 26); i++){ const s = dSemana(lo); if (s[k] != null) out.unshift({lo, v: s[k], f: k === 'peso' ? s.pf : s.mf}); lo = addDays(lo, -7); }
+  return out;
+}
+// Promedio de 7 días: los 7 días cerrados (sin hoy) con comidas cargadas y fuera de pausa, contra el objetivo de esos mismos días
+function dProm7(){
+  let n = 0, kcal = 0, meta = 0, metaN = 0;
+  for (let i = 1; i <= 7; i++){
+    const f = addDays(today(), -i), its = dItems(f), t = dTarget(f);
+    if (!its.length || t.pausa) continue;
+    n++; kcal += sumItems(its).kcal;
+    if (t.kcal){ meta += +t.kcal; metaN++; }
+  }
+  return {n, avg: n ? kcal/n : null, meta: metaN ? meta/metaN : null};
+}
+// Gasto diario del Apple Watch (energía activa + en reposo, la manda el atajo): promedio de los 7 días cerrados con dato
+function dGasto7(){
+  let n = 0, s = 0;
+  for (let i = 1; i <= 7; i++){
+    const f = addDays(today(), -i), r = M.pasos.find(x => x.fecha === f);
+    if (r && r.kcal_activa != null && r.kcal_reposo != null){ n++; s += (+r.kcal_activa) + (+r.kcal_reposo); }
+  }
+  return {n, avg: n ? s/n : null};
+}
+function dPromBar(pr){
+  const pct = pr.avg != null && pr.meta ? Math.min(100, pr.avg/pr.meta*100) : 0;
+  const tone = pr.avg == null || !pr.meta ? '' : pr.avg > pr.meta*1.05 ? 'bad' : pr.avg > pr.meta ? 'warn' : 'good';
+  return `<div class="fprom"><div class="dt"><span>Promedio de 7 días</span><span class="num">${pr.avg != null ? nf(pr.avg) + (pr.meta ? ' / ' + nf(pr.meta) : '') + ' kcal' : 'Sin días cargados'}</span></div><div class="bar ${tone}"><i style="width:${Math.round(pct)}%"></i></div></div>`;
+}
+function dStat(k, nom, unit){
+  const s = dSerie(k), a = s[s.length - 1], b = s[s.length - 2], dl = a && b ? a.v - b.v : null;
+  const v = a ? (k === 'peso' ? kgf(a.v, 1) : cmf(a.v)) : '—';
+  const sub = dl != null ? `${k === 'peso' ? sg1(dl) : sgnCm(dl)} vs la semana anterior` : a ? 'Tu punto de partida' : 'Todavía sin dato';
+  return `<div class="kpi"><b class="num">${v}<small> ${unit}</small></b><span>${nom}</span><span class="fsub">${esc(sub)}</span></div>`;
+}
+function dHubHtml(){
+  const t = today(), tg = dTarget(t), tot = sumItems(dItems(t)), sem = dSemana(wkStart(t));
+  const gh = gymHabit(), hecho = !!(gh && hOn(gh.id, t)), ses = M.gym.ses.find(s => s.fecha === t), dg = gDiaDe(ses ? ses.dia : gSugerido(t));
+  const tiles = [
+    ['comidas', 'Comidas', ICO.comidas, tg.pausa ? tg.label : `Llevás ${nf(tot.kcal)}${tg.kcal ? ' de ' + nf(tg.kcal) : ''} kcal`],
+    ['gym', 'Gym', ICO.gym, hecho ? `Hecho${dg ? ': ' + dg.nombre : ''} ✓` : dg ? `Hoy: ${dg.nombre}` : 'Hoy: descanso'],
+    ['registros', 'Registros', ICO.reg, sem.hay ? 'Check de la semana hecho ✓' : 'Falta el check de la semana']
+  ];
+  return `<section class="panel"><div class="fst">${dStat('peso', 'Peso', 'kg')}${dStat('cintura', 'Cintura', 'cm')}${dStat('brazo', 'Brazo', 'cm')}</div>${dPromBar(dProm7())}</section>
+    <nav class="fhub" aria-label="Físico">${tiles.map(([k, nom, ic, sub]) => `<button class="ftile" type="button" data-page="dieta/${k}">${ic}<b>${nom}</b><span>${esc(sub)}</span></button>`).join('')}</nav>`;
+}
+
+/* Comidas: el día elegido de esta semana, lo que llevás, lo que te queda y lo que ya comiste (con porciones editables) */
+function dBars(t, tot){
   const bar = (k, label, unit, goal) => {
-    const val = tot[k];
-    if (goal == null) return `<div class="dbar"><div class="dt"><span>${label}</span><span class="num">${nf(val)} ${unit}</span></div><b class="num">${nf(val)}<small> ${unit} comidos</small></b><div class="bar"><i style="width:0"></i></div></div>`;
-    const left = goal - val, over = left < 0;
-    return `<div class="dbar"><div class="dt"><span>${label}</span><span class="num">${nf(val)} / ${nf(goal)}</span></div><b class="num${over ? ' over' : ''}">${nf(Math.abs(left))}<small> ${unit} ${over ? 'de más' : pas ? 'debajo' : 'quedan'}</small></b><div class="bar ${over ? 'bad' : val/goal > .9 ? 'good' : ''}"><i style="width:${Math.min(100, val/goal*100)}%"></i></div></div>`;
+    const val = tot[k], over = goal != null && val > goal, pct = goal ? Math.min(100, val/goal*100) : 0;
+    const tone = !goal ? '' : over ? (k === 'p' ? 'good' : 'bad') : val/goal > .9 ? 'good' : '';
+    return `<div class="dbar"><div class="dt"><span>${label}</span><span class="num">${goal != null ? 'de ' + nf(goal) : ''}</span></div><b class="num${over && k !== 'p' ? ' over' : ''}">${nf(val)}<small> ${unit}</small></b><div class="bar ${tone}"><i style="width:${pct}%"></i></div></div>`;
   };
   return `<div class="dbars">${bar('kcal', 'Calorías', 'kcal', t.kcal)}${bar('p', 'Proteína', 'g', t.libre ? null : t.p)}${bar('c', 'Carbos', 'g', t.libre ? null : t.c)}${bar('g', 'Grasas', 'g', t.libre ? null : t.g)}</div>`;
 }
@@ -3343,228 +3512,201 @@ function dRecoHtml(f, n){
   const title = pas ? 'Cómo cerró el día' : 'Lo que te queda';
   if (dRecoBusy === f) return `<div class="dreco"><div class="ph"><h3>${title}</h3></div><p>${pas ? 'Armando el cierre…' : 'Pensando qué te conviene comer…'}</p></div>`;
   const btn = `<button class="btn ghost sm" type="button" data-dreco>${reco ? 'Recalcular' : pas ? 'Cerrar el día' : '¿Qué como ahora?'}</button>`;
-  if (!reco) return `<div class="dreco"><div class="ph"><h3>${title}</h3>${btn}</div><p>${pas ? 'Tocá el botón y te hago el cierre de este día.' : n ? 'Tocá el botón y te digo qué comer en lo que falta del día.' : 'Registrá tu primera comida y te digo cómo seguir.'}</p></div>`;
+  if (!reco) return `<div class="dreco"><div class="ph"><h3>${title}</h3>${btn}</div><p>${pas ? 'Tocá el botón y te hago el cierre de este día.' : n ? 'Tocá el botón y te digo qué comer en lo que falta del día.' : 'Cuando registres tu primera comida, te digo cómo seguir.'}</p></div>`;
   const cs = Array.isArray(reco.comidas) ? reco.comidas : [];
   return `<div class="dreco"><div class="ph"><h3>${title}</h3>${btn}</div>${reco.resumen ? `<p>${esc(reco.resumen)}</p>` : ''}${cs.map(c => `<div class="drm"><b>${esc(c.comida)}</b><ul>${(c.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><span class="num">${nf(+c.kcal || 0)} kcal · ${nf(+c.p || 0)}P ${nf(+c.c || 0)}C ${nf(+c.g || 0)}G</span></div>`).join('')}${reco.tip ? `<p><b>Tip:</b> ${esc(reco.tip)}</p>` : ''}</div>`;
 }
-function dComidasHtml(){
-  const f = dDia, t = dTarget(f), its = dItems(f), tot = sumItems(its), rel = dRelDay(f);
-  const gs = (dCfg().guardadas || []);
-  const meals = !its.length ? `<p class="empty">Nada registrado este día.${t.pausa ? ' ' + esc(t.label) + '.' : ' Contame qué comiste arriba.'}</p>`
+// El primer número de una cantidad: "150 g" → 150, "1,5 tazas" → 1.5
+const qNum = s => { const m = /(\d+(?:[.,]\d+)?)/.exec(String(s || '')); return m ? parseFloat(m[1].replace(',', '.')) : null; };
+function dItemRow(i){
+  const ed = dEditItem === i.id;
+  const form = ed ? `<form class="inl mvf dedit" data-dform="item" data-id="${esc(i.id)}" autocomplete="off"><label class="mvl">Cantidad<input id="di-q" type="text" maxlength="60" value="${esc(i.cantidad || '')}" placeholder="150 g" style="width:110px"></label><label class="mvl">kcal<input id="di-k" type="text" inputmode="numeric" value="${Math.round(+i.kcal || 0)}" style="width:76px"></label><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-deditx>Cancelar</button></form><p class="vnota">Si cambiás la cantidad, ajusto las calorías y los macros en proporción.</p>` : '';
+  return `<div class="row nock${ed ? ' sel' : ''}"><div class="nm"><b>${esc(i.alimento)}${i.cantidad ? ` <em>${esc(i.cantidad)}</em>` : ''}</b><span class="num">${nf(+i.kcal)} kcal · ${nf(+i.p)}P ${nf(+i.c)}C ${nf(+i.g)}G</span></div><div class="am"><button class="mv" type="button" data-dedit="${esc(i.id)}" aria-label="Cambiar la porción de ${esc(i.alimento)}" title="Cambiar la porción">${ICO.lapiz}</button><button class="x" type="button" data-ddel="${esc(i.id)}" aria-label="Borrar ${esc(i.alimento)}">×</button></div></div>${form}`;
+}
+function dComidasPg(){
+  const t0 = today(), f = dDia, t = dTarget(f), its = dItems(f), tot = sumItems(its), lo = wkStart(t0);
+  const strip = Array.from({length: 7}, (_, i) => addDays(lo, i)).map((x, i) => {
+    const s = sumItems(dItems(x)), fut = x > t0;
+    return `<button class="wkd${x === f ? ' sel' : ''}" type="button" data-ddia="${x}"${fut ? ' disabled' : ''} aria-pressed="${x === f}" aria-label="${esc(capi(fmtD(x, {weekday: 'long', day: 'numeric'})))}"><span>${DIAS3[i]}</span><b class="num">${+x.slice(8)}</b><small class="num">${!fut && s.kcal ? nf(s.kcal) : ''}</small></button>`;
+  }).join('');
+  const sub = capi(fmtD(f, {weekday: 'long'})) + ' · ' + (t.pausa ? t.label : t.kcal ? 'objetivo ' + nf(t.kcal) : t.label);
+  const meals = !its.length ? `<p class="empty">Nada registrado este día.${t.pausa ? '' : ' Lo cargás desde Claude.'}</p>`
     : MEALS.map(m => {
       const xs = its.filter(i => mealOf(i.comida) === m);
       if (!xs.length) return '';
-      const s = sumItems(xs);
-      return `<div class="dmeal"><div class="ph"><h3>${m}</h3><span class="lbl num">${nf(s.kcal)} kcal · ${nf(s.p)}P ${nf(s.c)}C ${nf(s.g)}G</span></div>${xs.map(i => `<div class="row nock"><div class="nm"><b>${esc(i.alimento)}${i.cantidad ? ` <em>${esc(i.cantidad)}</em>` : ''}</b></div><div class="am num"><span>${nf(+i.kcal)} kcal · ${nf(+i.p)}/${nf(+i.c)}/${nf(+i.g)}</span><button class="x" type="button" data-ddel="${esc(i.id)}" aria-label="Borrar ${esc(i.alimento)}">×</button></div></div>`).join('')}</div>`;
+      return `<div class="dmeal"><div class="ph"><h3>${m}</h3><span class="lbl num">${nf(sumItems(xs).kcal)} kcal</span></div>${xs.map(dItemRow).join('')}</div>`;
     }).join('');
+  const pr = dProm7(), ga = dGasto7();
   return `<section class="panel" id="d-comidas">
-    <div class="ph"><h2>${rel === 'Hoy' ? 'Comidas de hoy' : rel === 'Ayer' ? 'Comidas de ayer' : 'Comidas del ' + esc(fmtD(f))}</h2></div>
-    <div class="per dnav"><button class="nb" type="button" data-dnav="-1" aria-label="Día anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pl"><b>${esc(rel)}</b><small>${esc((rel === 'Hoy' || rel === 'Ayer' ? fmtD(f, {weekday: 'short'}) : fmtD(f)) + ' · ' + t.label)}</small></span><button class="nb" type="button" data-dnav="1" aria-label="Día siguiente"${f >= today() ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><input id="d-fecha" type="date" max="${today()}" value="${f}" aria-label="Elegir día"></div>
-    ${t.pausa ? `<p class="tipline">${esc(t.label)}.</p>` : dBars(f, t, tot)}
-    <form class="dform" data-dform="comer" autocomplete="off">
-      <textarea id="d-texto" rows="2" maxlength="2000" placeholder="Contame qué comiste. Ej: almuerzo 200 de pollo y 300 de papa · con foto: comí el 60%, más 80 g de pan" aria-label="Qué comiste"></textarea>
-      ${dFotoUrl ? `<div class="dpv"><img src="${dFotoUrl}" alt="Foto de la comida"><span>Foto lista. Aclarale arriba lo que no se vea (cuánto comiste, qué más sumaste).</span><button class="x" type="button" data-dfotox aria-label="Quitar foto">×</button></div>` : ''}
-      <div class="drow"><button class="btn" type="submit"${dBusy ? ' disabled' : ''}>${dBusy ? 'Calculando…' : dDia === today() ? 'Registrar' : 'Registrar en el ' + esc(fmtD(dDia))}</button><label class="btn soft dfile">Foto<input type="file" accept="image/*" data-dfoto hidden></label>${gs.map(g => `<button class="btn ghost sm" type="button" data-dguard="${esc(g.key)}">${esc(g.nombre)}</button>`).join('')}</div>
-    </form>
-    ${dRecoHtml(f, its.length)}
-    ${its.length ? '<span class="lbl">Lo que ya comiste</span>' : ''}${meals}
-  </section>`;
-}
-function dPesajeHtml(P, F){
-  const lw = dLastWeighDay(), lf = dPesoSem(lw, P) || lw, kg = P.get(lf), done = kg != null && !dEditPeso, txt = (dCfg().pesaje && dCfg().pesaje.texto) || 'En ayunas, con la foto';
-  if (done) return `<section class="panel"><div class="ph"><h2>Pesaje semanal</h2><button class="btn ghost sm" type="button" data-dpesoedit>Corregir</button></div><div class="dok"><span class="dck">✓</span><div><b class="num">${kgf(kg, 2)} kg${F.has(lf) || F.has(lw) ? ' · con foto' : ''}</b><span>${esc(capi(fmtD(lf, {weekday: 'long', day: 'numeric'})))} · próximo: ${esc(fmtD(addDays(lw, 7), {weekday: 'long', day: 'numeric'}))}</span></div></div></section>`;
-  return `<section class="panel"><div class="ph"><h2>Pesaje semanal</h2><span class="lbl">${esc(txt)}</span></div>
-    <form class="inl mvf" data-dform="peso" autocomplete="off"><label class="mvl">Fecha<input id="dp-f" type="date" max="${today()}" value="${dEditPeso ? lf : lf}"></label><input id="dp-kg" type="text" inputmode="decimal" placeholder="86,4" aria-label="Peso en kg" value="${dEditPeso && kg != null ? String(kg).replace('.', ',') : ''}" style="flex:0 1 110px"><label class="btn soft dfile">${dFotoPeso ? 'Foto lista ✓' : 'Sumar foto'}<input type="file" accept="image/*" data-dfotopeso hidden></label><button class="btn" type="submit">Guardar</button>${dEditPeso ? '<button class="btn ghost" type="button" data-dpesocancel>Cancelar</button>' : ''}</form></section>`;
-}
-// Medidas de la semana: cuentan las cargadas desde el último día de pesaje (viernes); sin medidas, el formulario.
-function dMedidasHtml(F){
-  const t = today(), lw = dLastWeighDay(), enVentana = t <= addDays(lw, 7 - dPesoDow());
-  const c = dMeds().filter(x => x.fecha >= lw).pop() || null, done = c && !dEditMed;
-  if (done) return `<section class="panel"><div class="ph"><h2>Medidas de la semana</h2><button class="btn ghost sm" type="button" data-dmededit>Corregir</button></div><div class="dok"><span class="dck">✓</span><div><b class="num">${esc(capi(medTxt(c.cintura, c.brazo)))}${F.has(c.fecha) ? ' · con foto' : ''}</b><span>${esc(capi(fmtD(c.fecha, {weekday: 'long', day: 'numeric'})))} · próximas: ${esc(fmtD(addDays(lw, 7), {weekday: 'long', day: 'numeric'}))}</span></div></div></section>`;
-  const e = dEditMed && c, fd = e ? c.fecha : enVentana ? lw : t, val = v => v == null ? '' : String(v).replace('.', ',');
-  return `<section class="panel"><div class="ph"><h2>Medidas de la semana</h2><span class="lbl">Los viernes, con la foto</span></div>
-    <form class="inl mvf" data-dform="medidas" autocomplete="off"><label class="mvl">Fecha<input id="dm-f" type="date" max="${t}" value="${fd}"></label><label class="mvl">Cintura<input id="dm-cin" type="text" inputmode="decimal" placeholder="cm" aria-label="Cintura en cm" value="${e ? val(c.cintura) : ''}" style="width:64px"></label><label class="mvl">Brazo<input id="dm-bra" type="text" inputmode="decimal" placeholder="cm" aria-label="Brazo en cm" value="${e ? val(c.brazo) : ''}" style="width:64px"></label><label class="btn soft dfile">${dFotoPeso ? 'Foto lista ✓' : 'Sumar foto'}<input type="file" accept="image/*" data-dfotopeso hidden></label><button class="btn" type="submit">Guardar</button>${dEditMed ? '<button class="btn ghost" type="button" data-dmedcancel>Cancelar</button>' : ''}</form></section>`;
-}
-// Registro de medidas del mes, con la diferencia contra la anterior
-function dMedHistHtml(){
-  const m = dMes, all = dMeds();
-  const rows = all.map((x, i) => ({x, prev: i > 0 ? all[i - 1] : null})).filter(r => r.x.fecha >= m + '-01' && r.x.fecha <= dMesFin(m)).reverse();
-  const una = (r, k, nom) => r.x[k] == null ? '' : `${nom} ${cmf(r.x[k])} cm${r.prev && r.prev[k] != null ? ` (${sgnCm(r.x[k] - r.prev[k])})` : ''}`;
-  return `<section class="panel"><div class="ph"><h2>Registro de medidas</h2><span class="lbl">${esc(mesLabel(m))}</span></div><div class="sec drows">${rows.map(r => `<div class="row nock"><div class="nm"><b>${esc(capi(fmtD(r.x.fecha, {weekday: 'short', day: 'numeric', month: 'short'})))}${r.prev ? '' : ' <em>· punto de partida</em>'}</b><span>${esc([una(r, 'cintura', 'Cintura'), una(r, 'brazo', 'brazo')].filter(Boolean).join(' · '))}</span></div><div class="am"><button class="x" type="button" data-dmdel="${r.x.fecha}" aria-label="Borrar las medidas del ${esc(fmtD(r.x.fecha))}">×</button></div></div>`).join('') || '<p class="empty">Todavía no hay medidas este mes.</p>'}</div></section>`;
-}
-// Tiles del mes con medidas: cintura y brazo (con el cambio desde la primera) y cuándo tocan las próximas
-function dMedTiles(m){
-  const t = today(), fin = dMesFin(m), ms = dMeds().filter(x => x.fecha <= fin), lw = dLastWeighDay();
-  const tile = (k, nom) => {
-    const xs = ms.filter(x => x[k] != null), a = xs[xs.length - 1], z = xs[0];
-    return `<div class="kpi"><b class="num">${a ? cmf(a[k]) : '—'}<small> cm</small></b><span>${nom}${a && a !== z ? ` · ${sgnCm(a[k] - z[k])} desde el ${esc(fmtD(z.fecha))}` : a ? ' · punto de partida' : ''}</span></div>`;
-  };
-  const hecho = dMeds().some(x => x.fecha >= lw), prox = !hecho && t <= addDays(lw, 7 - dPesoDow()) ? lw : addDays(lw, 7);
-  const nMes = ms.filter(x => x.fecha >= m + '-01').length;
-  return tile('cintura', 'Cintura') + tile('brazo', 'Brazo') + (m === t.slice(0, 7) ? `<div class="kpi"><b class="num" style="font-size:22px">${esc(capi(fmtD(prox, {weekday: 'short', day: 'numeric'})))}</b><span>Próximas medidas · con la foto</span></div>` : `<div class="kpi"><b class="num">${nMes}</b><span>Medidas en el mes</span></div>`);
-}
-// Tu gasto: el número que cargó Lauti en dieta/config.gasto ({kcal, nota}). Desde el 20/12 la app ya no lo calcula
-// con una sola semana de balanza (saltaba mucho por el agua): muestra el suyo y, si no hay, no muestra el panel.
-function dGastoHtml(){
-  const g = dCfg().gasto;
-  if (!g || !(+g.kcal > 0)) return '';
-  return `<section class="panel"><div class="ph"><h2>Tu gasto real</h2></div><div class="kpi"><b class="num">~${nf(+g.kcal)}<small> kcal por día</small></b>${g.nota ? `<span>${esc(g.nota)}</span>` : ''}</div></section>`;
-}
-function dSlot(key, label, showKey, F){
-  const f = F.get(showKey || key), url = f ? dSignedUrl(f.path) : null;
-  const inner = f ? (url ? `<a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="Foto ${esc(label)}" loading="lazy"></a>` : '<span>Cargando…</span>') : '<span>Sin foto</span>';
-  return `<div class="dslot"><div class="dph">${inner}</div><span>${esc(label)}</span><label class="linkb dfile">${f ? 'Cambiar' : 'Subir foto'}<input type="file" accept="image/*" data-dslot="${key}" hidden></label></div>`;
-}
-function dReglasHtml(){
-  const r = dCfg().reglas;
-  return Array.isArray(r) && r.length ? `<section class="panel"><div class="ph"><h2>Reglas del plan</h2></div><ul class="dreglas">${r.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
-}
-/* Dieta por mes: cada mes con sus semanas (de lunes a domingo, según el día de pesaje), fotos y tendencia */
-let dMes = today().slice(0, 7);
-const dMesFin = m => { const [y, mo] = m.split('-').map(Number); return m + '-' + pad(new Date(y, mo, 0).getDate()); };
-function dMesSemanas(m){
-  const out = [], pd = dPesoDow(), a = dayN(m + '-01'), b = dayN(dMesFin(m));
-  for (let n = a; n <= b; n++){ const f = fromN(n); if (isoDow(f) === pd){ const lo = addDays(f, 1 - pd); out.push({wd: f, lo, hi: addDays(lo, 6)}); } }
-  return out;
-}
-const dSemPrev = s => ({wd: addDays(s.wd, -7), lo: addDays(s.lo, -7), hi: addDays(s.hi, -7)});
-// Peso de la semana: el del día de pesaje (o el corrido a otro día de esa semana); si no hubo y la semana ya terminó, el promedio
-function dSemVal(s, P){
-  const c = dPesoSem(s.wd, P); if (c) return P.get(c);
-  const xs = [...P].filter(([f]) => f >= s.lo && f <= s.hi).map(x => x[1]);
-  return xs.length && s.hi < today() ? xs.reduce((x, y) => x + y, 0)/xs.length : null;
-}
-// Con qué peso arrancó el mes: la última semana con pesaje antes del mes, o el primer pesaje del mes
-function dBaseMes(m, P){
-  const ws = dMesSemanas(m); if (!ws.length) return null;
-  let s = dSemPrev(ws[0]);
-  for (let i = 0; i < 6; i++){ const v = dSemVal(s, P); if (v != null) return {v, f: s.wd}; s = dSemPrev(s); }
-  const first = [...P].find(([f]) => f >= m + '-01' && f <= dMesFin(m));
-  return first ? {v: first[1], f: first[0]} : null;
-}
-function dFaseMes(m){
-  const fa = dCfg().fase; if (!fa || !fa.inicio) return null;
-  const ini = fa.inicio, fin = addDays(ini, 7*dWeeks() - 1);
-  return ini > dMesFin(m) || fin < m + '-01' ? null : {fa, ini, fin};
-}
-function dPaceSem(s, delta){
-  const fm = dFaseMes(s.wd.slice(0, 7));
-  if (fm && s.wd >= fm.ini && s.wd <= addDays(fm.fin, 6)) return dPace(delta);
-  if (delta == null) return {cls: 'neutral', txt: 'Sin comparación'};
-  return {cls: 'neutral', txt: delta < -.1 ? 'Bajando' : delta > .1 ? 'Subiendo' : 'Estable'};
-}
-function dMesHtml(P){
-  const m = dMes, hoyM = today().slice(0, 7), t = today(), ws = dMesSemanas(m), fm = dFaseMes(m);
-  let li = -1; for (let i = ws.length - 1; i >= 0; i--) if (ws[i].wd <= t && dSemVal(ws[i], P) != null){ li = i; break; }
-  const a = li < 0 ? null : dSemVal(ws[li], P), pv = li < 0 ? null : dSemVal(dSemPrev(ws[li]), P);
-  const delta = a != null && pv != null ? a - pv : null, pc = li < 0 ? {cls: 'neutral', txt: 'Sin pesaje'} : dPaceSem(ws[li], delta);
-  const base = dBaseMes(m, P), dm = a != null && base && base.f < ws[li].wd ? a - base.v : null;
-  let sub;
-  if (fm){
-    const W = dWeeks(), nom = fm.fa.nombre || 'Plan';
-    if (t < fm.ini) sub = `${nom}: arranca el ${fmtD(fm.ini, {day: 'numeric', month: 'short'})}`;
-    else if (t > fm.fin) sub = `${nom}: del ${fmtD(fm.ini)} al ${fmtD(fm.fin)}`;
-    else { const w = Math.floor((dayN(t) - dayN(fm.ini))/7), left = dayN(fm.fin) - dayN(t); sub = `${nom} · semana ${w + 1} de ${W} · faltan ${left} ${left === 1 ? 'día' : 'días'}`; }
-  } else { const tg = dTarget(m === hoyM ? t : m + '-15'); sub = tg.pausa ? tg.label : tg.kcal ? `Plan: ${nf(tg.kcal)} kcal por día` : 'Sin plan cargado para este mes'; }
-  const segs = ws.map(s => { const cls = s.hi < t ? 'done' : (t >= s.lo && t <= s.hi) ? 'now' : ''; const pct = cls === 'now' ? Math.round((dayN(t) - dayN(s.lo) + 1)/7*100) : 0; return `<span class="${cls}"${cls === 'now' ? ` style="--p:${pct}%"` : ''}></span>`; }).join('');
-  const lwd = dLastWeighDay(), prox = dPesoSem(lwd, P) ? addDays(lwd, 7) : lwd;
-  const nPes = [...P.keys()].filter(f => f >= m + '-01' && f <= dMesFin(m)).length;
-  return `<section class="panel"><div class="ph"><h2>${esc(capi(fmtD(m + '-01', {month: 'long'})))}</h2><div class="per"><button class="nb" type="button" data-dmes="-1" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pl">${esc(mesLabel(m))}</span><button class="nb" type="button" data-dmes="1" aria-label="Mes siguiente"${m >= hoyM ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-    <p class="lbl" style="margin:-4px 0 0">${esc(sub)}</p>
-    <div class="dprog">${segs}</div>
-    <div class="dtiles">${m >= D_MED.slice(0, 7) ? dMedTiles(m) : `
-      <div class="kpi"><b class="num">${a != null ? kgf(a, 2) : '—'}<small> kg</small></b><span>Último pesaje semanal${li >= 0 ? ' · semana ' + (li + 1) : ''}</span></div>
-      <div class="kpi"><b class="num">${delta == null ? '—' : sgnKg(delta)}</b><span><span class="pill ${pc.cls}">${pc.txt}</span></span></div>
-      <div class="kpi"><b class="num">${dm == null ? '—' : sgnKg(dm)}</b><span>En el mes${base ? ' (desde ' + kgf(base.v, 1) + ' kg)' : ''}</span></div>
-      ${m === hoyM ? `<div class="kpi"><b class="num" style="font-size:22px">${esc(capi(fmtD(prox, {weekday: 'short', day: 'numeric'})))}</b><span>Próximo pesaje · ${esc(((dCfg().pesaje && dCfg().pesaje.texto) || 'en ayunas').replace(/^\w+ /, ''))}</span></div>` : `<div class="kpi"><b class="num">${nPes}</b><span>Pesajes en el mes</span></div>`}`}
+      <div class="wkstrip" role="group" aria-label="Días de esta semana">${strip}</div>
+      <div class="dhd"><h2>${esc(dRelDay(f))}</h2><p>${esc(sub)}</p></div>
+      ${t.pausa ? `<p class="tipline">${esc(t.label)}.</p>` : dBars(t, tot)}
+      ${dRecoHtml(f, its.length)}
+      ${its.length ? '<span class="lbl">Lo que ya comiste</span>' : ''}${meals}
+    </section>
+    <section class="panel"><div class="kpis">
+      <div class="kpi"><b class="num">${pr.avg != null ? nf(pr.avg) : '—'}<small> kcal</small></b><span>Promedio por día, últimos 7 días${pr.meta ? ` · objetivo ${nf(pr.meta)}` : ''}</span></div>
+      <div class="kpi"><b class="num">${ga.avg != null ? '~' + nf(ga.avg) : '—'}<small> kcal</small></b><span>${ga.avg != null ? `Gasto por día del Apple Watch, ${ga.n} ${ga.n === 1 ? 'día' : 'días'}` : 'Gasto del Apple Watch: llega con tu atajo'}</span></div>
     </div></section>`;
 }
-function dDiasHtml(){
-  const m = dMes, tN = dayN(today()), P = dPesos(), a0 = dayN(m + '-01'), a1 = Math.min(tN, dayN(dMesFin(m)));
-  const datos = M.diet.items.map(i => dayN(i.fecha)).concat([...P.keys()].map(dayN));
-  const firstN = Math.max(a0, datos.length ? Math.min(...datos) : a1);
-  const rows = []; let wk = {n: 0, kcal: 0}, mes = {n: 0, kcal: 0};
-  for (let n = a1; n >= firstN; n--){
-    const f = fromN(n), its = dItems(f), tg = dTarget(f), s = sumItems(its);
-    let pill;
-    if (!its.length) pill = tg.pausa ? '<span class="pill neutral">Pausa</span>' : '<span class="pill neutral">Sin cargar</span>';
-    else if (n === tN) pill = '<span class="pill neutral">En curso</span>';
-    else if (tg.kcal == null) pill = '';
-    else { const diff = Math.round(s.kcal - tg.kcal); pill = Math.abs(diff) <= 150 ? '<span class="pill good">En meta</span>' : diff > 0 ? `<span class="pill bad">+${nf(diff)} kcal</span>` : `<span class="pill warn">−${nf(-diff)} kcal</span>`; }
-    if (its.length && n !== tN){ mes.n++; mes.kcal += s.kcal; if (wkStart(f) === wkStart(today())){ wk.n++; wk.kcal += s.kcal; } }
-    rows.push(`<button class="row nock drow2${f === dDia ? ' sel' : ''}" type="button" data-ddia="${f}"><div class="nm"><b>${esc(dRelDay(f))}${dRelDay(f) === 'Hoy' || dRelDay(f) === 'Ayer' ? ' · ' + esc(fmtD(f, {weekday: 'short'})) : ' ' + esc(fmtD(f))}${P.has(f) ? ` <em>· ${kgf(P.get(f), 1)} kg</em>` : ''}</b><span>${its.length ? `${nf(s.kcal)}${tg.kcal ? ' / ' + nf(tg.kcal) : ''} kcal · ${nf(s.p)}P ${nf(s.c)}C ${nf(s.g)}G` : tg.kcal ? `Meta ${nf(tg.kcal)} kcal` : esc(tg.label)}</span></div><div class="am">${pill}</div></button>`);
-  }
-  const vis = dVerDias ? rows : rows.slice(0, 10), cur = m === today().slice(0, 7);
-  const nota = cur && wk.n ? `Esta semana venís promediando <b class="num">${nf(wk.kcal/wk.n)} kcal</b> por día (${wk.n} ${wk.n === 1 ? 'día cerrado' : 'días cerrados'}).`
-    : mes.n ? `En ${esc(fmtD(m + '-01', {month: 'long'}))} promediaste <b class="num">${nf(mes.kcal/mes.n)} kcal</b> por día (${mes.n} ${mes.n === 1 ? 'día cargado' : 'días cargados'}).` : '';
-  return `<section class="panel"><div class="ph"><h2>Días de ${esc(fmtD(m + '-01', {month: 'long'}))}</h2><span class="lbl">Tocá un día para verlo</span></div>
-    ${nota ? `<p class="vnota">${nota}</p>` : ''}
-    <div class="sec">${vis.join('') || '<p class="empty">Sin días cargados este mes.</p>'}</div>${rows.length > 10 ? `<button class="linkb" type="button" data-dverdias>${dVerDias ? 'Ver menos' : `Ver los ${rows.length} días`}</button>` : ''}</section>`;
+
+/* Gym: la rutina de fisico/gym, con el peso y las repeticiones de cada ejercicio en gym_registros (uno por ejercicio y día) */
+const gymDias = () => gymDoc && Array.isArray(gymDoc.dias) ? gymDoc.dias : [];
+const gDiaDe = k => k ? gymDias().find(d => d.key === k) || null : null;
+const gymHabit = () => M.habits.find(h => /^gym\b/i.test(h.nombre) && !h.archivado) || null;
+const cardioHabit = () => M.habits.find(h => /cardio/i.test(h.nombre) && !h.archivado) || null;
+// La rutina que toca: la de ese día de la semana que todavía no hizo esta semana (upper jueves o sábado, lower viernes o domingo)
+function gSugerido(f){
+  const dow = isoDow(f), lo = wkStart(f);
+  const hechos = new Set(M.gym.ses.filter(s => s.fecha >= lo && s.fecha < f).map(s => s.dia));
+  const d = gymDias().filter(x => (x.cuando || []).map(Number).includes(dow)).find(x => !hechos.has(x.key));
+  return d ? d.key : null;
 }
-function dChartHtml(P){
-  const m = dMes, a0 = dayN(m + '-01'), a1 = dayN(dMesFin(m)), fin = dMesFin(m);
-  const inM = [...P].filter(([f]) => f >= m + '-01' && f <= fin);
-  if (!inM.length) return `<section class="panel"><div class="ph"><h2>Tendencia</h2></div><p class="empty">Sin pesajes en ${esc(fmtD(m + '-01', {month: 'long'}))}.</p></section>`;
-  const before = [...P].filter(([f]) => f < m + '-01').pop();
-  const pts = (before && dayN(before[0]) >= a0 - 10 ? [before] : []).concat(inM).map(([f, kg]) => ({x: dayN(f), y: kg}));
-  const x0 = Math.min(a0, pts[0].x), x1 = a1;
-  const avgs = [], bm = dBaseMes(m, P);
-  if (bm && dayN(bm.f) >= x0) avgs.push({x: dayN(bm.f), y: bm.v});
-  dMesSemanas(m).forEach(s => { const v = dSemVal(s, P); if (v != null && s.wd <= today() && !avgs.some(p => p.x === dayN(s.wd))) avgs.push({x: dayN(s.wd), y: v}); });
-  avgs.sort((p, q) => p.x - q.x);
-  const fm = dFaseMes(m), fa = dCfg().fase || {}, mn = +(fa.ritmo_min || .5), mx = +(fa.ritmo_max || .7);
-  let band = null;
-  if (fm){
-    const S0 = dayN(fm.ini), base = dStartKg(P) != null ? dStartKg(P) : pts[0].y, bx0 = Math.max(S0, x0), bx1 = Math.min(dayN(fm.fin), x1);
-    if (bx1 > bx0) band = [bx0, bx1].map(x => ({x, hi: base - mn*(x - S0)/7, lo: base - mx*(x - S0)/7}));
-  }
-  const ys = pts.map(p => p.y).concat(band ? band.flatMap(b => [b.hi, b.lo]) : []);
-  let y0 = Math.floor((Math.min(...ys) - .3)*2)/2, y1 = Math.ceil((Math.max(...ys) + .3)*2)/2;
-  if (y1 - y0 < 2){ const md = (y0 + y1)/2; y0 = Math.floor((md - 1)*2)/2; y1 = Math.ceil((md + 1)*2)/2; }
-  const Wd = 680, H = 250, L = 44, R = 14, T = 12, B = 30;
-  const sx = x => L + (x - x0)/(x1 - x0 || 1)*(Wd - L - R), sy = y => T + (y1 - y)/(y1 - y0)*(H - T - B);
-  const step = (y1 - y0) > 4 ? 1 : .5;
-  let g = '';
-  for (let v = y0; v <= y1 + 1e-9; v += step) g += `<line x1="${L}" x2="${Wd - R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${sy(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${kgf(v)}</text>`;
-  for (let xv = x0; xv <= x1; xv++){ if (isoDow(fromN(xv)) !== 1) continue; g += `<line x1="${sx(xv)}" x2="${sx(xv)}" y1="${T}" y2="${H - B}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${sx(xv) + 3}" y="${H - 10}" font-size="11" fill="var(--muted)">${esc(fmtD(fromN(xv)))}</text>`; }
-  const poly = band ? `<polygon points="${sx(band[0].x)},${sy(band[0].hi)} ${sx(band[1].x)},${sy(band[1].hi)} ${sx(band[1].x)},${sy(band[1].lo)} ${sx(band[0].x)},${sy(band[0].lo)}" fill="var(--good-dim)"/>` : '';
-  const dots = pts.map(p => `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="3.5" fill="var(--muted)"><title>${esc(fmtD(fromN(p.x), {weekday: 'short', day: 'numeric', month: 'short'}))}: ${kgf(p.y, 2)} kg</title></circle>`).join('');
-  const line = avgs.length > 1 ? `<polyline points="${avgs.map(p => `${sx(p.x)},${sy(p.y)}`).join(' ')}" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/>` : '';
-  const aDots = avgs.map((p, i) => `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="${i === avgs.length - 1 ? 6 : 4.5}" fill="var(--fg)" stroke="var(--panel)" stroke-width="2"><title>Pesaje semanal: ${kgf(p.y, 2)} kg</title></circle>`).join('');
-  return `<section class="panel"><div class="ph"><h2>Tendencia</h2><span class="lbl">${esc(mesLabel(m))}</span></div><div class="dchart"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Pesajes del mes">${g}${poly}${dots}${line}${aDots}</svg></div>
-    <div class="dleg"><span><i style="background:var(--muted)"></i>Pesajes sueltos</span><span><i style="background:var(--fg)"></i>Pesaje semanal</span>${band ? `<span><i style="background:var(--good-dim)"></i>Ritmo objetivo (−${kgf(mn, 1)} a −${kgf(mx, 1)} kg/sem)</span>` : ''}</div></section>`;
+function gSel(){
+  const t = today(), ses = M.gym.ses.find(s => s.fecha === t), dias = gymDias();
+  return gDiaDe(gDia) || gDiaDe(ses && ses.dia) || gDiaDe(gSugerido(t)) || dias.find(d => (d.cuando || []).map(Number).includes(isoDow(t))) || dias[0] || null;
 }
-function dSemanasHtml(P, F){
-  const ws = dMesSemanas(dMes), t = today();
-  const html = ws.map((s, i) => {
-    const a = dSemVal(s, P), pv = dSemVal(dSemPrev(s), P), delta = a != null && pv != null ? a - pv : null, pc = dPaceSem(s, delta);
-    const fk = F.has(s.wd) ? s.wd : [...F.keys()].filter(k => k >= s.lo && k <= s.hi).sort().pop() || null;
-    const fut = s.lo > t, cur = t >= s.lo && t <= s.hi, med = s.lo >= D_MED, mx = med ? dMeds().filter(x => x.fecha >= s.lo && x.fecha <= s.hi).pop() || null : null;
-    const slot = fut ? `<div class="dslot"><div class="dph"><span>Todavía no</span></div></div>` : dSlot(s.wd, fk && fk !== s.wd ? capi(fmtD(fk, {weekday: 'short', day: 'numeric'})) : capi(fmtD(s.wd, {weekday: 'short', day: 'numeric'})), fk, F);
-    return `<div class="dweek${cur ? ' cur' : ''}"><div><h3>Semana ${i + 1} <span class="lbl">${esc(fmtD(s.lo))} – ${esc(fmtD(s.hi))}</span></h3><span class="vnota">${med ? (mx ? esc(capi(medTxt(mx.cintura, mx.brazo))) : fut ? 'Todavía no' : 'Sin medidas') : `${a == null ? (fut ? 'Todavía no' : 'Sin pesaje') : kgf(a, 2) + ' kg'}${delta != null ? ' · ' + sgnKg(delta) + ` <span class="pill ${pc.cls}">${pc.txt}</span>` : ''}`}</span></div>${slot}</div>`;
+const gOrd = (a, b) => a.fecha.localeCompare(b.fecha) || String(a.creado_en || '').localeCompare(String(b.creado_en || ''));
+const gRegs = ej => M.gym.reg.filter(r => r.ejercicio_id === ej).sort(gOrd);
+function gUlt(ej, hasta){ const rs = gRegs(ej).filter(r => !hasta || r.fecha <= hasta); return rs[rs.length - 1] || null; }
+function gPrev(ej){ const rs = gRegs(ej), a = rs[rs.length - 1]; if (!a) return null; const ps = rs.filter(r => r.fecha < a.fecha); return ps[ps.length - 1] || null; }
+const kgx = n => kgf(n, Math.abs(n) % 1 ? 1 : 0);
+const gPesoTxt = (r, e) => !r ? '—' : r.peso_txt ? `${r.peso_txt} ${e.unidad || 'kg'}` : r.peso != null ? `${kgx(+r.peso)} ${e.unidad || 'kg'}` : /m[aá]x/i.test(r.nota || '') ? 'Al máximo' : '—';
+function gDelta(e){
+  const a = gUlt(e.id), b = gPrev(e.id);
+  if (!a || !b) return '';
+  if (a.peso != null && b.peso != null && +a.peso !== +b.peso){ const d = +a.peso - +b.peso; return `<span class="gd ${d > 0 ? 'up' : 'down'}">${d > 0 ? '↑' : '↓'} ${kgx(Math.abs(d))} kg</span>`; }
+  const ra = parseFloat(a.reps), rb = parseFloat(b.reps);
+  if (isFinite(ra) && isFinite(rb) && ra !== rb){ const d = ra - rb; return `<span class="gd ${d > 0 ? 'up' : 'down'}">${d > 0 ? '↑' : '↓'} ${Math.abs(d)} ${Math.abs(d) === 1 ? 'rep' : 'reps'}</span>`; }
+  return '';
+}
+function gRow(it, e){
+  const r = gUlt(e.id), ed = gEdit === e.id;
+  const pv = r ? (r.peso_txt || (r.peso != null ? String(+r.peso).replace('.', ',') : '')) : '';
+  const form = ed ? `<form class="inl mvf" data-dform="gym" data-id="${esc(e.id)}" autocomplete="off"><label class="mvl">Peso<input id="ge-p" type="text" maxlength="20" value="${esc(pv)}" placeholder="kg" style="width:84px"></label><label class="mvl">Reps<input id="ge-r" type="text" maxlength="20" value="${esc((r && r.reps) || '')}" style="width:70px"></label><button class="btn" type="submit">Guardar</button><button class="btn ghost" type="button" data-gcancel>Cancelar</button></form>` : '';
+  return `<div class="row nock gx${ed ? ' sel' : ''}"><div class="nm"><b>${esc(e.nombre)}</b><span>${it.series} × ${esc((r && r.reps) || '—')}${r && r.nota ? ' · ' + esc(String(r.nota).toLowerCase()) : ''}</span></div><div class="am"><div class="gv"><span class="gw num">${esc(gPesoTxt(r, e))}</span>${gDelta(e)}</div><button class="mv" type="button" data-gedit="${esc(e.id)}" aria-label="Cambiar peso o repeticiones: ${esc(e.nombre)}" title="Cambiar peso o repeticiones">${ICO.lapiz}</button></div></div>${form}`;
+}
+function dGymPg(){
+  const t = today(), gh = gymHabit(), ch = cardioHabit(), hecho = !!(gh && hOn(gh.id, t)), cardio = !!(ch && hOn(ch.id, t));
+  const ses = M.gym.ses.find(s => s.fecha === t), sel = gSel(), dias = gymDias();
+  const ps = M.pasos.find(x => x.fecha === t), pasos = ps ? +ps.pasos : null;
+  const top = `<section class="panel gtop">
+      <div class="gbtns"><button class="btn gdone${hecho ? ' on' : ''}" type="button" data-gdone aria-pressed="${hecho}">${hecho ? '✓ ' : ''}Entrenamiento completado</button><button class="btn ghost gcar${cardio ? ' on' : ''}" type="button" data-gcardio aria-pressed="${cardio}">${cardio ? '✓ ' : ''}Cardio</button></div>
+      ${hecho && ses ? `<p class="vnota">Hoy hiciste ${esc((gDiaDe(ses.dia) || {}).nombre || ses.dia)}.</p>` : ''}
+      <div class="fprom"><div class="dt"><span>Pasos del día</span><span class="num">${pasos != null ? nf(pasos) + ' / 10.000' : 'Todavía no llegaron'}</span></div><div class="bar ${pasos >= 10000 ? 'good' : ''}"><i style="width:${pasos ? Math.min(100, pasos/100) : 0}%"></i></div></div>
+    </section>`;
+  if (!dias.length) return top + `<section class="panel"><p class="empty">${gymDoc ? 'Todavía no hay rutina cargada.' : 'Cargando tu rutina…'}</p></section>`;
+  const items = sel && Array.isArray(sel.items) ? sel.items : [];
+  return top + `<section class="panel">
+      <div class="seg big gseg" role="group" aria-label="Rutina">${dias.map(d => `<button type="button" data-gdia="${esc(d.key)}" aria-pressed="${!!sel && d.key === sel.key}">${esc(String(d.nombre).replace(/ (day|body)$/i, ''))}</button>`).join('')}</div>
+      ${sel ? `<div class="ph"><h2>${esc(sel.nombre)}</h2><span class="lbl">${esc(sel.grupos || '')}</span></div>` : ''}
+      <div class="sec">${items.map(it => { const e = M.gym.ej.find(x => x.id === it.ej); return e ? gRow(it, e) : ''; }).join('') || '<p class="empty">Sin ejercicios en esta rutina.</p>'}</div>
+    </section>`;
+}
+function gDone(){
+  const h = gymHabit(), t = today();
+  if (!h){ pmsg('No encontré el hábito Gym.', 'err'); return; }
+  const v = !hOn(h.id, t), sel = gSel();
+  let s = M.gym.ses.find(x => x.fecha === t);
+  if (v && sel){
+    if (s) s.dia = sel.key; else M.gym.ses.push(s = {id: uuid(), fecha: t, dia: sel.key});
+    const row = {id: s.id, fecha: t, dia: s.dia, eliminado: false};
+    mDo(() => sb.from('gym_sesiones').upsert(row, {onConflict: 'fecha'}));
+  } else if (!v && s){
+    const id = s.id; M.gym.ses = M.gym.ses.filter(x => x !== s);
+    mDo(() => sb.from('gym_sesiones').update({eliminado: true}).eq('id', id));
+  }
+  hSet(h.id, t, v);
+  pmsg(v ? `Entrenamiento completado${sel ? ': ' + sel.nombre : ''}.` : 'Desmarcado.', v ? 'ok' : '');
+}
+function gGuardar(id, pesoTxt, reps){
+  const e = M.gym.ej.find(x => x.id === id); if (!e) return false;
+  pesoTxt = String(pesoTxt || '').trim(); reps = String(reps || '').trim();
+  const n = qNum(pesoTxt), plano = /^\d+(?:[.,]\d+)?\s*(kg)?$/i.test(pesoTxt);
+  if (pesoTxt && n == null && !/m[aá]x/i.test(pesoTxt)){ pmsg('Poné el peso en kg (ej: 42,5).', 'err'); return false; }
+  if (n != null && !(n >= 0 && n <= 500)){ pmsg('Revisá el peso: entre 0 y 500 kg.', 'err'); return false; }
+  const t = today(), prev = gUlt(id);
+  let r = M.gym.reg.find(x => x.ejercicio_id === id && x.fecha === t);
+  const patch = {peso: n, peso_txt: pesoTxt && !plano ? pesoTxt.slice(0, 20) : null, reps: reps ? reps.slice(0, 20) : null, nota: prev ? prev.nota || null : null};
+  if (r) Object.assign(r, patch); else M.gym.reg.push(r = Object.assign({id: uuid(), ejercicio_id: id, fecha: t, creado_en: iso()}, patch));
+  const row = {id: r.id, ejercicio_id: id, fecha: t, peso: patch.peso, peso_txt: patch.peso_txt, reps: patch.reps, nota: patch.nota, eliminado: false};
+  mDo(() => sb.from('gym_registros').upsert(row, {onConflict: 'ejercicio_id,fecha'}));
+  return true;
+}
+// Tus números del gym: el promedio de tus pesos cada semana; el cambio se mide con los ejercicios que tienen peso las dos semanas
+function gSemanas(n){
+  const val = (e, hi) => { const r = gUlt(e.id, hi); return r && r.peso != null ? +r.peso : null; };
+  const out = []; let lo = wkStart(today());
+  for (let i = 0; i < n; i++){
+    const hi = addDays(lo, 6), vs = M.gym.ej.map(e => val(e, hi)).filter(v => v != null);
+    if (vs.length) out.unshift({lo, hi, avg: vs.reduce((a, b) => a + b, 0)/vs.length});
+    lo = addDays(lo, -7);
+  }
+  out.forEach((w, i) => {
+    const p = out[i - 1]; if (!p) return;
+    const c = M.gym.ej.map(e => [val(e, w.hi), val(e, p.hi)]).filter(([x, y]) => x != null && y != null);
+    w.delta = c.length ? c.reduce((s, [x, y]) => s + x - y, 0)/c.length : null;
+  });
+  return out;
+}
+const gFlecha = d => d == null ? '' : d > .05 ? `<span class="gd up">↑ ${kgf(d, 1)} kg</span>` : d < -.05 ? `<span class="gd down">↓ ${kgf(-d, 1)} kg</span>` : '<span class="gd">igual</span>';
+function gNumHtml(){
+  const ws = gSemanas(8);
+  if (!ws.length) return `<section class="panel"><div class="ph"><h2>Tus números del gym</h2></div><p class="empty">Cuando cargues pesos en Gym, acá ves si tu promedio sube o baja cada semana.</p></section>`;
+  const cur = ws[ws.length - 1];
+  return `<section class="panel"><div class="ph"><h2>Tus números del gym</h2><span class="lbl">Promedio de tus pesos</span></div>
+    <div class="dok"><div><b class="num">${kgf(cur.avg, 1)} kg</b><span>${cur.delta != null ? gFlecha(cur.delta) + ' vs la semana pasada' : 'Tu punto de partida: la semana que viene ves si sube.'}</span></div></div>
+    ${ws.length > 1 ? `<div class="sec">${ws.slice().reverse().map(w => `<div class="row nock"><div class="nm"><b>Semana del ${esc(fmtD(w.lo))}</b></div><div class="am"><span class="num">${kgf(w.avg, 1)} kg</span>${gFlecha(w.delta)}</div></div>`).join('')}</div>` : ''}
+  </section>`;
+}
+
+/* Registros: el check de la semana (medidas, foto y peso), tus números y tus fotos */
+function rDel(lo){
+  const x = dSemana(lo), rows = [];
+  if (x.pf){ const p = M.diet.pesos.find(y => y.fecha === x.pf); if (p) rows.push(['diet_pesos', M.diet.pesos, p]); }
+  if (x.mf){ const m = M.diet.medidas.find(y => y.fecha === x.mf && !y.eliminado); if (m) rows.push(['diet_medidas', M.diet.medidas, m]); }
+  if (!rows.length) return;
+  rows.forEach(([tb, arr, r]) => { const i = arr.indexOf(r); if (i >= 0) arr.splice(i, 1); mDo(() => sb.from(tb).update({eliminado: true}).eq('id', r.id)); });
+  lastRDel = rows; render();
+  pmsg(`Borré el registro de la semana del ${fmtD(lo)}.`, '', `<button class="undo" type="button" data-rundo>Deshacer</button>`);
+}
+function rUndo(){
+  const rows = lastRDel; if (!rows) return;
+  lastRDel = null;
+  rows.forEach(([tb, arr, r]) => { arr.push(r); mDo(() => sb.from(tb).update({eliminado: false}).eq('id', r.id)); });
+  render(); pmsg('Volvió.', 'ok');
+}
+const rResumen = s => [s.peso != null ? kgf(s.peso, 1) + ' kg' : '', s.cintura != null ? 'cintura ' + cmf(s.cintura) : '', s.brazo != null ? 'brazo ' + cmf(s.brazo) : ''].filter(Boolean).join(' · ');
+function dRegPg(){
+  const t = today(), lo = wkStart(t), s = dSemana(lo), val = v => v == null ? '' : String(v).replace('.', ',');
+  let chk;
+  if (s.hay && !rEdit){
+    const fd = [s.pf, s.mf].filter(Boolean).sort().pop();
+    chk = `<section class="panel"><div class="ph"><h2>Check de la semana</h2><button class="btn ghost sm" type="button" data-redit>Corregir</button></div><div class="dok chk"><span class="dck">✓</span><div><b class="num">${esc(capi(rResumen(s)))}</b><span>${esc(capi(fmtD(fd, {weekday: 'long', day: 'numeric'})))}${s.foto ? ' · con foto' : ' · sin foto'} · el próximo, desde el lunes ${esc(fmtD(addDays(lo, 7), {day: 'numeric'}))}</span></div></div></section>`;
+  } else {
+    const e = rEdit && s.hay, fd = e ? [s.pf, s.mf].filter(Boolean).sort().pop() : t;
+    chk = `<section class="panel"><div class="ph"><h2>Check de la semana</h2><span class="lbl">Medidas, foto y peso</span></div>
+      <form class="inl mvf" data-dform="check" autocomplete="off"><label class="mvl">Fecha<input id="rc-f" type="date" max="${t}" value="${fd}"></label><label class="mvl">Peso<input id="rc-kg" type="text" inputmode="decimal" placeholder="kg" aria-label="Peso en kg" value="${e ? val(s.peso) : ''}" style="width:70px"></label><label class="mvl">Cintura<input id="rc-cin" type="text" inputmode="decimal" placeholder="cm" aria-label="Cintura en cm" value="${e ? val(s.cintura) : ''}" style="width:64px"></label><label class="mvl">Brazo<input id="rc-bra" type="text" inputmode="decimal" placeholder="cm" aria-label="Brazo en cm" value="${e ? val(s.brazo) : ''}" style="width:64px"></label><label class="btn soft dfile">${dFotoPeso ? 'Foto lista ✓' : 'Sumar foto'}<input type="file" accept="image/*" data-dfotopeso hidden></label><button class="btn" type="submit">Guardar</button>${rEdit ? '<button class="btn ghost" type="button" data-reditx>Cancelar</button>' : ''}</form></section>`;
+  }
+  const ws = []; let w = lo;
+  for (let i = 0; i < 16 && ws.length < 7; i++){ const x = dSemana(w); if (x.hay) ws.push(x); w = addDays(w, -7); }
+  const dlt = (a, b, k, f) => a[k] == null ? '' : `${f(a[k])}${b && b[k] != null ? ` (${k === 'peso' ? sg1(a[k] - b[k]) : sgnCm(a[k] - b[k])})` : ''}`;
+  const hist = ws.slice(0, 6).map((x, i) => {
+    const p = ws[i + 1] || null;
+    const parts = [dlt(x, p, 'peso', v => kgf(v, 1) + ' kg'), x.cintura != null ? 'cintura ' + dlt(x, p, 'cintura', cmf) : '', x.brazo != null ? 'brazo ' + dlt(x, p, 'brazo', cmf) : ''].filter(Boolean);
+    return `<div class="row nock"><div class="nm"><b>Semana del ${esc(fmtD(x.lo))}${x.foto ? ' <em>· con foto</em>' : ''}</b><span class="num">${esc(parts.join(' · '))}</span></div><div class="am"><button class="x" type="button" data-rdel="${x.lo}" aria-label="Borrar el registro de la semana del ${esc(fmtD(x.lo))}">×</button></div></div>`;
   }).join('');
-  const lo = ws.length ? ws[0].lo : dMes + '-01', hi = ws.length ? ws[ws.length - 1].hi : dMesFin(dMes);
-  const keys = [...F.keys()].filter(k => k >= lo && k <= hi).sort();
-  let cmp = '';
-  if (keys.length >= 2){
-    const a = F.get(keys[0]), b = F.get(keys[keys.length - 1]), ua = dSignedUrl(a.path), ub = dSignedUrl(b.path);
-    if (ua && ub) cmp = `<div class="dcmp"><figure><a href="${esc(ua)}" target="_blank" rel="noopener"><img src="${esc(ua)}" alt="Primera foto del mes"></a><figcaption>${esc(fmtD(keys[0], {weekday: 'short', day: 'numeric', month: 'short'}))}</figcaption></figure><figure><a href="${esc(ub)}" target="_blank" rel="noopener"><img src="${esc(ub)}" alt="Última foto del mes"></a><figcaption>${esc(fmtD(keys[keys.length - 1], {weekday: 'short', day: 'numeric', month: 'short'}))}</figcaption></figure></div>`;
-  }
-  return `<section class="panel"><div class="ph"><h2>Semanas y fotos</h2><span class="lbl">Una foto por semana, con ${dMes >= D_MED.slice(0, 7) ? 'las medidas' : 'el pesaje'}</span></div><div class="dweeks">${html}</div>${cmp ? '<span class="lbl">Antes y ahora</span>' + cmp : ''}</section>`;
-}
-function dHistHtml(P){
-  const m = dMes, all = [...P], ws = dMesSemanas(m);
-  const rows = all.map((x, i) => ({f: x[0], kg: x[1], prev: i > 0 ? all[i - 1][1] : null})).filter(r => r.f >= m + '-01' && r.f <= dMesFin(m)).reverse();
-  return `<section class="panel"><div class="ph"><h2>Registro de peso</h2><span class="lbl">${esc(mesLabel(m))}</span></div><div class="sec drows">${rows.map(r => { const wi = ws.findIndex(s => r.f >= s.lo && r.f <= s.hi), d = r.prev != null ? r.kg - r.prev : null; return `<div class="row nock"><div class="nm"><b>${esc(capi(fmtD(r.f, {weekday: 'short', day: 'numeric', month: 'short'})))}</b><span>${wi >= 0 ? 'Semana ' + (wi + 1) : ''}${d != null ? (wi >= 0 ? ' · ' : '') + sgnKg(d) : ''}</span></div><div class="am num"><span>${kgf(r.kg, 2)} kg</span><button class="x" type="button" data-dpdel="${r.f}" aria-label="Borrar pesaje del ${esc(fmtD(r.f))}">×</button></div></div>`; }).join('') || '<p class="empty">Sin pesajes este mes.</p>'}</div></section>`;
+  const fs = M.diet.fotos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const thumb = x => { const u = dSignedUrl(x.path); return `<figure>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Foto del ${esc(fmtD(x.fecha))}" loading="lazy"></a>` : '<span class="rph"></span>'}<figcaption>${esc(capi(fmtD(x.fecha, {weekday: 'short', day: 'numeric', month: 'short'})))}</figcaption></figure>`; };
+  const fotos = fs.length ? `<section class="panel"><div class="ph"><h2>Tus fotos</h2>${fs.length > 1 ? `<span class="lbl">Primera y última</span>` : ''}</div>${fs.length > 1 ? `<div class="dcmp">${thumb(fs[fs.length - 1])}${thumb(fs[0])}</div>` : ''}<div class="rfotos">${fs.slice(0, 8).map(thumb).join('')}</div></section>` : '';
+  return `<div class="tcols"><div class="side">${chk}<section class="panel"><div class="ph"><h2>Tus medidas</h2><span class="lbl">Una fila por semana</span></div><div class="sec drows">${hist || '<p class="empty">Todavía no hay registros.</p>'}</div></section></div><div class="side">${gNumHtml()}${fotos}</div></div>`;
 }
 function renderDietaPg(){
   const box = $('dieta-pg');
-  if (!M.ok || !dietCfg){ box.innerHTML = `<p class="empty">${M.err ? 'No pude traer tu dieta. Revisá la conexión.' : 'Cargando tu dieta…'}</p>`; return; }
-  const P = dPesos(), F = dFotos(), cur = dMes === today().slice(0, 7), med = dMes >= D_MED.slice(0, 7);
-  keepTyping(box, () => {
-    // Desde diciembre de 2026 la semana se sigue con medidas (cintura, brazo y foto); los meses de antes muestran el peso
-    box.innerHTML = dMesHtml(P) + `<div class="tcols"><div class="side">${dComidasHtml()}${dDiasHtml()}</div><div class="side">${med ? (cur ? dMedidasHtml(F) : '') : (cur ? dPesajeHtml(P, F) : '') + dChartHtml(P)}${cur ? dGastoHtml() : ''}${dSemanasHtml(P, F)}${med ? dMedHistHtml() : dHistHtml(P)}${dReglasHtml()}</div></div>`;
-  });
+  $('d-h1').textContent = dSub === 'comidas' ? 'Comidas' : dSub === 'gym' ? 'Gym' : dSub === 'registros' ? 'Registros' : 'Físico';
+  $('d-back').hidden = !dSub;
+  if (!M.ok || !dietCfg){ box.innerHTML = `<p class="empty">${M.err ? 'No pude traer tus datos. Revisá la conexión.' : 'Cargando…'}</p>`; return; }
+  keepTyping(box, () => { box.innerHTML = dSub === 'comidas' ? dComidasPg() : dSub === 'gym' ? dGymPg() : dSub === 'registros' ? dRegPg() : dHubHtml(); });
 }
 
 /* Panel de Dieta en Inicio: sale de las tablas */
@@ -3590,31 +3732,27 @@ function dDel(table, arr, row, label){
   pmsg(`Borré ${label}.`, '', `<button class="undo" type="button" data-dundo>Deshacer</button>`);
 }
 function dClearFoto(){ dFoto = null; if (dFotoUrl){ URL.revokeObjectURL(dFotoUrl); dFotoUrl = null; } }
-function dSelect(f){ if (!f) return; if (f > today()) f = today(); dDia = f; dMes = f.slice(0, 7); dClearFoto(); pmsg(''); render(); }
+// Comidas muestra solo esta semana (lunes a hoy)
+function dSelect(f){ if (!f) return; const t = today(), lo = wkStart(t); if (f > t) f = t; if (f < lo) f = lo; dDia = f; dEditItem = null; pmsg(''); render(); }
 document.addEventListener('click', e => {
   if (page !== 'dieta') return;
   const q = s => e.target.closest(s);
   let b;
-  if ((b = q('[data-dnav]'))){ dSelect(addDays(dDia, +b.dataset.dnav)); return; }
-  if ((b = q('[data-dmes]'))){ const nm = mesMas(dMes + '-01', +b.dataset.dmes).slice(0, 7); if (nm <= today().slice(0, 7)){ dMes = nm; dDia = nm === today().slice(0, 7) ? today() : dMesFin(nm); dVerDias = false; dClearFoto(); render(); } return; }
-  if ((b = q('[data-ddia]'))){ dSelect(b.dataset.ddia); const el = $('d-comidas'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
-  if (q('[data-dverdias]')){ dVerDias = !dVerDias; render(); return; }
+  if ((b = q('[data-ddia]'))){ if (!b.disabled) dSelect(b.dataset.ddia); return; }
   if (q('[data-dreco]')){ dReco(dDia); return; }
-  if (q('[data-dfotox]')){ dClearFoto(); render(); return; }
   if (q('[data-dundo]')){ dDelUndo(); return; }
-  if (q('[data-dpesoedit]')){ dEditPeso = true; render(); setTimeout(() => { const i = $('dp-kg'); if (i) i.focus(); }, 30); return; }
-  if (q('[data-dpesocancel]')){ dEditPeso = false; render(); return; }
-  if (q('[data-dmededit]')){ dEditMed = true; render(); setTimeout(() => { const i = $('dm-cin'); if (i) i.focus(); }, 30); return; }
-  if (q('[data-dmedcancel]')){ dEditMed = false; render(); return; }
-  if ((b = q('[data-dmdel]'))){ const x = M.diet.medidas.find(y => y.fecha === b.dataset.dmdel && !y.eliminado); if (x) dDel('diet_medidas', M.diet.medidas, x, `las medidas del ${fmtD(x.fecha)}`); return; }
-  if ((b = q('[data-ddel]'))){ const i = M.diet.items.find(x => x.id === b.dataset.ddel); if (i){ dDel('diet_items', M.diet.items, i, `"${i.alimento}"`); dRecoNull(i.fecha); } return; }
-  if ((b = q('[data-dpdel]'))){ const p = M.diet.pesos.find(x => x.fecha === b.dataset.dpdel); if (p) dDel('diet_pesos', M.diet.pesos, p, `el pesaje del ${fmtD(p.fecha)}`); return; }
-  if ((b = q('[data-dguard]'))){
-    const g = dGuardada(b.dataset.dguard); if (!g) return;
-    const s = dInsertarGuardadas(dDia, [g.key]);
-    if (s){ pmsg(`${g.nombre}: ${nf(s.kcal)} kcal · ${nf(s.p)}P ${nf(s.c)}C ${nf(s.g)}G.`, 'ok'); if (dDia >= today()) setTimeout(() => dReco(dDia), 400); }
-    return;
-  }
+  if (q('[data-rundo]')){ rUndo(); return; }
+  if ((b = q('[data-dedit]'))){ dEditItem = dEditItem === b.dataset.dedit ? null : b.dataset.dedit; render(); setTimeout(() => { const i = $('di-q'); if (i) i.focus(); }, 30); return; }
+  if (q('[data-deditx]')){ dEditItem = null; render(); return; }
+  if ((b = q('[data-ddel]'))){ const i = M.diet.items.find(x => x.id === b.dataset.ddel); if (i){ dEditItem = null; dDel('diet_items', M.diet.items, i, `"${i.alimento}"`); dRecoNull(i.fecha); } return; }
+  if (q('[data-redit]')){ rEdit = true; dFotoPeso = null; render(); setTimeout(() => { const i = $('rc-kg'); if (i) i.focus(); }, 30); return; }
+  if (q('[data-reditx]')){ rEdit = false; dFotoPeso = null; render(); return; }
+  if ((b = q('[data-rdel]'))){ rDel(b.dataset.rdel); return; }
+  if ((b = q('[data-gdia]'))){ gDia = b.dataset.gdia; gEdit = null; render(); return; }
+  if ((b = q('[data-gedit]'))){ gEdit = gEdit === b.dataset.gedit ? null : b.dataset.gedit; render(); setTimeout(() => { const i = $('ge-p'); if (i){ i.focus(); i.select(); } }, 30); return; }
+  if (q('[data-gcancel]')){ gEdit = null; render(); return; }
+  if (q('[data-gdone]')){ gDone(); return; }
+  if (q('[data-gcardio]')){ const h = cardioHabit(); if (h){ const v = !hOn(h.id, today()); hSet(h.id, today(), v); pmsg(v ? 'Cardio hecho.' : 'Desmarcado.', v ? 'ok' : ''); } return; }
 });
 document.addEventListener('change', async e => {
   if (page === 'path' && e.target.matches('[data-pvision]') && e.target.files && e.target.files[0]){
@@ -3626,66 +3764,49 @@ document.addEventListener('change', async e => {
   }
   if (page !== 'dieta') return;
   const t = e.target;
-  if (t.id === 'd-fecha'){ dSelect(t.value || today()); return; }
-  if (t.matches('[data-dfoto]') && t.files && t.files[0]){
-    try { const blob = await toJpeg(t.files[0], 1280); dClearFoto(); dFoto = blob; dFotoUrl = URL.createObjectURL(blob); render(); setTimeout(() => { const i = $('d-texto'); if (i) i.focus(); }, 30); }
-    catch (er) { pmsg('No se pudo leer la imagen. Si es HEIC, exportala como JPG.', 'err'); }
-    return;
-  }
-  if (t.matches('[data-dfotopeso]')){ dFotoPeso = t.files && t.files[0] || null; render(); return; }
-  if (t.matches('[data-dslot]') && t.files && t.files[0]){
-    pmsg('Subiendo la foto…');
-    try { await dSubirFoto(t.dataset.dslot, t.files[0]); pmsg(`Foto guardada (${fmtD(t.dataset.dslot, {weekday: 'short', day: 'numeric'})}).`, 'ok'); }
-    catch (er) { console.error(er); pmsg('No se pudo subir la foto. Probá de nuevo.', 'err'); }
-  }
+  if (t.matches('[data-dfotopeso]')){ dFotoPeso = t.files && t.files[0] || null; render(); }
 });
 document.addEventListener('submit', async e => {
   const fm = e.target, k = fm.dataset.dform;
   if (!k || page !== 'dieta') return;
   e.preventDefault();
   if (!M.ok){ pmsg('Todavía no cargó. Probá en un segundo.', 'err'); return; }
-  if (k === 'comer'){
-    if (dBusy) return;
-    const texto = ($('d-texto') ? $('d-texto').value : '').trim(), f = dDia;
-    if (!texto && !dFoto){ pmsg('Escribí lo que comiste, tocá una comida guardada o subí una foto.', 'err'); return; }
-    if (!dFoto){
-      const keys = dMatchGuardadas(texto);
-      if (keys){ const s = dInsertarGuardadas(f, keys); if (s){ $('d-texto').value = ''; pmsg(`Registrado: ${nf(s.kcal)} kcal · ${nf(s.p)}P ${nf(s.c)}C ${nf(s.g)}G.`, 'ok'); if (f >= today()) setTimeout(() => dReco(f), 400); return; } }
-    }
-    dBusy = true; pmsg(dFoto ? 'Mirando la foto…' : 'Calculando…'); render();
-    try {
-      const imagen = dFoto ? await blobB64(dFoto) : null;
-      const r = await dRegistrar(f, texto, {imagen});
-      const s = sumItems(r.items || []);
-      if ($('d-texto')) $('d-texto').value = '';
-      dClearFoto(); dBusy = false;
-      pmsg(`Registrado: ${(r.items || []).length} ${(r.items || []).length === 1 ? 'alimento' : 'alimentos'} · ${nf(s.kcal)} kcal · ${nf(s.p)}P ${nf(s.c)}C ${nf(s.g)}G.${r.nota ? ' ' + String(r.nota).slice(0, 200) : ''}`, 'ok');
-      render();
-      dReco(f);
-    } catch (er) { dBusy = false; render(); pmsg(dErr(er), 'err'); }
+  if (k === 'item'){
+    // Cambiar la porción: si cambia la cantidad, kcal y macros se ajustan en proporción; si cambia las kcal, los macros siguen a las kcal
+    const it = M.diet.items.find(x => x.id === fm.dataset.id); if (!it) return;
+    const q = $('di-q').value.trim(), k2 = dNum($('di-k').value);
+    if (k2 != null && !(k2 >= 0 && k2 <= 5000)){ pmsg('Revisá las calorías: entre 0 y 5.000.', 'err'); return; }
+    const kc0 = +it.kcal || 0, q0 = qNum(it.cantidad), q1 = qNum(q);
+    let fac = 1;
+    if (k2 != null && Math.round(k2) !== Math.round(kc0)) fac = kc0 > 0 ? k2/kc0 : null;
+    else if (q0 && q1 && q1 !== q0) fac = q1/q0;
+    const r1 = v => Math.round(v*10)/10, patch = {cantidad: q ? q.slice(0, 60) : null};
+    if (fac == null) patch.kcal = Math.round(k2);
+    else if (fac !== 1) Object.assign(patch, {kcal: Math.round(kc0*fac), p: r1((+it.p || 0)*fac), c: r1((+it.c || 0)*fac), g: r1((+it.g || 0)*fac)});
+    Object.assign(it, patch); dEditItem = null;
+    dRecoNull(it.fecha); render();
+    mDo(() => sb.from('diet_items').update(patch).eq('id', it.id));
+    pmsg(`Guardado: ${it.alimento}${it.cantidad ? ' ' + it.cantidad : ''} · ${nf(+it.kcal)} kcal.`, 'ok');
     return;
   }
-  if (k === 'peso'){
-    const f = $('dp-f').value, kg = parseFloat(String($('dp-kg').value).trim().replace(/\s/g, '').replace(',', '.'));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || !(kg >= 40 && kg <= 200)){ pmsg('Revisá la fecha y el peso (entre 40 y 200 kg).', 'err'); return; }
-    dGuardarPeso(f, kg); dEditPeso = false;
-    const foto = dFotoPeso; dFotoPeso = null; render();
-    if (foto){
-      pmsg('Peso guardado. Subiendo la foto…');
-      try { await dSubirFoto(f, foto); pmsg(`Guardado: ${kgf(kg, 2)} kg el ${fmtD(f)}, con foto.`, 'ok'); }
-      catch (er) { console.error(er); pmsg('El peso quedó, pero la foto no se pudo subir: probá de nuevo desde "Semanas y fotos".', 'err'); }
-    } else pmsg(`Guardado: ${kgf(kg, 2)} kg el ${fmtD(f)}.`, 'ok');
+  if (k === 'gym'){
+    if (gGuardar(fm.dataset.id, $('ge-p').value, $('ge-r').value)){ gEdit = null; render(); pmsg('Guardado.', 'ok'); }
+    return;
   }
-  if (k === 'medidas'){
-    const f = $('dm-f').value, c = dNum($('dm-cin').value), b = dNum($('dm-bra').value);
+  if (k === 'check'){
+    const f = $('rc-f').value, kg = dNum($('rc-kg').value), c = dNum($('rc-cin').value), b = dNum($('rc-bra').value);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > today()){ pmsg('Revisá la fecha.', 'err'); return; }
-    const er = dMedErr(c, b); if (er){ pmsg(er, 'err'); return; }
-    dGuardarMedidas(f, c, b); dEditMed = false;
-    const foto = dFotoPeso, txt = medTxt(c, b); dFotoPeso = null; render();
+    if (kg == null && c == null && b == null){ pmsg('Cargá el peso, la cintura o el brazo.', 'err'); return; }
+    if (kg != null && !(kg >= 40 && kg <= 200)){ pmsg('Revisá el peso: tiene que estar entre 40 y 200 kg.', 'err'); return; }
+    if (c != null || b != null){ const er = dMedErr(c, b); if (er){ pmsg(er, 'err'); return; } }
+    if (kg != null) dGuardarPeso(f, kg);
+    if (c != null || b != null) dGuardarMedidas(f, c, b);
+    dMarcarSemana(f); rEdit = false;
+    const foto = dFotoPeso, txt = rResumen({peso: kg, cintura: c, brazo: b}); dFotoPeso = null; render();
     if (foto){
-      pmsg('Medidas guardadas. Subiendo la foto…');
+      pmsg('Guardado. Subiendo la foto…');
       try { await dSubirFoto(f, foto); pmsg(`Guardado el ${fmtD(f)}: ${txt}, con foto.`, 'ok'); }
-      catch (er2) { console.error(er2); pmsg('Las medidas quedaron, pero la foto no se pudo subir: probá de nuevo desde "Semanas y fotos".', 'err'); }
+      catch (er2) { console.error(er2); pmsg('Los números quedaron, pero la foto no se pudo subir: probá de nuevo con "Corregir".', 'err'); }
     } else pmsg(`Guardado el ${fmtD(f)}: ${txt}.`, 'ok');
   }
 });
@@ -3842,13 +3963,19 @@ function recosNeg(){
   const rs = estado && estado.negocio && Array.isArray(estado.negocio.recomendaciones) ? estado.negocio.recomendaciones : [];
   return rs.map(r => {
     const t = typeof r === 'string' ? r : (r && (r.t || r.texto)) || '';
-    return {id: (r && r.id) || hashS(t), t, tipo: (r && r.tipo) || (RECO_CUENTA.test(t) ? 'cuenta' : 'yo'), tarea: (r && r.tarea) || null};
+    return {id: (r && r.id) || hashS(t), t, tipo: (r && r.tipo) || (RECO_CUENTA.test(t) ? 'cuenta' : 'yo'), tarea: (r && r.tarea) || null, hecha: !!(r && r.hecha)};
   }).filter(r => r.t);
+}
+function recoHecha(r){
+  const st = (negRecos.items || {})[r.id];
+  if (r.hecha === true) return true;
+  if (st && st.task_id){ const tk = M.tasks.find(t => t.id === st.task_id); return !!(tk && tk.completada); }
+  return !!st && (st.estado === 'aplicada' || st.estado === 'hecha');
 }
 function recoHtml(r){
   const st = (negRecos.items || {})[r.id];
   const tk = st && st.task_id ? M.tasks.find(t => t.id === st.task_id) : null;
-  const done = !!st && (st.estado === 'aplicada' || st.estado === 'hecha');
+  const done = recoHecha(r);
   let act;
   if (!st) act = `<button class="btn sm" type="button" data-reco="${esc(r.id)}">Aplicar</button><span class="lbl">${r.tipo === 'cuenta' ? 'Cambio en Meta o la tienda' : 'Va a tu lista de hoy'}</span>`;
   else if (st.estado === 'aprobada') act = `<span class="pill warn">Aprobada · confirmámela en Claude</span><button class="undo" type="button" data-recox="${esc(r.id)}">Deshacer</button>`;
@@ -4387,6 +4514,10 @@ function subscribeAll(){
     let c = null; snap.docs.forEach(d => { if (d.id === 'config') c = d.data(); });
     dietCfg = c; mRender();
   });
+  db.collection('fisico').onSnapshot(snap => {
+    let g = null; snap.docs.forEach(d => { if (d.id === 'gym') g = d.data(); });
+    gymDoc = g; mRender();
+  });
   db.collection('negocio').onSnapshot(snap => {
     let r = null; snap.docs.forEach(d => { if (d.id === 'recos') r = d.data(); });
     negRecos = r && r.items ? r : {items: {}}; mRender();
@@ -4499,7 +4630,7 @@ $('clave-form').addEventListener('submit', async e => {
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && db && started){ db.load().catch(() => {}); mLoad(); } });
 
-if (PAGES[location.hash.slice(1)]) setPage(location.hash.slice(1), false);
+{ const h0 = location.hash.slice(1); if (PAGES[h0.split('/')[0]]) setPage(h0, false); }
 render();
 renderJv();
 window.addEventListener('error', ev => { if (!$('login').hidden){ const er = $('login-err'); er.hidden = false; er.textContent = 'Error: ' + (ev.message || 'desconocido'); } });
