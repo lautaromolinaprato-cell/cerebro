@@ -3163,17 +3163,6 @@ function dFotoOfWeek(w, F){
   const lo = fromN(dS0() + 7*w), hi = fromN(dS0() + 7*w + 6);
   return [...F.keys()].filter(k => k >= lo && k <= hi).sort().pop() || null;
 }
-// Gasto real = promedio de kcal comidas entre los dos últimos pesajes del día de pesaje + (kg bajados × 7.700 ÷ días)
-function dGastoReal(P){
-  const pd = dPesoDow(), fr = [...P.keys()].filter(f => { const d = isoDow(f); return d === pd || (d > pd && dPesoSem(addDays(f, pd - d), P) === f); }).sort();
-  if (fr.length < 2) return {espera: addDays(fr.length ? fr[fr.length - 1] : dLastWeighDay(), 7)};
-  const a = fr[fr.length - 2], b = fr[fr.length - 1], n = dayN(b) - dayN(a);
-  let tot = 0, cnt = 0;
-  for (let d = dayN(a); d < dayN(b); d++){ const it = dItems(fromN(d)); if (it.length){ tot += sumItems(it).kcal; cnt++; } }
-  if (cnt < Math.ceil(n*.7)) return {a, b, n, cnt, falta: true};
-  const avg = tot/cnt, dk = P.get(a) - P.get(b);
-  return {a, b, n, cnt, avg, dk, gasto: avg + dk*7700/n};
-}
 
 /* Llamadas a Claude (función dieta) */
 async function dInvoke(body){
@@ -3345,13 +3334,12 @@ function dPesajeHtml(P, F){
   return `<section class="panel"><div class="ph"><h2>Pesaje semanal</h2><span class="lbl">${esc(txt)}</span></div>
     <form class="inl mvf" data-dform="peso" autocomplete="off"><label class="mvl">Fecha<input id="dp-f" type="date" max="${today()}" value="${dEditPeso ? lf : lf}"></label><input id="dp-kg" type="text" inputmode="decimal" placeholder="86,4" aria-label="Peso en kg" value="${dEditPeso && kg != null ? String(kg).replace('.', ',') : ''}" style="flex:0 1 110px"><label class="btn soft dfile">${dFotoPeso ? 'Foto lista ✓' : 'Sumar foto'}<input type="file" accept="image/*" data-dfotopeso hidden></label><button class="btn" type="submit">Guardar</button>${dEditPeso ? '<button class="btn ghost" type="button" data-dpesocancel>Cancelar</button>' : ''}</form></section>`;
 }
-function dGastoHtml(P){
-  const g = dGastoReal(P), est = dCfg().gasto_estimado;
-  let body;
-  if (g.espera) body = `<p class="vnota" style="margin:0">Se calcula con dos pesajes semanales. El próximo es el <b>${esc(fmtD(g.espera, {weekday: 'long', day: 'numeric'}))}</b>.</p>`;
-  else if (g.falta) body = `<p class="vnota" style="margin:0">Entre el ${esc(fmtD(g.a))} y el ${esc(fmtD(g.b))} cargaste comidas en ${g.cnt} de ${g.n} días. Hacen falta al menos ${Math.ceil(g.n*.7)} para que el número sirva.</p>`;
-  else body = `<div class="kpi"><b class="num">~${nf(g.gasto)}<small> kcal por día</small></b><span>Del ${esc(fmtD(g.a))} al ${esc(fmtD(g.b))} comiste ${nf(g.avg)} kcal en promedio y ${g.dk >= 0 ? 'bajaste' : 'subiste'} ${kgf(Math.abs(g.dk), 1)} kg.</span></div>`;
-  return `<section class="panel"><div class="ph"><h2>Tu gasto real</h2>${est ? `<span class="lbl">Estimado: ${esc(est)}</span>` : ''}</div>${body}</section>`;
+// Tu gasto: el número que cargó Lauti en dieta/config.gasto ({kcal, nota}). Desde el 20/12 la app ya no lo calcula
+// con una sola semana de balanza (saltaba mucho por el agua): muestra el suyo y, si no hay, no muestra el panel.
+function dGastoHtml(){
+  const g = dCfg().gasto;
+  if (!g || !(+g.kcal > 0)) return '';
+  return `<section class="panel"><div class="ph"><h2>Tu gasto real</h2></div><div class="kpi"><b class="num">~${nf(+g.kcal)}<small> kcal por día</small></b>${g.nota ? `<span>${esc(g.nota)}</span>` : ''}</div></section>`;
 }
 function dSlot(key, label, showKey, F){
   const f = F.get(showKey || key), url = f ? dSignedUrl(f.path) : null;
@@ -3505,7 +3493,7 @@ function renderDietaPg(){
   if (!M.ok || !dietCfg){ box.innerHTML = `<p class="empty">${M.err ? 'No pude traer tu dieta. Revisá la conexión.' : 'Cargando tu dieta…'}</p>`; return; }
   const P = dPesos(), F = dFotos(), cur = dMes === today().slice(0, 7);
   keepTyping(box, () => {
-    box.innerHTML = dMesHtml(P) + `<div class="tcols"><div class="side">${dComidasHtml()}${dDiasHtml()}</div><div class="side">${cur ? dPesajeHtml(P, F) : ''}${dChartHtml(P)}${cur ? dGastoHtml(P) : ''}${dSemanasHtml(P, F)}${dHistHtml(P)}${dReglasHtml()}</div></div>`;
+    box.innerHTML = dMesHtml(P) + `<div class="tcols"><div class="side">${dComidasHtml()}${dDiasHtml()}</div><div class="side">${cur ? dPesajeHtml(P, F) : ''}${dChartHtml(P)}${cur ? dGastoHtml() : ''}${dSemanasHtml(P, F)}${dHistHtml(P)}${dReglasHtml()}</div></div>`;
   });
 }
 
