@@ -791,7 +791,7 @@ label.fchk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;flex:0
 .uadd input[name=lugar],.uform input[name=lugar]{flex:1 1 180px}
 /* ---------- 21/12: Hoy con 3 pilares, Socio al día y Físico (Comidas, Gym y Registros) ---------- */
 .pilares{display:grid;gap:9px;max-width:70ch}
-.pilares[hidden]{display:none}
+.pilares[hidden],.linkb[hidden],#sec-reporte[hidden]{display:none}
 .nb[hidden]{display:none}
 .pil{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .pil li{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:500;line-height:1.35}
@@ -905,6 +905,7 @@ button.pk:hover{border-color:var(--fg)}
       <button class="ubic" id="ubic-hoy" type="button" data-page="ubicacion" hidden></button>
       <h1 id="saludo">Hola, socio</h1>
       <div class="pilares" id="pilares" hidden><p class="lbl" id="pil-lbl">Tus 3 pilares de hoy</p><ul class="pil" id="pil-l"></ul></div>
+      <button class="linkb" id="rep-link" type="button" data-go="sec-reporte" style="margin-left:0;justify-self:start" hidden>Ver tu reporte semanal</button>
     </div>
   </section>
 
@@ -960,6 +961,10 @@ button.pk:hover{border-color:var(--fg)}
   </div>
 
   <div id="zona-socio" style="display:grid;gap:22px;scroll-margin-top:16px">
+  <section class="panel" id="sec-reporte" aria-labelledby="h-reporte" style="scroll-margin-top:16px" hidden>
+    <div class="ph"><h2 id="h-reporte">Reporte semanal</h2><span class="lbl num" id="rep-rango"></span></div>
+    <div class="socio" id="reporte"></div>
+  </section>
   <section class="panel" id="sec-socio" aria-labelledby="h-socio">
     <div class="ph"><h2 id="h-socio">Socio</h2><span class="lbl" id="socio-upd"></span></div>
     <div class="socio" id="socio"><p class="empty">Cargando…</p></div>
@@ -1711,7 +1716,21 @@ function charlaSecs(){
   }
   return out;
 }
+/* 26/12: el reporte del socio de los domingos (cerebro/reporte): cómo vas, lo que te exigí (cumplido o no), lo que hiciste y qué cambia. Se ve una semana */
+function renderReporte(){
+  const r = reporteDoc, f = today(), arr = x => (Array.isArray(x) ? x : x ? [x] : []).map(i => typeof i === 'string' ? {t: i} : i || {}).filter(i => i.t);
+  const ver = !!(r && r.fecha && r.fecha <= f && f < addDays(r.fecha, 7));
+  $('sec-reporte').hidden = !ver;
+  $('rep-link').hidden = !(ver && f < addDays(r.fecha, 2));
+  if (!ver) return;
+  $('rep-rango').textContent = r.desde && r.hasta ? `${fmtD(r.desde)} al ${fmtD(r.hasta)}` : fmtD(r.fecha);
+  const col = (titulo, xs) => xs.length ? `<div><p class="lbl">${titulo}</p><ul class="sl">${xs.map(x => `<li class="${esc(x.tono || '')}"><span>${esc(x.t)}</span></li>`).join('')}</ul></div>` : '';
+  const ex = arr(r.exigi).map(x => ({t: x.ok === true ? x.t + ': cumplido' : x.ok === false ? x.t + ': no cumplido' : x.t, tono: x.ok === true ? 'good' : x.ok === false ? 'bad' : x.tono}));
+  $('reporte').innerHTML = (r.resumen ? `<p style="margin:0;grid-column:1/-1;font-size:16px;line-height:1.45;max-width:65ch">${esc(r.resumen)}</p>` : '')
+    + col('Cómo vas', arr(r.como_voy)) + col('Lo que te exigí', ex) + col('Lo que hiciste', arr(r.hiciste)) + col('Lo que te exijo esta semana', arr(r.proxima));
+}
 function renderSocio(){
+  renderReporte();
   const box = $('socio'), f = today();
   const t = socio && socio.tablero, alDia = !!(t && t.fecha === f);
   $('socio-upd').textContent = alDia ? 'Hoy' : '';
@@ -2386,6 +2405,7 @@ function ubicLinea(ts, f){
 }
 
 /* ---------- Ubicación: pantalla (la línea de Hoy y la página para agregar y editar tramos) ---------- */
+let reporteDoc = null;
 let ubicDoc = null, ubicEdit = null, ubicAnt = false;
 const UB_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.1-7-11.8A7 7 0 0 1 19 9.7c0 5.7-7 11.8-7 11.8z"/><circle cx="12" cy="9.7" r="2.6"/></svg>';
 function renderUbicHoy(){
@@ -4495,7 +4515,7 @@ function subscribeAll(){
     plataDoc = p; plata = p; pagos = g && g.items ? g : {items:{}}; loaded.p = true; mRender();
   });
   db.collection('cerebro').onSnapshot(snap => {
-    let e = null, mn = null, ag = null, ub = null; snap.docs.forEach(d => { if (d.id === 'estado') e = d.data(); if (d.id === 'socio') socio = d.data(); if (d.id === 'manana') mn = d.data(); if (d.id === 'agenda') ag = d.data(); if (d.id === 'path') pathDoc = d.data(); if (d.id === 'ubicaciones') ub = d.data(); });
+    let e = null, mn = null, ag = null, ub = null; snap.docs.forEach(d => { if (d.id === 'estado') e = d.data(); if (d.id === 'socio') socio = d.data(); if (d.id === 'manana') mn = d.data(); if (d.id === 'agenda') ag = d.data(); if (d.id === 'path') pathDoc = d.data(); if (d.id === 'ubicaciones') ub = d.data(); if (d.id === 'reporte') reporteDoc = d.data(); });
     estadoRaw = e; mananaRaw = mn; agendaRaw = ag; ubicDoc = ub; loaded.e = true; mRender();
   });
   db.collection('ticks').onSnapshot(snap => {
